@@ -34,12 +34,12 @@
           <nav class="nav-strip" aria-label="Primary navigation">
             <ul class="nav-links">
               <li><a href="#specimens">Examples</a></li>
+              <li><a href="#try-sculta">Try It</a></li>
               <li><a href="#benchmarks">Benchmarks</a></li>
-              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#panel-protocol">Architecture</a></li>
               <li><a href="#waves">Roadmap</a></li>
               <li><a href="#variants">11 Variants</a></li>
               <li><a href="#lowering-map">Lowering Map</a></li>
-              <li><a href="#try-sculta">Try It</a></li>
               <li><a href="#repos">Repos</a></li>
             </ul>
           </nav>
@@ -65,6 +65,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#try-sculta">Try Sculta-Doc</a>
             <a id="cta-benchmarks" class="btn btn-ghost" href="#benchmarks">See Real-World Results</a>
+            <a class="btn btn-ghost" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Read White Paper</a>
           </div>
           <div class="hero-kpis" id="hero-kpis">
             <div>
@@ -400,7 +401,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
   '#doc-setup[#cover-slide(title: "Hello")]' &gt; deck.typ
 ./target/release/sculta-doc eval deck.typ \
   --out deck.pdf --out proof.png --pages grid</code></pre>
-              <p class="quickstart-note">Exit <code>0</code> saves the file (warnings allowed). Exit <code>3</code> rejects the file before writing broken output.</p>
+              <p class="quickstart-note">Exit <code>0</code> saves the file (warnings allowed). Exit <code>3</code> rejects broken output. Pass <code>--root &lt;dir&gt;</code> when embedding local charts/assets, run <code>sculta-doc spec --topic recipes</code> for starter examples, or use the <a href="https://github.com/sculta-variants/sculta-doc/blob/main/skills/sculta-doc-migrate/SKILL.md" target="_blank" rel="noopener noreferrer"><code>sculta-doc-migrate</code> skill</a> to re-author existing <code>.pptx</code>/<code>.docx</code>/<code>.md</code> files.</p>
             </div>
             <div class="quickstart-pane">
               <div class="quickstart-pane-head">
@@ -415,7 +416,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
     }
   }
 }</code></pre>
-              <p class="quickstart-note">Adds <code>595</code> prompt tokens upfront; agents call <code>inspect(topic="recipes")</code> for starter examples on demand.</p>
+              <p class="quickstart-note">Adds <code>595</code> prompt tokens upfront; agents call <code>inspect(topic="recipes")</code> for starter examples on demand. Add <code>"--root", "/path/to/project"</code> (or <code>SCULTA_DOC_ROOT</code>) to allow local <code>#figure-ref</code> assets and <code>.typ</code> includes.</p>
             </div>
           </div>
         </div>
@@ -431,7 +432,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
             <span class="sheet-tag">SHEET 02 · REV 1.5</span>
           </div>
           <p class="section-note">
-            Every bar starts at zero with clear units and run counts. External PDF and PowerPoint checkers score every deliverable. Tools never grade themselves.
+            Every bar starts at zero with clear units and run counts. External PDF and PowerPoint checkers score every deliverable; tools never grade themselves. Full report: <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/BATCHED_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Batched Certification Runbook</a> · <a href="./data/status.json">Snapshot JSON</a>.
           </p>
         </div>
 
@@ -446,6 +447,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           <div class="runset-bar">
             <div class="filter-group" role="group" aria-label="Select live benchmark run set">
               <button class="filter-btn" type="button" data-runset="latest" aria-pressed="true" id="runset-latest-btn">v1.5.4 flagship canary (27 runs)</button>
+              <button class="filter-btn" type="button" data-runset="fast" aria-pressed="false" id="runset-fast-btn">v1.5.4 fast canary (27 runs)</button>
               <button class="filter-btn" type="button" data-runset="v1" aria-pressed="false" id="runset-v1-btn">v1.0 Baseline (72 runs)</button>
             </div>
             <span class="runset-note" id="runset-note">Charts and provider table below update together.</span>
@@ -453,7 +455,25 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           <div id="live-verdict-slot"></div>
           <div class="plates-2col" id="live-plates"></div>
           <h3 class="spec-block-title" id="live-table-heading">Provider Breakdown</h3>
-          <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+          <details class="lowering-glossary">
+          <summary>Plain-English guide to registry terms</summary>
+          <dl class="lowering-glossary-grid">
+            <div>
+              <dt>Syntax × Semantics</dt>
+              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
+            </div>
+            <div>
+              <dt>Solved IR</dt>
+              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
+            </div>
+            <div>
+              <dt>Narrow-Waist IR</dt>
+              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
+            </div>
+          </dl>
+        </details>
+
+        <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
@@ -477,7 +497,25 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
 
         <div id="panel-systems" class="tab-panel" role="tabpanel" aria-labelledby="tab-systems" hidden>
           <div class="plates-2col" id="systems-plates"></div>
-          <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+          <details class="lowering-glossary">
+          <summary>Plain-English guide to registry terms</summary>
+          <dl class="lowering-glossary-grid">
+            <div>
+              <dt>Syntax × Semantics</dt>
+              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
+            </div>
+            <div>
+              <dt>Solved IR</dt>
+              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
+            </div>
+            <div>
+              <dt>Narrow-Waist IR</dt>
+              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
+            </div>
+          </dl>
+        </details>
+
+        <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
@@ -558,7 +596,25 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           </div>
           <div style="margin-top: 26px;">
             <h3 class="spec-block-title">Four-Layer Quality Separation</h3>
-            <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+            <details class="lowering-glossary">
+          <summary>Plain-English guide to registry terms</summary>
+          <dl class="lowering-glossary-grid">
+            <div>
+              <dt>Syntax × Semantics</dt>
+              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
+            </div>
+            <div>
+              <dt>Solved IR</dt>
+              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
+            </div>
+            <div>
+              <dt>Narrow-Waist IR</dt>
+              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
+            </div>
+          </dl>
+        </details>
+
+        <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
@@ -648,6 +704,24 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           <span class="plate-sub" id="lowering-summary-sub">Loading registry…</span>
         </div>
 
+        <details class="lowering-glossary">
+          <summary>Plain-English guide to registry terms</summary>
+          <dl class="lowering-glossary-grid">
+            <div>
+              <dt>Syntax × Semantics</dt>
+              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
+            </div>
+            <div>
+              <dt>Solved IR</dt>
+              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
+            </div>
+            <div>
+              <dt>Narrow-Waist IR</dt>
+              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
+            </div>
+          </dl>
+        </details>
+
         <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
         <div class="table-scroll">
           <table class="data-table lowering-table">
@@ -689,7 +763,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           </div>
         </div>
 
-        <div class="bench-callout lowering-callout">
+        <div class="bench-callout lowering-callout" id="whitepaper">
           <div>
             <h3>Research White Paper: Transactional DSL Interfaces for Closed-World Agent Synthesis</h3>
             <p>
@@ -716,6 +790,24 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
             Five repositories exist today. Planned Stage 2–3 briefs live inside the umbrella repo until they clear their release gate.
           </p>
         </div>
+        <details class="lowering-glossary">
+          <summary>Plain-English guide to registry terms</summary>
+          <dl class="lowering-glossary-grid">
+            <div>
+              <dt>Syntax × Semantics</dt>
+              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
+            </div>
+            <div>
+              <dt>Solved IR</dt>
+              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
+            </div>
+            <div>
+              <dt>Narrow-Waist IR</dt>
+              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
+            </div>
+          </dl>
+        </details>
+
         <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
         <div class="table-scroll">
           <table class="data-table">
@@ -758,6 +850,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <a href="https://github.com/sculta-variants" target="_blank" rel="noopener noreferrer">GitHub Org</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/00-suite-charter.md" target="_blank" rel="noopener noreferrer">Suite Charter</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/04-benchmark-methodology.md" target="_blank" rel="noopener noreferrer">Test Methodology</a>
+        <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Research White Paper</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">Language Map</a>
         <span class="mono" id="footer-sync-ts">SYNC: 2026-12-19</span>

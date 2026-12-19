@@ -222,6 +222,7 @@ body {
 #variants,
 #variant-detail,
 #lowering-map,
+#whitepaper,
 #repos,
 .expanded-item {
   scroll-margin-top: 20px;
@@ -2016,6 +2017,51 @@ main, .shell, .opening-band, .sheet-section {
   min-width: 920px;
 }
 
+.lowering-glossary {
+  margin-bottom: 16px;
+  border: 1px solid var(--rule);
+  background: var(--vellum-paper);
+}
+
+.lowering-glossary summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  list-style-position: inside;
+}
+
+.lowering-glossary summary:hover {
+  background: var(--vellum-band);
+}
+
+.lowering-glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.lowering-glossary-grid dt {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.lowering-glossary-grid dd {
+  color: var(--ink-secondary);
+}
+
 .lowering-row {
   cursor: pointer;
   transition: background 120ms var(--ease-draft);
@@ -2375,7 +2421,8 @@ main, .shell, .opening-band, .sheet-section {
   .spec-mid,
   .spec-grid-bottom,
   .spec-meta-strip,
-  .lowering-detail-grid {
+  .lowering-detail-grid,
+  .lowering-glossary-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .wave-row {

@@ -474,23 +474,66 @@ function hydrateSpecimens(data) {
 
 function hydrateLivePanelTab(data) {
   const latestPick = activeLivePanel(data);
+  const fastPanel = data.benchmarks.gate1_live_panel_v1_5_fast_canary;
   const v1Panel = data.benchmarks.gate1_live_panel_v1_0;
-  const v1Total = v1Panel && v1Panel.tools
-    ? (v1Panel.tools["sculta-doc"].runs || 0) + (v1Panel.tools["chrome-html"].runs || 0) + (v1Panel.tools["python-pptx"].runs || 0)
-    : 0;
-  const latestTotal = latestPick.panel && latestPick.panel.tools
-    ? (latestPick.panel.tools["sculta-doc"].runs || 0) + (latestPick.panel.tools["chrome-html"].runs || 0) + (latestPick.panel.tools["python-pptx"].runs || 0)
-    : 0;
+  const totalRunsOf = (p) => (p && p.tools
+    ? (p.tools["sculta-doc"].runs || 0) + (p.tools["chrome-html"].runs || 0) + (p.tools["python-pptx"].runs || 0)
+    : 0);
+  const v1Total = totalRunsOf(v1Panel);
+  const fastTotal = totalRunsOf(fastPanel);
+  const latestTotal = totalRunsOf(latestPick.panel);
 
   const latestBtn = document.getElementById("runset-latest-btn");
+  const fastBtn = document.getElementById("runset-fast-btn");
   const v1Btn = document.getElementById("runset-v1-btn");
   if (latestBtn) latestBtn.textContent = `${latestPick.label} (${latestTotal} runs)`;
+  if (fastBtn) {
+    if (fastPanel && fastPanel.tools) {
+      fastBtn.hidden = false;
+      fastBtn.textContent = `${data.benchmarks.gate1_live_panel_v1_5_fast_canary_label || "v1.5.4 fast canary"} (${fastTotal} runs)`;
+    } else {
+      fastBtn.hidden = true;
+    }
+  }
   if (v1Btn) v1Btn.textContent = `v1.0 Baseline (${v1Total} runs)`;
 
   function renderRunset(mode) {
-    const pick = mode === "v1" && v1Panel
-      ? { panel: v1Panel, label: "v1.0 baseline", sourceFile: "gate1_panel_summary.json", totalRuns: v1Total, isV1: true }
-      : { panel: latestPick.panel, label: latestPick.label, sourceFile: latestPick.sourceFile, totalRuns: latestTotal, isV1: latestPick.sourceFile === "gate1_panel_summary.json" };
+    let pick;
+    if (mode === "v1" && v1Panel) {
+      pick = {
+        panel: v1Panel,
+        label: "v1.0 baseline",
+        sourceFile: "gate1_panel_summary.json",
+        totalRuns: v1Total,
+        isV1: true,
+        isFast: false,
+        reuseNote: "",
+        judgeNote: "2 flagship judges/run."
+      };
+    } else if (mode === "fast" && fastPanel && fastPanel.tools) {
+      pick = {
+        panel: fastPanel,
+        label: data.benchmarks.gate1_live_panel_v1_5_fast_canary_label || "v1.5.4 fast canary",
+        sourceFile: data.benchmarks.gate1_live_panel_v1_5_fast_canary_source || "gate1_panel_v1_5_4_fast_canary_summary.json",
+        totalRuns: fastTotal,
+        isV1: false,
+        isFast: true,
+        reuseNote: " (18 Chrome/PPTX runs reused from locked v1.5.2 fast baselines)",
+        judgeNote: "1 fast judge/run — compare visual scores within tier."
+      };
+    } else {
+      const isLatestCanary = latestPick.sourceFile !== "gate1_panel_summary.json" && latestPick.sourceFile.includes("canary");
+      pick = {
+        panel: latestPick.panel,
+        label: latestPick.label,
+        sourceFile: latestPick.sourceFile,
+        totalRuns: latestTotal,
+        isV1: latestPick.sourceFile === "gate1_panel_summary.json",
+        isFast: false,
+        reuseNote: isLatestCanary ? " (18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines)" : "",
+        judgeNote: "2 flagship judges/run."
+      };
+    }
     const live = pick.panel;
     const sc = live.tools["sculta-doc"];
     const ch = live.tools["chrome-html"];
@@ -509,7 +552,9 @@ function hydrateLivePanelTab(data) {
         : null;
       const bodyText = pick.isV1
         ? `Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% of independent PDF checks (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) and used ${fmt(ratioTok, 1)}× fewer tokens per valid document than Chrome (${fmt(ratioPptx, 1)}× vs python-pptx). Fix retries (${fmt(sc.mean_repair_turns, 2)}) and visual score (${fmt(sc.mean_blind_score, 2)} vs Chrome ${fmt(ch.mean_blind_score, 2)}) kept the gate at ${status}.`
-        : `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 in v1.0. ` : ""}Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries.`;
+        : pick.isFast
+          ? `Fast-tier models matched flagship reliability (${fmt(sc.pass_rate_pct, 1)}% pass, ${timeoutText(sc.timed_out_runs)}) at $${fmt(sc.cost_per_passing_artifact_usd, 4)} per valid doc. Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`
+          : `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 in v1.0. ` : ""}Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`;
       verdictSlot.appendChild(
         el("div", { class: status === "GO" ? "bench-callout" : "bench-callout iterate" }, [
           el("div", {}, [
@@ -534,7 +579,7 @@ function hydrateLivePanelTab(data) {
             { label: `python-pptx (${timeoutText(px.timed_out_runs)})`, value: px.pass_rate_pct, display: `${fmt(px.pass_rate_pct, 1)}% (${px.verified_passes}/${px.runs})`, tone: "iterate" }
           ],
           100,
-          `Independent PDF and PowerPoint checks across Claude, Codex, and Antigravity. Source: ${pick.sourceFile}.`,
+          `Independent PDF and PowerPoint checks across Claude, Codex, and Antigravity. Source: ${pick.sourceFile} (committed snapshot in data/status.json).`,
           "100%"
         )
       );
@@ -550,7 +595,7 @@ function hydrateLivePanelTab(data) {
             { label: "python-pptx", value: px.tokens_per_passing_artifact, display: `${fmtInt(px.tokens_per_passing_artifact)} tok`, tone: "iterate" }
           ],
           maxTok,
-          `Counts tokens wasted on failed and timed-out runs too. Source: ${pick.sourceFile}.`,
+          `Counts tokens wasted on failed and timed-out runs too. Source: ${pick.sourceFile} (committed snapshot in data/status.json).`,
           `${fmtInt(maxTok)} tok`
         )
       );
@@ -566,7 +611,7 @@ function hydrateLivePanelTab(data) {
             { label: "python-pptx", value: px.cost_per_passing_artifact_usd, display: `$${fmt(px.cost_per_passing_artifact_usd, 2)}`, tone: "iterate" }
           ],
           maxCost,
-          `Real cost to finish one deliverable that passes independent checks. Source: ${pick.sourceFile}.`,
+          `Real cost to finish one deliverable that passes independent checks. Source: ${pick.sourceFile} (committed snapshot in data/status.json).`,
           `$${fmt(maxCost, 2)}`
         )
       );
@@ -574,14 +619,14 @@ function hydrateLivePanelTab(data) {
       plates.appendChild(
         buildBarPlate(
           "Blind Visual Quality (0–5)",
-          "non-author judges · higher is better",
+          `${pick.isFast ? "1 fast judge/run · within-tier only" : "2 flagship judges/run · higher is better"}`,
           [
             { label: `Sculta-Doc (${pick.label})`, value: sc.mean_blind_score, display: `${fmt(sc.mean_blind_score, 2)} / 5.00`, tone: "pass" },
             { label: "Chrome HTML", value: ch.mean_blind_score, display: `${fmt(ch.mean_blind_score, 2)} / 5.00`, tone: "muted" },
             { label: "python-pptx", value: px.mean_blind_score, display: `${fmt(px.mean_blind_score, 2)} / 5.00`, tone: "iterate" }
           ],
           5,
-          `Scores rated without knowing which tool created the page. Source: ${pick.sourceFile}.`,
+          `Scores rated without knowing which tool created the page. ${pick.judgeNote} Source: ${pick.sourceFile}.`,
           "5.00"
         )
       );
@@ -592,9 +637,7 @@ function hydrateLivePanelTab(data) {
 
     const tableNote = document.getElementById("live-table-note");
     if (tableNote) {
-      const isCanary = !pick.isV1 && pick.sourceFile.includes("canary");
-      const reuseNote = isCanary ? " (18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines)" : "";
-      tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity.${reuseNote} Source: sculta-bench/results/${pick.sourceFile}.`;
+      tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity.${pick.reuseNote} ${pick.judgeNote} Source: local gitignored sculta-bench/results/${pick.sourceFile}, committed here in data/status.json.`;
     }
 
     const tbody = document.getElementById("live-provider-tbody");
@@ -638,7 +681,7 @@ function hydrateLivePanelTab(data) {
   const runsetBtns = Array.from(document.querySelectorAll(".filter-btn[data-runset]"));
   runsetBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const mode = btn.dataset.runset === "v1" ? "v1" : "latest";
+      const mode = btn.dataset.runset === "v1" ? "v1" : (btn.dataset.runset === "fast" ? "fast" : "latest");
       runsetBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
       renderRunset(mode);
     });
@@ -1213,18 +1256,28 @@ function renderSpecSheet(v, isExpanded = false) {
   );
 
   const isUmbrella = v.repo_url === "https://github.com/sculta-variants/sculta-variants";
-  nodes.push(
-    el("div", { class: "spec-links" }, [
-      el("a", { class: "btn btn-vellum", href: v.repo_url, target: "_blank", rel: "noopener noreferrer" }, [
-        isUmbrella ? "View Umbrella Repo" : "Open Repository",
-        externalArrowSvg()
-      ]),
-      el("a", { class: "btn btn-vellum-ghost", href: v.doc_url, target: "_blank", rel: "noopener noreferrer" }, [
-        isNotional ? "Read Design Brief" : "Read Module Brief",
-        externalArrowSvg()
-      ])
+  const specLinkNodes = [
+    el("a", { class: "btn btn-vellum", href: v.repo_url, target: "_blank", rel: "noopener noreferrer" }, [
+      isUmbrella ? "View Umbrella Repo" : "Open Repository",
+      externalArrowSvg()
+    ]),
+    el("a", { class: "btn btn-vellum-ghost", href: v.doc_url, target: "_blank", rel: "noopener noreferrer" }, [
+      isNotional ? "Read Design Brief" : "Read Module Brief",
+      externalArrowSvg()
     ])
-  );
+  ];
+  if (Array.isArray(v.extra_links)) {
+    for (const lnk of v.extra_links) {
+      if (!lnk || !lnk.url || !lnk.label) continue;
+      specLinkNodes.push(
+        el("a", { class: "btn btn-vellum-ghost", href: lnk.url, target: "_blank", rel: "noopener noreferrer" }, [
+          lnk.label,
+          externalArrowSvg()
+        ])
+      );
+    }
+  }
+  nodes.push(el("div", { class: "spec-links" }, specLinkNodes));
 
   if (isExpanded) {
     nodes.forEach((n) => sheet.appendChild(n));
@@ -1481,6 +1534,15 @@ async function boot() {
   initScrollFadeListeners();
   initCopyButtons();
   initFlowChart(null);
+
+  document.querySelectorAll('a[href="#panel-protocol"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      activateTabById("panel-protocol");
+      history.replaceState(null, "", "#panel-protocol");
+      document.getElementById("benchmarks")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
 
   try {
     const res = await fetch("./data/status.json", { cache: "no-store" });
