@@ -1,0 +1,1099 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T02:48:43Z",
+  "org_name": "sculta-variants",
+  "org_url": "https://github.com/sculta-variants",
+  "site_url": "https://sculta-variants.github.io/",
+  "license": "AGPL-3.0-only",
+  "repos": [
+    {
+      "name": "sculta-variants",
+      "url": "https://github.com/sculta-variants/sculta-variants",
+      "role": "Umbrella repo, architecture charter, stage briefs & benchmark reports",
+      "sha": "cd701d90d1b6de53417e7d35d675a7d60bccd908",
+      "short_sha": "cd701d9",
+      "date": "2026-12-18",
+      "subject": "chore: bump sculta-doc and sculta-bench for Stage 1.5"
+    },
+    {
+      "name": "sculta-core",
+      "url": "https://github.com/sculta-variants/sculta-core",
+      "role": "Shared Rust protocol crates (tx, lint, meta, proof, mcp)",
+      "sha": "3140efbefdd51320528630ff287b470c5403374e",
+      "short_sha": "3140efb",
+      "date": "2026-12-17",
+      "subject": "feat(meta,lint): add REPRODUCIBILITY code and version lockfile provenance"
+    },
+    {
+      "name": "sculta-doc",
+      "url": "https://github.com/sculta-variants/sculta-doc",
+      "role": "Stage 1 Typst host, @sculta/doc:0.1.0 stdlib, CLI & MCP server",
+      "sha": "f240f67ca09908d9e6b3ddad0216cde57f44472a",
+      "short_sha": "f240f67",
+      "date": "2026-12-18",
+      "subject": "feat: upgrade @sculta/doc v1.5 craft, delivery contracts, and recipes"
+    },
+    {
+      "name": "sculta-bench",
+      "url": "https://github.com/sculta-variants/sculta-bench",
+      "role": "Independent Poppler/OOXML oracles & Gate benchmark harnesses",
+      "sha": "3f10d69d3db864e43e8a8ff14e3e3e1f4d0515a1",
+      "short_sha": "3f10d69",
+      "date": "2026-12-18",
+      "subject": "bench: label light/dark Gate 1 assets and point prompts to recipes"
+    },
+    {
+      "name": "sculta-variants.github.io",
+      "url": "https://github.com/sculta-variants/sculta-variants.github.io",
+      "role": "Zero-build public status, benchmarks & variant showcase site",
+      "sha": "571c7493ebbbcaa2d01019da49e2dca6f3548d43",
+      "short_sha": "571c749",
+      "date": "2026-12-18",
+      "subject": "chore: bootstrap GitHub Pages repository"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-0",
+      "label": "Stage 0",
+      "title": "Shared Protocol Foundation",
+      "modules": [
+        "sculta-core",
+        "sculta-bench"
+      ],
+      "status": "Complete",
+      "state": "done",
+      "detail": "6-crate Rust foundation (tx, lint, meta, proof, mcp, core), standardized exit codes (0/1/2/3), silent-when-clean lint envelope, and Poppler/OOXML external oracles."
+    },
+    {
+      "id": "stage-1",
+      "label": "Stage 1",
+      "title": "Sculta-Doc v1.0 & Gate 1",
+      "modules": [
+        "sculta-doc"
+      ],
+      "status": "Systems PASS \u00b7 Panel ITERATE",
+      "state": "iterate",
+      "detail": "v1.0 systems snapshot passed 20/20 at 4.19 ms warm MCP (214.5x vs Chrome PDF+PNG); later v1.5 systems run with labeled SVG/dark assets measured 4.75 ms (200.3x). 72-run live 3-provider panel hit 95.83% oracle pass with 0/24 timeouts and 2.33x\u20134.38x fewer tokens per passing artifact, but flagged raw repair turns (1.07x) and blind aesthetics (3.74 vs Chrome 4.39)."
+    },
+    {
+      "id": "stage-1-5",
+      "label": "Stage 1.5",
+      "title": "Correctness, Craft & Ergonomics",
+      "modules": [
+        "sculta-doc",
+        "sculta-bench"
+      ],
+      "status": "Canary running",
+      "state": "active",
+      "detail": "All Stage 1.5 engineering shipped (semantic page ownership, strict export parity, 4 WCAG-AA themes, new primitives, recipes, labeled light/dark assets). smoke-3 live canary (27 runs + 18 blind verdicts) is currently running."
+    },
+    {
+      "id": "stage-2",
+      "label": "Stage 2",
+      "title": "Sculta-2D & Shared 2D Crates",
+      "modules": [
+        "sculta-2d"
+      ],
+      "status": "Queued (behind Gate 1 GO)",
+      "state": "queued",
+      "detail": "Flagship pure-Rust constraint solver, orthogonal router (sculta-route), glyph-aware Scene IR (sculta-scene2d), and 5 domain packs (figure, arch, plan, cad2d, wire)."
+    },
+    {
+      "id": "stage-3",
+      "label": "Stage 3",
+      "title": "Compounding Verticals & Pipeline Stages",
+      "modules": [
+        "sculta-eda",
+        "sculta-motion",
+        "sculta-viz",
+        "sculta-img",
+        "sculta-audio",
+        "sculta-stage",
+        "sculta-slice"
+      ],
+      "status": "Specified",
+      "state": "planned",
+      "detail": "Portfolio briefs complete for EDA, Motion, Viz, Img, Audio, 3D Staging (Stage 3D), and closed-snapshot SQL slicing \u2014 reusing sculta-core, sculta-scene2d, and sculta-route."
+    }
+  ],
+  "protocol": {
+    "mechanisms": [
+      {
+        "title": "Tiny MCP surface",
+        "detail": "4 flat verbs (<1,000 schema tokens total); docs load lazily via inspect(topic=...)."
+      },
+      {
+        "title": "Semantic addressing",
+        "detail": "Targets intrinsic roles (top_rim, card_metrics, east_of) instead of raw coordinates or UUIDs."
+      },
+      {
+        "title": "CoW transactions",
+        "detail": "strict=true rolls back state atomically in milliseconds on syntax or lint errors."
+      },
+      {
+        "title": "Zero-ML structural lint",
+        "detail": "Mathematically decidable checks run in milliseconds; clean runs emit minimal tokens."
+      },
+      {
+        "title": "CPU PNG proof grids",
+        "detail": "Inline contact sheets verify layout without launching a browser or GPU window."
+      },
+      {
+        "title": "80/20 scope amputation",
+        "detail": "Refuses legacy round-tripping, GUIs, and subjective retouching to protect determinism."
+      }
+    ],
+    "verbs": [
+      {
+        "name": "eval",
+        "role": "Compile source against CoW state, lint, optionally export + inline PNG proof."
+      },
+      {
+        "name": "inspect",
+        "role": "Read metrics, lint diagnostics, anchors, or lazy topic docs without mutating state."
+      },
+      {
+        "name": "tx",
+        "role": "checkpoint | rollback | undo | reset | finalize immutable version locks."
+      },
+      {
+        "name": "export",
+        "role": "Emit verified artifacts (.pdf/.svg/.png/.wav/.step) + .sculta-meta.json sidecar."
+      }
+    ],
+    "exit_codes": [
+      {
+        "code": "0",
+        "meaning": "Success (clean; warnings allowed)",
+        "effect": "Committed"
+      },
+      {
+        "code": "1",
+        "meaning": "Syntax, eval, or domain kernel failure",
+        "effect": "Rolled back (strict)"
+      },
+      {
+        "code": "2",
+        "meaning": "CLI usage, missing file, or I/O error",
+        "effect": "No state change"
+      },
+      {
+        "code": "3",
+        "meaning": "Strict deterministic lint failure",
+        "effect": "Rolled back (strict)"
+      }
+    ],
+    "tiers": [
+      {
+        "tier": "Tier 1",
+        "strategy": "Wrap pretrained DSL",
+        "examples": "Sculta-Viz (Vega-Lite), sculta-slice (DuckDB SQL)"
+      },
+      {
+        "tier": "Tier 2",
+        "strategy": "Pretrained DSL + semantic stdlib",
+        "examples": "Sculta-Doc (Typst + @sculta/doc), Sculta-Stage (manifest + adapter)"
+      },
+      {
+        "tier": "Tier 3",
+        "strategy": "Minimal Sculta-Pipe DSL",
+        "examples": "Sculta-2D, Sculta-EDA, Sculta-Motion, Sculta-Img, Sculta-Audio"
+      }
+    ]
+  },
+  "benchmarks": {
+    "original_sculta_vs_blender": {
+      "source_url": "https://github.com/wrong-nebula/sculta",
+      "baseline": "Headless Blender 5.3 (bpy)",
+      "scope": "12 recent models across 9 labs (67 paired trials + 8-model cold eval suite)",
+      "cold_eval_ms": {
+        "sculta": 15.3,
+        "baseline": 1306.8,
+        "ratio": 85.4
+      },
+      "pass_rate_pct": {
+        "sculta_low": 95.5,
+        "sculta_high": 100.0,
+        "baseline": 79.1,
+        "delta_pp": 16.4
+      },
+      "completion_tokens_ratio": 3.49,
+      "peak_rss_mb": {
+        "sculta_low": 6.1,
+        "sculta_high": 13.5,
+        "baseline": 223.0
+      },
+      "binary_mb": {
+        "sculta": 1.7,
+        "baseline": 953.0
+      },
+      "mcp_schema_tokens": 900
+    },
+    "gate1_v1_systems_snapshot": {
+      "warm_p50_ms": 4.19,
+      "chrome_pdf_plus_png_p50_ms": 898.83,
+      "speedup_vs_chrome_pdf_plus_png": 214.53,
+      "mcp_schema_tokens": 591,
+      "note": "Recorded before Stage 1.5 labeled SVG/dark assets & upgraded @sculta/doc defaults."
+    },
+    "gate1_systems": {
+      "suite": "gate1_doc_20",
+      "version": "1.0.0",
+      "environment": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python": "3.13.18",
+        "sculta_bin": "../sculta-doc/target/release/sculta-doc",
+        "chrome_bin": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "warm_runs_per_task": 5,
+        "baseline_runs_per_task": 3
+      },
+      "summary": {
+        "tasks_total": 20,
+        "mcp_schema_tokens": 595,
+        "sculta_doc": {
+          "oracle_passed": 20,
+          "oracle_pass_rate_pct": 100.0,
+          "warm_p50_ms": 4.75,
+          "warm_p95_ms": 8.17,
+          "cold_p50_ms": 21.76,
+          "cold_p95_ms": 26.22,
+          "median_peak_rss_mb": 28.77,
+          "max_peak_rss_mb": 46.0,
+          "disk_mb": 44.18,
+          "mean_source_tokens": 495.6
+        },
+        "chrome_html_pdf": {
+          "oracle_passed": 20,
+          "oracle_pass_rate_pct": 100.0,
+          "pdf_p50_ms": 787.56,
+          "pdf_p95_ms": 804.38,
+          "pdf_plus_png_p50_ms": 951.18,
+          "pdf_plus_png_p95_ms": 1158.4,
+          "median_peak_rss_mb": 199.96,
+          "max_peak_rss_mb": 207.72,
+          "disk_mb": 1502.11,
+          "mean_source_tokens": 1636.8
+        },
+        "python_pptx": {
+          "oracle_passed": 20,
+          "oracle_pass_rate_pct": 100.0,
+          "p50_ms": 124.7,
+          "p95_ms": 150.63,
+          "median_peak_rss_mb": 41.14,
+          "max_peak_rss_mb": 43.34,
+          "disk_mb": 35.05,
+          "mean_source_tokens": 5151.2
+        },
+        "ratios": {
+          "warm_speedup_vs_chrome_pdf": 165.86,
+          "warm_speedup_vs_chrome_pdf_plus_png": 200.31,
+          "cold_speedup_vs_chrome_pdf_plus_png": 43.72,
+          "warm_speedup_vs_python_pptx": 26.26,
+          "html_to_sculta_source_token_ratio": 3.3,
+          "pptx_to_sculta_source_token_ratio": 10.39
+        },
+        "by_category": {
+          "Executive / Pitch Slides (16:9)": {
+            "tasks": 6,
+            "sculta_oracle_ok": 6,
+            "chrome_oracle_ok": 6,
+            "pptx_oracle_ok": 6
+          },
+          "Data & Comparison Decks": {
+            "tasks": 5,
+            "sculta_oracle_ok": 5,
+            "chrome_oracle_ok": 5,
+            "pptx_oracle_ok": 5
+          },
+          "Technical Briefs & Specs (Letter/A4)": {
+            "tasks": 5,
+            "sculta_oracle_ok": 5,
+            "chrome_oracle_ok": 5,
+            "pptx_oracle_ok": 5
+          },
+          "Posters & One-Pagers": {
+            "tasks": 4,
+            "sculta_oracle_ok": 4,
+            "chrome_oracle_ok": 4,
+            "pptx_oracle_ok": 4
+          }
+        }
+      },
+      "sculta_doc_bench": {
+        "warm_p50_ms": 3.95,
+        "warm_p95_ms": 7.37,
+        "internal_passed": 20,
+        "oracle_passed": 20,
+        "tasks_total": 20
+      },
+      "per_category": [
+        {
+          "category": "Executive / Pitch Slides (16:9)",
+          "tasks": 6,
+          "sculta_warm_med_ms": 5.24,
+          "chrome_pdf_png_med_ms": 1011.01,
+          "sculta_oracle_passed": 6,
+          "chrome_oracle_passed": 6,
+          "pptx_oracle_passed": 6
+        },
+        {
+          "category": "Data & Comparison Decks",
+          "tasks": 5,
+          "sculta_warm_med_ms": 4.05,
+          "chrome_pdf_png_med_ms": 927.31,
+          "sculta_oracle_passed": 5,
+          "chrome_oracle_passed": 5,
+          "pptx_oracle_passed": 5
+        },
+        {
+          "category": "Technical Briefs & Specs (Letter/A4)",
+          "tasks": 5,
+          "sculta_warm_med_ms": 7.81,
+          "chrome_pdf_png_med_ms": 961.45,
+          "sculta_oracle_passed": 5,
+          "chrome_oracle_passed": 5,
+          "pptx_oracle_passed": 5
+        },
+        {
+          "category": "Posters & One-Pagers",
+          "tasks": 4,
+          "sculta_warm_med_ms": 6.16,
+          "chrome_pdf_png_med_ms": 879.48,
+          "sculta_oracle_passed": 4,
+          "chrome_oracle_passed": 4,
+          "pptx_oracle_passed": 4
+        }
+      ]
+    },
+    "gate1_live_panel_v1_0": {
+      "suite": "gate1_doc_20",
+      "gate_status": "ITERATE",
+      "completion_token_reduction": {
+        "vs_chrome-html": 1.07,
+        "vs_python-pptx": 1.05
+      },
+      "blind_gate_passed": false,
+      "tools": {
+        "chrome-html": {
+          "runs": 24,
+          "completed_runs": 16,
+          "timed_out_runs": 8,
+          "verified_passes": 15,
+          "pass_rate_pct": 62.5,
+          "degenerate_runs": 0,
+          "mean_completion_tokens": 13938.1,
+          "mean_completion_tokens_all_runs": 19831.0,
+          "tokens_per_passing_artifact": 31729.7,
+          "mean_turns": 12.38,
+          "mean_repair_turns": 2.46,
+          "mean_blind_score": 4.39,
+          "cost_per_passing_artifact_usd": 1.0946
+        },
+        "python-pptx": {
+          "runs": 24,
+          "completed_runs": 12,
+          "timed_out_runs": 12,
+          "verified_passes": 6,
+          "pass_rate_pct": 25.0,
+          "degenerate_runs": 0,
+          "mean_completion_tokens": 13652.2,
+          "mean_completion_tokens_all_runs": 14899.0,
+          "tokens_per_passing_artifact": 59596.0,
+          "mean_turns": 10.62,
+          "mean_repair_turns": 3.71,
+          "mean_blind_score": 3.14,
+          "cost_per_passing_artifact_usd": 1.7915
+        },
+        "sculta-doc": {
+          "runs": 24,
+          "completed_runs": 24,
+          "timed_out_runs": 0,
+          "verified_passes": 23,
+          "pass_rate_pct": 95.83,
+          "degenerate_runs": 0,
+          "mean_completion_tokens": 13027.2,
+          "mean_completion_tokens_all_runs": 13027.2,
+          "tokens_per_passing_artifact": 13593.6,
+          "mean_turns": 15.42,
+          "mean_repair_turns": 5.12,
+          "mean_blind_score": 3.74,
+          "cost_per_passing_artifact_usd": 0.7185
+        }
+      },
+      "by_provider": {
+        "agy": {
+          "chrome-html": {
+            "runs": 8,
+            "completed_runs": 2,
+            "timed_out_runs": 6,
+            "verified_passes": 2,
+            "pass_rate_pct": 25.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 31531.0,
+            "mean_completion_tokens_all_runs": 39465.1,
+            "tokens_per_passing_artifact": 157860.5,
+            "mean_turns": 14.0,
+            "mean_repair_turns": 2.38,
+            "mean_blind_score": 4.24,
+            "cost_per_passing_artifact_usd": 3.9497
+          },
+          "python-pptx": {
+            "runs": 8,
+            "completed_runs": 3,
+            "timed_out_runs": 5,
+            "verified_passes": 0,
+            "pass_rate_pct": 0.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 39935.3,
+            "mean_completion_tokens_all_runs": 39106.1,
+            "tokens_per_passing_artifact": null,
+            "mean_turns": 13.5,
+            "mean_repair_turns": 6.0,
+            "mean_blind_score": 3.35,
+            "cost_per_passing_artifact_usd": null
+          },
+          "sculta-doc": {
+            "runs": 8,
+            "completed_runs": 8,
+            "timed_out_runs": 0,
+            "verified_passes": 7,
+            "pass_rate_pct": 87.5,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 25415.5,
+            "mean_completion_tokens_all_runs": 25415.5,
+            "tokens_per_passing_artifact": 29046.3,
+            "mean_turns": 21.12,
+            "mean_repair_turns": 7.12,
+            "mean_blind_score": 3.8,
+            "cost_per_passing_artifact_usd": 1.1784
+          }
+        },
+        "claude": {
+          "chrome-html": {
+            "runs": 8,
+            "completed_runs": 6,
+            "timed_out_runs": 2,
+            "verified_passes": 6,
+            "pass_rate_pct": 75.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 23727.8,
+            "mean_completion_tokens_all_runs": 17830.4,
+            "tokens_per_passing_artifact": 23773.8,
+            "mean_turns": 18.12,
+            "mean_repair_turns": 4.12,
+            "mean_blind_score": 4.35,
+            "cost_per_passing_artifact_usd": 1.1201
+          },
+          "python-pptx": {
+            "runs": 8,
+            "completed_runs": 1,
+            "timed_out_runs": 7,
+            "verified_passes": 0,
+            "pass_rate_pct": 0.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 26502.0,
+            "mean_completion_tokens_all_runs": 3401.1,
+            "tokens_per_passing_artifact": null,
+            "mean_turns": 12.88,
+            "mean_repair_turns": 4.38,
+            "mean_blind_score": 3.23,
+            "cost_per_passing_artifact_usd": null
+          },
+          "sculta-doc": {
+            "runs": 8,
+            "completed_runs": 8,
+            "timed_out_runs": 0,
+            "verified_passes": 8,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 12156.6,
+            "mean_completion_tokens_all_runs": 12156.6,
+            "tokens_per_passing_artifact": 12156.6,
+            "mean_turns": 17.62,
+            "mean_repair_turns": 5.88,
+            "mean_blind_score": 3.76,
+            "cost_per_passing_artifact_usd": 0.7788
+          }
+        },
+        "codex": {
+          "chrome-html": {
+            "runs": 8,
+            "completed_runs": 8,
+            "timed_out_runs": 0,
+            "verified_passes": 7,
+            "pass_rate_pct": 87.5,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 2197.6,
+            "mean_completion_tokens_all_runs": 2197.6,
+            "tokens_per_passing_artifact": 2511.6,
+            "mean_turns": 5.0,
+            "mean_repair_turns": 0.88,
+            "mean_blind_score": 4.59,
+            "cost_per_passing_artifact_usd": 0.2571
+          },
+          "python-pptx": {
+            "runs": 8,
+            "completed_runs": 8,
+            "timed_out_runs": 0,
+            "verified_passes": 6,
+            "pass_rate_pct": 75.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 2189.8,
+            "mean_completion_tokens_all_runs": 2189.8,
+            "tokens_per_passing_artifact": 2919.7,
+            "mean_turns": 5.5,
+            "mean_repair_turns": 0.75,
+            "mean_blind_score": 2.89,
+            "cost_per_passing_artifact_usd": 0.3021
+          },
+          "sculta-doc": {
+            "runs": 8,
+            "completed_runs": 8,
+            "timed_out_runs": 0,
+            "verified_passes": 8,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 1509.4,
+            "mean_completion_tokens_all_runs": 1509.4,
+            "tokens_per_passing_artifact": 1509.4,
+            "mean_turns": 7.5,
+            "mean_repair_turns": 2.38,
+            "mean_blind_score": 3.66,
+            "cost_per_passing_artifact_usd": 0.2558
+          }
+        }
+      },
+      "by_category": {
+        "Data & Comparison Decks": {
+          "chrome-html": {
+            "runs": 6,
+            "completed_runs": 6,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 50.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 17832.8,
+            "mean_completion_tokens_all_runs": 17832.8,
+            "tokens_per_passing_artifact": 35665.7,
+            "mean_turns": 12.33,
+            "mean_repair_turns": 2.17,
+            "mean_blind_score": 4.46,
+            "cost_per_passing_artifact_usd": 1.3671
+          },
+          "python-pptx": {
+            "runs": 6,
+            "completed_runs": 3,
+            "timed_out_runs": 3,
+            "verified_passes": 2,
+            "pass_rate_pct": 33.33,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 13484.7,
+            "mean_completion_tokens_all_runs": 14080.8,
+            "tokens_per_passing_artifact": 42242.5,
+            "mean_turns": 10.0,
+            "mean_repair_turns": 3.33,
+            "mean_blind_score": 3.27,
+            "cost_per_passing_artifact_usd": 1.3386
+          },
+          "sculta-doc": {
+            "runs": 6,
+            "completed_runs": 6,
+            "timed_out_runs": 0,
+            "verified_passes": 6,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 13436.5,
+            "mean_completion_tokens_all_runs": 13436.5,
+            "tokens_per_passing_artifact": 13436.5,
+            "mean_turns": 16.83,
+            "mean_repair_turns": 5.83,
+            "mean_blind_score": 3.54,
+            "cost_per_passing_artifact_usd": 0.7219
+          }
+        },
+        "Executive / Pitch Slides (16:9)": {
+          "chrome-html": {
+            "runs": 6,
+            "completed_runs": 3,
+            "timed_out_runs": 3,
+            "verified_passes": 4,
+            "pass_rate_pct": 66.67,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 7994.0,
+            "mean_completion_tokens_all_runs": 18458.5,
+            "tokens_per_passing_artifact": 27687.8,
+            "mean_turns": 13.33,
+            "mean_repair_turns": 2.67,
+            "mean_blind_score": 4.57,
+            "cost_per_passing_artifact_usd": 0.9133
+          },
+          "python-pptx": {
+            "runs": 6,
+            "completed_runs": 4,
+            "timed_out_runs": 2,
+            "verified_passes": 1,
+            "pass_rate_pct": 16.67,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 17274.5,
+            "mean_completion_tokens_all_runs": 18246.3,
+            "tokens_per_passing_artifact": 109478.0,
+            "mean_turns": 11.83,
+            "mean_repair_turns": 3.33,
+            "mean_blind_score": 2.55,
+            "cost_per_passing_artifact_usd": 3.7639
+          },
+          "sculta-doc": {
+            "runs": 6,
+            "completed_runs": 6,
+            "timed_out_runs": 0,
+            "verified_passes": 6,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 12469.5,
+            "mean_completion_tokens_all_runs": 12469.5,
+            "tokens_per_passing_artifact": 12469.5,
+            "mean_turns": 15.17,
+            "mean_repair_turns": 5.17,
+            "mean_blind_score": 3.51,
+            "cost_per_passing_artifact_usd": 0.7081
+          }
+        },
+        "Posters & One-Pagers": {
+          "chrome-html": {
+            "runs": 6,
+            "completed_runs": 4,
+            "timed_out_runs": 2,
+            "verified_passes": 6,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 13147.5,
+            "mean_completion_tokens_all_runs": 22000.3,
+            "tokens_per_passing_artifact": 22000.3,
+            "mean_turns": 12.67,
+            "mean_repair_turns": 2.83,
+            "mean_blind_score": 4.53,
+            "cost_per_passing_artifact_usd": 0.8011
+          },
+          "python-pptx": {
+            "runs": 6,
+            "completed_runs": 3,
+            "timed_out_runs": 3,
+            "verified_passes": 1,
+            "pass_rate_pct": 16.67,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 16622.0,
+            "mean_completion_tokens_all_runs": 13778.8,
+            "tokens_per_passing_artifact": 82673.0,
+            "mean_turns": 11.17,
+            "mean_repair_turns": 4.67,
+            "mean_blind_score": 4.06,
+            "cost_per_passing_artifact_usd": 2.1318
+          },
+          "sculta-doc": {
+            "runs": 6,
+            "completed_runs": 6,
+            "timed_out_runs": 0,
+            "verified_passes": 6,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 11630.8,
+            "mean_completion_tokens_all_runs": 11630.8,
+            "tokens_per_passing_artifact": 11630.8,
+            "mean_turns": 14.33,
+            "mean_repair_turns": 4.5,
+            "mean_blind_score": 3.94,
+            "cost_per_passing_artifact_usd": 0.5999
+          }
+        },
+        "Technical Briefs & Specs (Letter/A4)": {
+          "chrome-html": {
+            "runs": 6,
+            "completed_runs": 3,
+            "timed_out_runs": 3,
+            "verified_passes": 2,
+            "pass_rate_pct": 33.33,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 13147.0,
+            "mean_completion_tokens_all_runs": 21032.5,
+            "tokens_per_passing_artifact": 63097.5,
+            "mean_turns": 11.17,
+            "mean_repair_turns": 2.17,
+            "mean_blind_score": 4.02,
+            "cost_per_passing_artifact_usd": 1.9293
+          },
+          "python-pptx": {
+            "runs": 6,
+            "completed_runs": 2,
+            "timed_out_runs": 4,
+            "verified_passes": 2,
+            "pass_rate_pct": 33.33,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 2204.0,
+            "mean_completion_tokens_all_runs": 13490.0,
+            "tokens_per_passing_artifact": 40470.0,
+            "mean_turns": 9.5,
+            "mean_repair_turns": 3.5,
+            "mean_blind_score": 2.7,
+            "cost_per_passing_artifact_usd": 1.0881
+          },
+          "sculta-doc": {
+            "runs": 6,
+            "completed_runs": 6,
+            "timed_out_runs": 0,
+            "verified_passes": 5,
+            "pass_rate_pct": 83.33,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 14571.8,
+            "mean_completion_tokens_all_runs": 14571.8,
+            "tokens_per_passing_artifact": 17486.2,
+            "mean_turns": 15.33,
+            "mean_repair_turns": 5.0,
+            "mean_blind_score": 3.96,
+            "cost_per_passing_artifact_usd": 0.8692
+          }
+        }
+      },
+      "systems_benchmark": {
+        "report_path": "results/gate1_doc_20_report.json",
+        "warm_speedup_vs_chrome_pdf_plus_png": 214.53,
+        "sculta_oracle_pass_rate_pct": 100.0,
+        "systems_gate_passed": true
+      },
+      "overall_gate1_status": "ITERATE"
+    },
+    "gate1_live_panel_v1_5_canary": null,
+    "gate1_live_panel_v1_5": null,
+    "gate1_live_panel_v1_5_status": "in_progress"
+  },
+  "variants": [
+    {
+      "id": "sculta-core",
+      "name": "sculta-core",
+      "stage": "Stage 0",
+      "status": "Shipped",
+      "state": "done",
+      "role": "Shared Rust protocol workspace powering every variant",
+      "replaces": "Ad-hoc per-tool MCP servers, inconsistent errors, and unverified outputs",
+      "tier": "Foundation",
+      "language_stack": "Rust workspace (6 crates: sculta-tx, sculta-lint, sculta-meta, sculta-proof, sculta-mcp, sculta-core)",
+      "summary": "Defines the uniform 4-tool MCP loop (eval, inspect, tx, export), copy-on-write rollback stack, canonical DiagnosticCode registry, silent-when-clean lint envelope, CPU PNG contact-sheet compositor, and .sculta-meta.json / .sculta-lock.json schemas.",
+      "use_cases": [
+        "Give any new Sculta-* tool atomic rollback on exit codes 1 and 3 with zero boilerplate.",
+        "Keep initial MCP tool schemas strictly under 1,000 tokens with lazy inspect(topic=...) docs.",
+        "Compose multi-page or multi-view inline PNG proof contact sheets on CPU without GPUs.",
+        "Exchange bounds, semantic anchors, palette tokens, and version locks across tools via sidecars."
+      ],
+      "example_snippet": "{\n  \"ok\": true,\n  \"strict_failed\": false,\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 0\n  }\n}",
+      "killer_lints": [
+        "R-tree overlap queries",
+        "WCAG 2.1 luminance contrast math",
+        "SHA-256 version lock drift"
+      ],
+      "handoffs": "Owns .sculta-meta.json (schema_version 1.0) and .sculta-lock.json consumed suite-wide.",
+      "amputations": [
+        "No domain-specific rendering kernels",
+        "No network/runtime side-effect orchestration"
+      ],
+      "gate_threshold": "100% unit tests + clippy clean + <1,000 MCP schema tokens enforced in CI.",
+      "repo_url": "https://github.com/sculta-variants/sculta-core",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/00-suite-charter.md"
+    },
+    {
+      "id": "sculta-doc",
+      "name": "Sculta-Doc",
+      "stage": "Stage 1 / 1.5",
+      "status": "Active \u00b7 Re-benchmarking",
+      "state": "active",
+      "role": "Decks, technical briefs, RFCs & A1 conference posters",
+      "replaces": "python-pptx pixel math, LaTeX boilerplate, Marp & headless Chrome HTML\u2192PDF",
+      "tier": "Tier 2 \u00b7 Typst + @sculta/doc:0.1.0",
+      "language_stack": "Pure-Rust Typst 0.15.1 + bundled OFL fonts (IBM Plex Sans/Serif, JetBrains Mono) + Frame-tree linter",
+      "summary": "Compiles native Typst in memory in ~4\u20135 ms warm MCP, traversing resolved Frame trees directly to catch overflow, collisions, slide spills, WCAG contrast defects, DPI/aspect issues, and version-lock drift before rendering an inline PNG proof grid.",
+      "use_cases": [
+        "Generate 16:9 or 4:3 pitch, launch, and lab-update decks with #cover-slide, #bar-chart, #timeline, and bottom-pinned footers.",
+        "Author 2-page RFCs, incident postmortems, and hardware BOM specs in Letter/A4 with zero orphan headings or raw-code collisions.",
+        "Produce single-sheet A1 conference posters enforcing 14pt typography floors and single_sheet page ownership.",
+        "Finalize immutable release one-pagers locked to a pinned UTC date and SHA-256 asset digest via sculta-doc finalize."
+      ],
+      "example_snippet": "#import \"@sculta/doc:0.1.0\": *\n#doc-setup(\n  format: \"deck-16x9\",\n  theme: \"slate-light\",\n)[\n  #cover-slide(title: \"Gate 1\")\n  #slide(title: \"Latency\")[\n    #bar-chart(items: (\n      (\n        label: \"Sculta-Doc\",\n        value: 4.8,\n        display: \"4.8 ms\",\n        tone: \"success\",\n      ),\n    ))\n  ]\n]",
+      "killer_lints": [
+        "OVERFLOW (+ slide/poster spill)",
+        "COLLISION",
+        "CONTRAST (hybrid vector + p10 raster)",
+        "TYPOGRAPHY (+ literal \\$ warning)",
+        "ALIGNMENT",
+        "ASSET_INTEGRITY",
+        "REPRODUCIBILITY"
+      ],
+      "handoffs": "Consumes upstream .svg/.png + .sculta-meta.json via #figure-ref; exports deterministic .pdf/.svg/.png + sidecars.",
+      "amputations": [
+        "No lossless .pptx/.docx/.indd round-tripping",
+        "No network @preview/* fetching",
+        "No slide animations (owned by Sculta-Motion)"
+      ],
+      "gate_threshold": ">= 50x vs Chrome PDF+PNG, >= 2.0x fewer tokens, >= 95% independent oracle pass, blind score >= baseline.",
+      "repo_url": "https://github.com/sculta-variants/sculta-doc",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/01-sculta-doc-brief.md"
+    },
+    {
+      "id": "sculta-2d",
+      "name": "Sculta-2D",
+      "stage": "Stage 2",
+      "status": "Queued (Gate 1 GO)",
+      "state": "queued",
+      "role": "Constraint-driven technical figures, architecture, plans, 2D CAD & wireframes",
+      "replaces": "Raw LLM SVG/TikZ coordinate guessing, rigid Mermaid/Graphviz & GUI CAD scripting",
+      "tier": "Tier 3 \u00b7 Minimal Sculta-Pipe 2D DSL",
+      "language_stack": "Pure Rust split into sculta-scene2d, sculta-route (Sugiyama + Hanan A*), and sculta-2d (5 packs)",
+      "summary": "Measures glyph bounds with cosmic-text before solving linear relational constraints, routes obstacle-avoiding orthogonal connectors, and places collision-free labels via rstar across one shared kernel serving five vertical packs.",
+      "use_cases": [
+        "figure: FSMs, memory hierarchies, optical ray paths, and scientific block schematics with zero line-over-label collisions.",
+        "arch: Cloud VPCs, trust boundaries, queues, and auth flows checked for unencrypted cross-boundary edges and SPOFs.",
+        "plan: Floor plans, maker workshops, and server rooms verified by BFS egress reachability, door swings, and aisle clearance.",
+        "cad2d & wire: Dimensioned R2010 DXF brackets (importing 3D sculta projections) and responsive UI wireframes with >=44pt targets."
+      ],
+      "example_snippet": "pack(\"arch\")\nnet = zone(\"VPC\", trust=\"internal\") {\n  api = service(\"Ingress API\")\n  q = queue(\"Job Queue\")\n    | east_of(api, gap=64)\n}\nroute(\n  api.east -> q.west,\n  label=\"Enqueue\",\n)",
+      "killer_lints": [
+        "OVERCONSTRAINED (line-attributed)",
+        "COLLISION & NEAR_GAP",
+        "UNCONNECTED",
+        "CROSSING",
+        "CLEARANCE & BFS egress",
+        "DXF closure"
+      ],
+      "handoffs": "Consumes orthographic SVGs + anchors from 3D sculta; exports .svg/.dxf/.pdf/.png + .sculta-meta.json for Doc & Motion.",
+      "amputations": [
+        "No expressive character/artistic illustration",
+        "No legacy .dwg/.ai/.fig round-tripping",
+        "No interactive canvas GUI"
+      ],
+      "gate_threshold": "< 5% structural defect rate across 25 tasks, >= 3.0x fewer repair turns vs raw SVG, < 50 ms warm p50.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/02-sculta-2d-brief.md"
+    },
+    {
+      "id": "sculta-eda",
+      "name": "Sculta-EDA",
+      "stage": "Stage 3",
+      "status": "Specified",
+      "state": "planned",
+      "role": "Headless schematics & PCB layout synthesis",
+      "replaces": "Raw KiCad S-expression UUID/coordinate editing & fragile GUI EDA scripting",
+      "tier": "Tier 3 \u00b7 Symbolic Netlist + Constraint DSL",
+      "language_stack": "Reuses sculta-core, sculta-scene2d & sculta-route; verified by stock kicad-cli",
+      "summary": "Replaces manual pin coordinates and UUID plumbing with symbolic pin-to-net chains, decoupling constraints, differential pairs, and deterministic ERC/DRC checks exported directly to native KiCad and Gerber/Excellon fabrication files.",
+      "use_cases": [
+        "Wire MCU, USB-C, and buck-regulator schematics with automatic voltage-domain and pullup checks.",
+        "Enforce decoupling capacitor pin-distance budgets and 90-ohm USB differential pairs declaratively.",
+        "Export keepouts_3d sidecars so 3D sculta cuts matching enclosure apertures automatically."
+      ],
+      "example_snippet": "mcu.TX -> shift.A1\n  | pullup(10k, rail=\"3V3\")\ndecouple(\n  cap=100nF, pin=mcu.VDD,\n  max_dist=3mm,\n)\ndiff_pair(usb.DP, usb.DM, z0=90ohm)",
+      "killer_lints": [
+        "ERC_ERROR (shorts, floating inputs, 5V->3.3V)",
+        "DRC_ERROR (clearance, ampacity, keepouts)",
+        "UNCONNECTED nets"
+      ],
+      "handoffs": "Exports .kicad_sch/.kicad_pcb, Gerbers, SPICE netlist, and .sculta-meta.json keepouts_3d to 3D sculta.",
+      "amputations": [
+        "No SPICE transient or RF EM field simulation",
+        "No proprietary Altium/OrCAD binary import"
+      ],
+      "gate_threshold": "100% ERC/DRC pass validated independently by kicad-cli across 15 reference boards.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#1-sculta-eda--schematics--pcb-layouts-high-moat-vertical"
+    },
+    {
+      "id": "sculta-motion",
+      "name": "Sculta-Motion",
+      "stage": "Stage 3",
+      "status": "Specified",
+      "state": "planned",
+      "role": "Technical explainers, algorithm animations & data video",
+      "replaces": "Slow Python/LaTeX Manim renders, Chromium Remotion & After Effects scripts",
+      "tier": "Tier 3 \u00b7 Scene-Graph + Timeline Pipe DSL",
+      "language_stack": "Reuses sculta-core + sculta-scene2d + multi-threaded Rayon tiny-skia/resvg frame pipeline",
+      "summary": "Animates semantic actors imported from Sculta-2D/Viz/Img across declarative timelines, linting spatio-temporal collisions, reading-speed dwell times, and contrast across every transition while returning millisecond filmstrip PNG proofs.",
+      "use_cases": [
+        "Turn an architecture SVG from Sculta-2D into a narrated explainer highlighting each request path.",
+        "Sync visual cuts and caption dwell cues to timing_cues emitted by Sculta-Audio.",
+        "Catch unreadable flashing text (< 180 WPM dwell) and teleporting elements before rendering MP4."
+      ],
+      "example_snippet": "scene = import(\"arch.svg\")\nscene.ingress_gateway\n  | enter(0s..0.4s, ease=\"cubic_out\")\ncaption(\n  \"Encrypted in transit\",\n  dwell_at=beat(\"beat_02\"),\n)",
+      "killer_lints": [
+        "TIMING (reading-speed dwell & teleports)",
+        "COLLISION / CLIPPING across t",
+        "CONTRAST across fades"
+      ],
+      "handoffs": "Consumes 2D/Viz/Img .sculta-meta.json actors & Audio timing_cues; exports .mp4/.webm/.gif/Lottie JSON.",
+      "amputations": [
+        "No 3D character rigging or VFX compositing",
+        "No NLE editing of raw multi-cam footage"
+      ],
+      "gate_threshold": "> 20x faster filmstrip proof vs Manim/Remotion, 0 spatio-temporal defects across 15 explainers.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#2-sculta-motion--technical-explainers--data-video-high-moat-vertical"
+    },
+    {
+      "id": "sculta-viz",
+      "name": "Sculta-Viz",
+      "stage": "Stage 3",
+      "status": "Specified",
+      "state": "planned",
+      "role": "Linted data visualization & statistical graphics",
+      "replaces": "Trial-and-error Matplotlib/Seaborn scripts with colliding ticks & truncated legends",
+      "tier": "Tier 1 \u00b7 Wraps Vega-Lite JSON directly",
+      "language_stack": "Vega-Lite JSON + semantic callout overlay + sculta-scene2d rstar/SVG/PNG pipeline",
+      "summary": "Adds zero new chart syntax \u2014 wraps pretrained Vega-Lite directly with millisecond tick-overlap checks, colorblind Delta-E2000 safety audits, and statistical honesty warnings (non-zero bar baselines, dual-axis distortion, missing units).",
+      "use_cases": [
+        "Produce publication-clean benchmark plots directly from sculta-slice CSV/Parquet outputs.",
+        "Verify categorical palettes remain distinguishable under simulated deuteranopia/protanopia.",
+        "Export semantic_anchors per series and peak callout for Sculta-Doc plates and Sculta-Motion."
+      ],
+      "example_snippet": "{\n  \"mark\": \"bar\",\n  \"encoding\": {\n    \"x\": { \"field\": \"tool\" },\n    \"y\": { \"field\": \"ms\" }\n  }\n}\n// + annotate(peak(s), \"Baseline\")",
+      "killer_lints": [
+        "OCCLUSION (tick/label/overplot)",
+        "CLIPPING",
+        "CONTRAST & colorblind \u0394E2000",
+        "Statistical honesty warnings"
+      ],
+      "handoffs": "Consumes tidy tables from sculta-slice; exports .svg/.png/.html + .sculta-meta.json to Doc & Motion.",
+      "amputations": [
+        "No bespoke custom infographics (use Sculta-2D)",
+        "No live BI dashboard server"
+      ],
+      "gate_threshold": "< 2% label/legend occlusion or clipping across 25 messy chart tasks.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#3-sculta-viz--linted-data-visualization--cartography-quick-stage-accelerator"
+    },
+    {
+      "id": "sculta-img",
+      "name": "Sculta-Img",
+      "stage": "Stage 3",
+      "status": "Specified",
+      "state": "planned",
+      "role": "Deterministic image pipelines, device mockups & PBR textures",
+      "replaces": "Brittle ImageMagick/PIL scripts & Photoshop batch actions",
+      "tier": "Tier 3 \u00b7 Linear/DAG Image Pipe DSL",
+      "language_stack": "Pure Rust (sculta-core + image + tiny-skia + cosmic-text + WCAG patch sampler)",
+      "summary": "Deterministic post-stage for upstream photos or generated art: crops, frames device mockups, packs sprite atlases, derives normal/ORM maps, and verifies tile seams, alpha fringing, and pixel-level overlay WCAG contrast.",
+      "use_cases": [
+        "Generate seamless tileable PBR texture packs (albedo, normal, ORM) for 3D sculta scenes.",
+        "Batch-render launch screenshots inside framed devices with contrast-checked text badges.",
+        "Pack game/UI sprite atlases with bleed padding verification and safe-zone metadata."
+      ],
+      "example_snippet": "load(\"hero.png\")\n  | crop(aspect=\"16:9\",\n         focus=\"center\")\n  | frame(device=\"laptop\",\n          theme=\"dark\")\n  | badge(\"v1.5\",\n          anchor=\"top_right\")",
+      "killer_lints": [
+        "SEAM_DISCONTINUITY",
+        "CLIPPING & alpha halo",
+        "CONTRAST under badges",
+        "Normal-map unit-norm & OpenGL/DX Y-flip"
+      ],
+      "handoffs": "Exports .png/.webp/.exr/.ktx2 + atlas JSON + .sculta-meta.json safe_zones/PBR metadata.",
+      "amputations": [
+        "No subjective photo retouching, object removal, or generative inpainting"
+      ],
+      "gate_threshold": "100% seam/normal/contrast pass + 10x speedup vs ImageMagick/headless-browser pipelines.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#4-sculta-img--deterministic-image-pipelines-mockups--pbr-textures-pipeline-stage"
+    },
+    {
+      "id": "sculta-audio",
+      "name": "Sculta-Audio",
+      "stage": "Stage 3",
+      "status": "Specified",
+      "state": "planned",
+      "role": "Headless DSP synthesis, sound design & loudness mastering",
+      "replaces": "Heavyweight DAWs & cryptic FFmpeg filter_complex strings",
+      "tier": "Tier 3 \u00b7 Left-to-Right DSP Signal-Chain DSL",
+      "language_stack": "Pure Rust DSP + ITU-R BS.1770 metering + inline waveform/spectrogram PNG proof",
+      "summary": "Synthesizes SFX and masters narration/music stems deterministically, catching inter-sample peaks, LUFS drift, mono phase cancellation, splice clicks, and 1\u20134 kHz speech masking before writing delivery WAV/FLAC files.",
+      "use_cases": [
+        "Master recorded narration + ducked music beds to -14 LUFS web / -16 LUFS podcast specs.",
+        "Synthesize clean procedural UI clicks, alerts, and explainer SFX without DAW licenses.",
+        "Emit beat and ducking onset timing_cues so Sculta-Motion locks animations cleanly to audio."
+      ],
+      "example_snippet": "stem(\"voice\", path=\"raw_vo.wav\")\n  | highpass(80Hz) | deess()\n  | comp(ratio=3.0)\n  | duck(bed=\"music\", by=-6dB)\n  | master(\n      target=-14LUFS,\n      ceiling=-1.0dBTP,\n    )",
+      "killer_lints": [
+        "CLIPPING (> -1.0 dBTP)",
+        "LOUDNESS (ITU-R BS.1770 LUFS)",
+        "PHASE (mono fold-down)",
+        "TIMING (splice clicks & masking)"
+      ],
+      "handoffs": "Exports 24-bit/48kHz .wav/.flac/.ogg/.midi + .sculta-meta.json timing_cues for Sculta-Motion.",
+      "amputations": [
+        "No live MIDI performance recording",
+        "No third-party VST3/AU plugin hosting in v1"
+      ],
+      "gate_threshold": "0 clipping/DC/splice/LUFS defects across 15 mixing/synth tasks + verified Motion sync.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#5-sculta-audio--headless-dsp-sound-design--mastering-pipeline-stage--vertical"
+    },
+    {
+      "id": "sculta-stage",
+      "name": "Sculta-Stage",
+      "stage": "Stage 3D",
+      "status": "Specified",
+      "state": "planned",
+      "role": "Headless 3D staging, semantic framing & atlas choreography",
+      "replaces": "Manual (x,y,z) camera/marker guesswork & slow headless-WebGL authoring loops",
+      "tier": "Tier 2 \u00b7 Manifest + Zero-Rust Adapter Ladder",
+      "language_stack": "sculta-stage.json + optional stdin/stdout ingest hook + CPU z-buffer rasterizer + sculta-scene2d/route",
+      "summary": "Solves teaching camera poses, cutaways, surface-snapped markers, and projected 2D callout labels over static 3D CAD or anatomical atlas scenes without forcing host repos to abandon their YAML/JSON schemas or write Rust.",
+      "use_cases": [
+        "cad: Frame exploded product assemblies from 3D sculta .glb exports across wide and compact viewports.",
+        "anatomy: Stage non-diagnostic neuroscience atlases (RAS/LPS, midsagittal cutaways, tractography endpoints).",
+        "Zero-Rust adoption: Start with sculta-stage.json (Tier 0) or plug in a ~60-LOC Node/Python/Go ingest hook (Tier 1)."
+      ],
+      "example_snippet": "frame(\n  teaching=[\"hippocampus\", \"fornix\"],\n  context=[\"cortex\"],\n  view=\"oblique-posterior\",\n  margin=0.12,\n  viewports=[\"wide\", \"compact\"],\n)",
+      "killer_lints": [
+        "CLIPPING (multi-viewport)",
+        "OCCLUSION (CPU z-buffer)",
+        "COLLISION & CROSSING (2D labels)",
+        "NEAR_GAP / surface snap",
+        "UNCONNECTED bundles",
+        "CONTRAST & TIMING"
+      ],
+      "handoffs": "Exports contact sheets, static plates, suggested_fix camera JSON, and projected 2D anchors to 2D/Doc/Motion.",
+      "amputations": [
+        "Strictly non-diagnostic (no clinical DICOM/PACS)",
+        "No ML segmentation or CSG modeling",
+        "No WebGL runtime (host viewer stays oracle)"
+      ],
+      "gate_threshold": ">= 95% pass rate vs headless WebGL/Playwright oracle across 15 scenes, > 25x faster proof.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#6-sculta-stage--headless-3d-staging-framing--domain-atlas-choreography-stage-3d"
+    },
+    {
+      "id": "sculta-slice",
+      "name": "sculta-slice",
+      "stage": "Stage 3 (Appendix)",
+      "status": "Specified",
+      "state": "planned",
+      "role": "Read-only closed-snapshot data slicer for Viz & Doc",
+      "replaces": "Unbounded raw table dumps & ad-hoc notebook slicing scripts",
+      "tier": "Tier 1 \u00b7 Wraps DuckDB / SQLite SQL directly",
+      "language_stack": "DuckDB / SQLite read-only SQL + schema/null/orphan lints + .sculta-meta.json",
+      "summary": "Treats frozen local snapshots (.duckdb, .sqlite, .parquet, static JSON-LD) as closed-world sources: inspect returns compressed schema skeletons and join paths, while strict eval enforces non-empty outputs, non-null keys, and row caps.",
+      "use_cases": [
+        "Explore large local benchmark or telemetry Parquet snapshots without blowing agent context.",
+        "Track reproducible named working sets across multi-step analytical queries with tx breadcrumbs.",
+        "Pipe tidy CSV/Parquet slices + schema metadata straight into Sculta-Viz charts or Sculta-Doc tables."
+      ],
+      "example_snippet": "SELECT tool, median(warm_ms) AS p50_ms\nFROM runs\nGROUP BY tool\nORDER BY p50_ms ASC LIMIT 10;",
+      "killer_lints": [
+        "Null/orphan FK profile",
+        "Empty-result strict guard",
+        "Explicit row-cap guard"
+      ],
+      "handoffs": "Exports CSV/Parquet slices + .sculta-meta.json schema metadata directly into Sculta-Viz & Sculta-Doc.",
+      "amputations": [
+        "Closed local snapshots only (no live networked databases or open-world scraping)"
+      ],
+      "gate_threshold": "Optional connector verified end-to-end feeding Sculta-Viz and Sculta-Doc tables.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#appendix-optional-closed-snapshot-data-slicer-sculta-slice-connector"
+    }
+  ]
+}
