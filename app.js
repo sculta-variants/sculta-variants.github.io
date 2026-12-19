@@ -387,7 +387,7 @@ function hydrateHeroAndOpening(data) {
       "stage-1": `72-run baseline (${fmt(data.benchmarks.gate1_live_panel_v1_0.tools["sculta-doc"].pass_rate_pct, 1)}% pass)`,
       "stage-1-5": "Polish, recipes & fewer retries",
       "stage-2": "2D diagrams (unbuilt)",
-      "stage-3": "7 expansion briefs (unbuilt)"
+      "stage-3": "8 expansion briefs (unbuilt)"
     };
     for (const st of data.stages) {
       openingWaves.appendChild(
@@ -844,6 +844,286 @@ function hydrateProtocolTab(data) {
       );
     }
   }
+
+  const qualityBody = document.getElementById("quality-layers-tbody");
+  if (qualityBody && Array.isArray(proto.quality_layers)) {
+    qualityBody.textContent = "";
+    for (const q of proto.quality_layers) {
+      qualityBody.appendChild(
+        el("tr", {}, [
+          el("td", { class: "mono", text: q.layer }),
+          el("td", { text: q.role }),
+          el("td", { text: q.enforcement }),
+          el("td", { text: q.examples })
+        ])
+      );
+    }
+  }
+}
+
+function hydrateLoweringMap(data) {
+  const lm = data.language_map;
+  if (!lm || !Array.isArray(lm.lowerings)) return;
+
+  const wp = data.whitepaper || {};
+  const wpLink = document.getElementById("wp-plan-link");
+  if (wpLink && wp.plan_url) wpLink.setAttribute("href", wp.plan_url);
+  const lmLink = document.getElementById("lm-json-link");
+  if (lmLink && wp.language_map_url) lmLink.setAttribute("href", wp.language_map_url);
+
+  const s = lm.summary || {};
+  const summarySub = document.getElementById("lowering-summary-sub");
+  if (summarySub) {
+    summarySub.textContent = `${s.languages_total || 0} languages · ${s.sculta_lowerings || 0} Sculta · ${s.baseline_lowerings || 0} baselines · ${s.narrow_waists_count || 0} waists · ${s.boundaries_count || 0} boundaries`;
+  }
+
+  const filterBtns = Array.from(document.querySelectorAll(".filter-btn[data-map-filter]"));
+  const allLowerings = lm.lowerings;
+  const counts = {
+    all: allLowerings.length,
+    built: allLowerings.filter((l) => l.status === "built").length,
+    planned: allLowerings.filter((l) => l.status === "planned").length,
+    baseline: allLowerings.filter((l) => l.status === "baseline").length
+  };
+  const labels = {
+    all: `All Paths (${counts.all})`,
+    built: `Built (${counts.built})`,
+    planned: `Planned (${counts.planned})`,
+    baseline: `Baselines (${counts.baseline})`
+  };
+  filterBtns.forEach((btn) => {
+    const k = btn.dataset.mapFilter;
+    if (labels[k]) btn.textContent = labels[k];
+  });
+
+  const tbody = document.getElementById("lowering-tbody");
+  const detailEl = document.getElementById("lowering-detail");
+  let activeFilter = "all";
+  let selectedId = allLowerings[0] ? allLowerings[0].id : null;
+
+  function statusMeta(st) {
+    if (st === "built") return { text: "Built", cls: "stamp stamp-done" };
+    if (st === "planned") return { text: "Planned", cls: "stamp stamp-notional" };
+    return { text: "Baseline", cls: "stamp stamp-queued" };
+  }
+
+  function formatTier(tier) {
+    if (!tier) return "—";
+    if (tier === "baseline_legacy") return "Baseline";
+    return tier.replace("tier_1_5", "Tier 1.5").replace("tier_", "Tier ");
+  }
+
+  function renderDetail(item) {
+    if (!detailEl) return;
+    detailEl.textContent = "";
+    if (!item) {
+      detailEl.appendChild(
+        el("p", {
+          class: "lowering-detail-empty",
+          text: "No lowering paths match the active filter."
+        })
+      );
+      return;
+    }
+
+    const sm = statusMeta(item.status);
+    const metaItems = [
+      el("div", {}, [
+        el("dt", { text: "Tool & Tier" }),
+        el("dd", { class: "mono", text: `${item.tool} · ${formatTier(item.tier)}` })
+      ]),
+      el("div", {}, [
+        el("dt", { text: "Exposure & Class" }),
+        el("dd", {
+          class: "mono",
+          text: `${item.from_exposure || "—"} exposure · ${item.from_syntax || "—"} × ${item.from_semantics || "—"}`
+        })
+      ]),
+      el("div", {}, [
+        el("dt", { text: "Through IRs / Sidecar" }),
+        el("dd", {
+          class: "mono",
+          text: `${(item.through_irs && item.through_irs.length) ? item.through_irs.join(" → ") : "direct (no IR)"}${item.sidecar ? ` + ${item.sidecar}` : ""}`
+        })
+      ]),
+      el("div", {}, [
+        el("dt", { text: "Target Formats" }),
+        el("dd", { text: (item.target_names && item.target_names.length) ? item.target_names.join(" · ") : (item.to || []).join(", ") })
+      ])
+    ];
+
+    const blocks = [
+      el("div", { class: "lowering-detail-head" }, [
+        el("div", {}, [
+          el("h3", { class: "lowering-detail-title", text: item.label }),
+          el("p", { class: "lowering-detail-sub", text: item.from_name || item.from })
+        ]),
+        el("span", { class: sm.cls, text: sm.text })
+      ]),
+      el("dl", { class: "lowering-detail-grid" }, metaItems),
+      el("p", { class: "lowering-detail-body" }, [
+        el("strong", { text: "Solver value-add: " }),
+        item.solver_value_add || "—"
+      ])
+    ];
+
+    if (item.external_oracle && item.external_oracle.verifier) {
+      blocks.push(
+        el("p", { class: "lowering-detail-body" }, [
+          el("strong", { text: "External oracle (" }),
+          el("code", { text: item.external_oracle.target }),
+          el("strong", { text: "): " }),
+          item.external_oracle.verifier
+        ])
+      );
+    }
+
+    if (Array.isArray(item.replaces_baselines) && item.replaces_baselines.length) {
+      blocks.push(
+        el("p", { class: "lowering-detail-body" }, [
+          el("strong", { text: "Replaces legacy baselines: " }),
+          el("span", { class: "mono", text: item.replaces_baselines.join(", ") })
+        ])
+      );
+    }
+
+    if (Array.isArray(item.from_containment) && item.from_containment.length) {
+      blocks.push(
+        el("div", { class: "lowering-containment" }, [
+          el("h4", { text: "Declared Host Containment Controls" }),
+          el("ul", { class: "spec-list" }, item.from_containment.map((c) => el("li", { text: c })))
+        ])
+      );
+    }
+
+    blocks.forEach((b) => detailEl.appendChild(b));
+  }
+
+  function renderTable() {
+    if (!tbody) return;
+    const rows = activeFilter === "all"
+      ? allLowerings
+      : allLowerings.filter((l) => l.status === activeFilter);
+    if (!rows.some((r) => r.id === selectedId)) {
+      selectedId = rows[0] ? rows[0].id : null;
+    }
+
+    tbody.textContent = "";
+    rows.forEach((item) => {
+      const selected = item.id === selectedId;
+      const sm = statusMeta(item.status);
+      const irText = item.lints_attached_at
+        ? item.lints_attached_at
+        : ((item.through_irs && item.through_irs.length) ? item.through_irs.join(" → ") : "—");
+      const targetsText = Array.isArray(item.to) ? item.to.join(", ") : "—";
+      const oracleText = item.external_oracle
+        ? item.external_oracle.target
+        : "none (baseline)";
+
+      const pickBtn = el(
+        "button",
+        {
+          class: "lowering-pick-btn",
+          type: "button",
+          "aria-pressed": selected ? "true" : "false",
+          "aria-controls": "lowering-detail",
+          "data-lowering-id": item.id
+        },
+        [
+          el("span", { class: "lowering-cell-main", text: item.label }),
+          el("span", { class: "lowering-cell-sub mono", text: `${item.tool} · ${formatTier(item.tier)}` })
+        ]
+      );
+
+      const tr = el(
+        "tr",
+        {
+          class: selected ? "lowering-row is-selected" : "lowering-row",
+          "data-lowering-id": item.id
+        },
+        [
+          el("td", {}, [pickBtn]),
+          el("td", {}, [
+            el("div", { text: item.from_name || item.from }),
+            el("div", { class: "lowering-cell-sub mono", text: `exposure: ${item.from_exposure || "—"}` })
+          ]),
+          el("td", { class: "mono lowering-cell-class", text: `${item.from_syntax || "—"} × ${item.from_semantics || "—"}` }),
+          el("td", { class: "mono", text: irText }),
+          el("td", { class: "mono", text: targetsText }),
+          el("td", { class: "mono", text: oracleText }),
+          el("td", {}, [el("span", { class: sm.cls, text: sm.text })])
+        ]
+      );
+
+      const select = (restoreFocus) => {
+        selectedId = item.id;
+        renderTable();
+        if (restoreFocus) {
+          const refreshed = tbody.querySelector(`.lowering-pick-btn[data-lowering-id="${item.id}"]`);
+          if (refreshed) refreshed.focus();
+        }
+      };
+      pickBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        select(true);
+      });
+      tr.addEventListener("click", () => select(true));
+      tbody.appendChild(tr);
+    });
+
+    const chosen = rows.find((r) => r.id === selectedId) || null;
+    renderDetail(chosen);
+    syncScrollableTables();
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.mapFilter || "all";
+      filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      renderTable();
+    });
+  });
+
+  const waistsList = document.getElementById("narrow-waists-list");
+  const waistsSub = document.getElementById("narrow-waists-sub");
+  if (waistsList && Array.isArray(lm.narrow_waists)) {
+    if (waistsSub) waistsSub.textContent = `${lm.narrow_waists.length} convergence IRs`;
+    waistsList.textContent = "";
+    lm.narrow_waists.forEach((nw) => {
+      const fanOutText = nw.fan_out === 0 ? "0 direct (out-of-band)" : `${nw.fan_out} out`;
+      const lintCount = Array.isArray(nw.lint_layers) ? nw.lint_layers.length : 0;
+      waistsList.appendChild(
+        el("div", { class: "registry-item" }, [
+          el("div", { class: "registry-item-head" }, [
+            el("strong", { text: nw.name }),
+            el("span", { class: "mono registry-stat", text: `${nw.fan_in} in · ${fanOutText}` })
+          ]),
+          el("p", { text: nw.description }),
+          el("div", { class: "registry-meta mono", text: `${nw.kind} · ${lintCount} lint codes` })
+        ])
+      );
+    });
+  }
+
+  const boundsList = document.getElementById("boundaries-list");
+  const boundsSub = document.getElementById("boundaries-sub");
+  if (boundsList && Array.isArray(lm.ecosystem_boundaries)) {
+    if (boundsSub) boundsSub.textContent = `${lm.ecosystem_boundaries.length} non-sculta handoffs`;
+    boundsList.textContent = "";
+    lm.ecosystem_boundaries.forEach((b) => {
+      boundsList.appendChild(
+        el("div", { class: "registry-item" }, [
+          el("div", { class: "registry-item-head" }, [
+            el("strong", { text: b.domain }),
+            el("span", { class: "stamp stamp-queued", text: b.hand_off_to })
+          ]),
+          el("p", { text: b.reason })
+        ])
+      );
+    });
+  }
+
+  renderTable();
 }
 
 function renderSpecSheet(v, isExpanded = false) {
@@ -1210,6 +1490,7 @@ async function boot() {
     hydrateAnchorTab(data);
     hydrateProtocolTab(data);
     const applyHash = hydrateWavesAndVariants(data, activateTabById);
+    hydrateLoweringMap(data);
     hydrateRepos(data);
     syncScrollableTables();
     requestAnimationFrame(() => applyHash("auto"));

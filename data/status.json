@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T18:21:52Z",
+  "generated_at": "2026-12-19T19:27:18Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -10,10 +10,10 @@
       "name": "sculta-variants",
       "url": "https://github.com/sculta-variants/sculta-variants",
       "role": "Umbrella repo with design charter, module briefs, and benchmark reports",
-      "sha": "053f1913de60a6bfd249406c2dab7a88af6f0599",
-      "short_sha": "053f191",
-      "date": "2026-12-18",
-      "subject": "feat: add Diazo Blueprint GitHub Pages site, sync pipeline, and design system"
+      "sha": "a02cd22f6342e9563c8b1e6f2521da4a6de9442c",
+      "short_sha": "a02cd22",
+      "date": "2026-12-19",
+      "subject": "docs: add methodology formalism, lowering map, and white paper plan"
     },
     {
       "name": "sculta-core",
@@ -46,10 +46,10 @@
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "6fdc176881addb2c99cca457c80c59a358b2c2f2",
-      "short_sha": "6fdc176",
+      "sha": "e27dcffbda940b053dae54294385efaa30018f13",
+      "short_sha": "e27dcff",
       "date": "2026-12-19",
-      "subject": "data: sync Stage 1.5.1 canary and Nyquist-fixed oracle scores"
+      "subject": "feat(site): sync Stage 1.5.4 provisional closeout and fix deep-link anchors"
     }
   ],
   "specimens": [
@@ -141,7 +141,7 @@
     {
       "id": "stage-3",
       "label": "Stage 3",
-      "title": "Seven Expansion Concepts",
+      "title": "Eight Expansion Concepts",
       "modules": [
         "sculta-eda",
         "sculta-motion",
@@ -149,12 +149,13 @@
         "sculta-img",
         "sculta-audio",
         "sculta-stage",
-        "sculta-slice"
+        "sculta-slice",
+        "sculta-web"
       ],
       "status": "Notional \u00b7 Concept",
       "state": "planned",
       "maturity": "notional",
-      "detail": "Design briefs only. None of these seven tools are prototyped, built, or benchmarked yet. Each outlines how the same 4-command loop and automatic checks could extend to circuit boards, video, charts, images, audio, 3D scene framing, and local data slices."
+      "detail": "Design briefs only. None of these eight tools are prototyped, built, or benchmarked yet. Each outlines how the same 4-command loop and automatic checks could extend to circuit boards, video, scientific charts, images, audio, 3D scene framing, local data slices, and low-priority static sites."
     }
   ],
   "protocol": {
@@ -227,20 +228,935 @@
     "tiers": [
       {
         "tier": "Tier 1",
-        "strategy": "Wrap an existing format agents know",
+        "strategy": "Wrap pretrained declarative DSL (zero new syntax)",
         "examples": "Sculta-Viz (Vega-Lite), sculta-slice (SQL)"
       },
       {
+        "tier": "Tier 1.5",
+        "strategy": "Pretrained syntax + policy manifest & finite states",
+        "examples": "Sculta-Web Step 1 (HTML/CSS + DESIGN.md)"
+      },
+      {
         "tier": "Tier 2",
-        "strategy": "Existing format + simple helpers",
-        "examples": "Sculta-Doc (Typst), Sculta-Stage (JSON manifest)"
+        "strategy": "Pretrained host or manifest + semantic stdlib/packs",
+        "examples": "Sculta-Doc (Typst), Sculta-Stage, Sculta-Viz packs, Sculta-Web Step 2"
       },
       {
         "tier": "Tier 3",
-        "strategy": "Short custom step-by-step syntax",
-        "examples": "Sculta-2D, EDA, Motion, Img, Audio"
+        "strategy": "Sub-Turing custom Sculta-Pipe DSL (unambiguous CFG)",
+        "examples": "Sculta-2D, EDA, Motion, Img, Audio, upstream 3D sculta"
+      }
+    ],
+    "quality_layers": [
+      {
+        "layer": "Layer 1",
+        "role": "Hard structural invariants",
+        "enforcement": "error \u00b7 exit 3 \u00b7 CoW rollback",
+        "examples": "OVERFLOW, COLLISION, WCAG CONTRAST, ERC/DRC, SCALE_INTEGRITY"
+      },
+      {
+        "layer": "Layer 2",
+        "role": "Declared policy & soft hygiene",
+        "enforcement": "error if declared; warning only otherwise",
+        "examples": "PAGE_COUNT_MISMATCH, DESIGN_TOKEN_DRIFT, ALIGNMENT jitter, DATA_INK_HYGIENE"
+      },
+      {
+        "layer": "Layer 3",
+        "role": "Encoded aesthetic floor",
+        "enforcement": "Baked into defaults (zero rollback churn)",
+        "examples": "Themes, fonts, high-craft stdlib, solver weights, inspect recipes"
+      },
+      {
+        "layer": "Layer 4",
+        "role": "Holistic visual & communication quality",
+        "enforcement": "Out-of-loop blind rubric + inline PNG proof (Goodhart guardrail -> Layer 3)",
+        "examples": "Non-author cross-provider review, delivery-size proof inspection"
       }
     ]
+  },
+  "language_map": {
+    "schema_version": "1.0",
+    "source_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json",
+    "summary": {
+      "languages_total": 48,
+      "sculta_lowerings": 13,
+      "baseline_lowerings": 10,
+      "narrow_waists_count": 5,
+      "boundaries_count": 5
+    },
+    "lowerings": [
+      {
+        "id": "sculta_doc",
+        "label": "Sculta-Doc (Typst + @sculta/doc:0.1.0)",
+        "from": "typst_sculta_doc",
+        "through_irs": [
+          "typst_frame_ir"
+        ],
+        "to": [
+          "pdf",
+          "svg",
+          "png"
+        ],
+        "tool": "sculta-doc",
+        "tier": "tier_2",
+        "status": "built",
+        "solver_value_add": "5.42 ms warm compile + Frame-tree OVERFLOW/COLLISION/CONTRAST/TYPOGRAPHY/ASSET_INTEGRITY/REPRODUCIBILITY lints + inline PNG grid proof.",
+        "lints_attached_at": "typst_frame_ir",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "pdf",
+          "verifier": "sculta-bench/oracles/pdf_oracle.py (Poppler pdftotext + pixel contrast)"
+        },
+        "replaces_baselines": [
+          "chrome_html_to_pdf",
+          "python_pptx_baseline",
+          "tikz_tex_baseline"
+        ],
+        "from_name": "Typst + @sculta/doc:0.1.0",
+        "from_syntax": "cfg_extended",
+        "from_semantics": "turing_complete_contained",
+        "from_exposure": "high",
+        "from_containment": [
+          "root_jail_world (SCULTA_DOC_ROOT sandbox; network @preview packages disabled)",
+          "typst_iteration_fuel (deterministic Typst engine iteration/evaluation cap)",
+          "post_eval_frame_ir (zero-ML lints run solely on concrete finite typst_frame_ir)",
+          "semantic_scope_markers (sculta_container and sculta_id metadata attribution)"
+        ],
+        "target_names": [
+          "PDF Document",
+          "SVG Vector Markup",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "sculta_2d",
+        "label": "Sculta-2D (5 Domain Packs: figure/arch/plan/cad2d/wire)",
+        "from": "sculta_pipe_2d",
+        "through_irs": [
+          "sculta_route_graph",
+          "sculta_scene2d"
+        ],
+        "to": [
+          "svg",
+          "dxf",
+          "pdf",
+          "png"
+        ],
+        "tool": "sculta-2d",
+        "tier": "tier_3",
+        "status": "planned",
+        "solver_value_add": "Glyph-first cosmic-text measurement, Cassowary linear constraint solving with provenance conflict attribution, Hanan/A* orthogonal routing, rstar label placement, and BFS egress/clearance checks.",
+        "lints_attached_at": "sculta_scene2d",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "svg",
+          "verifier": "planned usvg/resvg raster overlap + exact node/edge ID inventory parity oracle"
+        },
+        "replaces_baselines": [
+          "raw_llm_svg_baseline",
+          "mermaid_dot_baseline",
+          "tikz_tex_baseline"
+        ],
+        "from_name": "Sculta-Pipe 2D Constraint & Routing DSL",
+        "from_syntax": "cfg",
+        "from_semantics": "total_bounded",
+        "from_exposure": "low",
+        "from_containment": [],
+        "target_names": [
+          "SVG Vector Markup",
+          "AutoCAD ASCII DXF (R2010 subset)",
+          "PDF Document",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "sculta_eda",
+        "label": "Sculta-EDA (Schematics & PCB Layout)",
+        "from": "sculta_pipe_eda",
+        "through_irs": [
+          "sculta_route_graph",
+          "sculta_scene2d"
+        ],
+        "to": [
+          "kicad_sexpr",
+          "gerber_excellon",
+          "spice_netlist",
+          "svg",
+          "pdf",
+          "png"
+        ],
+        "tool": "sculta-eda",
+        "tier": "tier_3",
+        "status": "planned",
+        "solver_value_add": "Symbolic pin-to-net addressing eliminating UUID/mm guesswork, decoupling/diff-pair constraints, multi-layer routing, ERC/DRC lints, and 3D keepout export.",
+        "lints_attached_at": "sculta_scene2d",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "kicad_sexpr",
+          "verifier": "kicad-cli headless ERC/DRC verification"
+        },
+        "replaces_baselines": [
+          "raw_kicad_sexpr_baseline"
+        ],
+        "from_name": "Sculta-Pipe EDA Netlist & Constraint DSL",
+        "from_syntax": "cfg",
+        "from_semantics": "total_bounded",
+        "from_exposure": "low",
+        "from_containment": [],
+        "target_names": [
+          "KiCad S-Expressions (.kicad_sch / .kicad_pcb)",
+          "Gerber / Excellon Fabrication Package",
+          "SPICE Netlist",
+          "SVG Vector Markup",
+          "PDF Document",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "sculta_motion",
+        "label": "Sculta-Motion (Explainers & Data Video)",
+        "from": "sculta_pipe_motion",
+        "through_irs": [
+          "sculta_scene2d"
+        ],
+        "to": [
+          "mp4_webm_gif",
+          "lottie_json",
+          "png"
+        ],
+        "tool": "sculta-motion",
+        "tier": "tier_3",
+        "status": "planned",
+        "solver_value_add": "Pure renderAt(t) timeline over semantic actors with adaptive spatio-temporal collision, discontinuity, contrast, and 180-WPM reading-speed dwell checks plus static small-multiples companion.",
+        "lints_attached_at": "sculta_scene2d",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "mp4_webm_gif",
+          "verifier": "planned keyframe/transition + reduced-motion small-multiples oracle"
+        },
+        "replaces_baselines": [
+          "manim_remotion_baseline"
+        ],
+        "from_name": "Sculta-Pipe Timeline & Choreography DSL",
+        "from_syntax": "cfg",
+        "from_semantics": "total_bounded",
+        "from_exposure": "low",
+        "from_containment": [],
+        "target_names": [
+          "Encoded Video (.mp4 / .webm / .gif)",
+          "Lottie Vector Animation JSON",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "sculta_viz_vegalite",
+        "label": "Sculta-Viz Base (Tier 1 Vega-Lite Wrapper)",
+        "from": "vega_lite_json",
+        "through_irs": [
+          "sculta_scene2d"
+        ],
+        "to": [
+          "svg",
+          "pdf",
+          "png",
+          "interactive_chart_bundle"
+        ],
+        "tool": "sculta-viz",
+        "tier": "tier_1",
+        "status": "planned",
+        "solver_value_add": "Zero new syntax over pretrained Vega-Lite; adds rstar tick/label collision checks, SCALE_INTEGRITY, EVIDENCE_COMPLETENESS, PERCEPTUAL_ENCODING, and dual static/interactive export.",
+        "lints_attached_at": "sculta_scene2d",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "svg",
+          "verifier": "planned dual-gate chart oracle (Gate A source-to-vector math; Gate B visual/CVD + Playwright interactive check)"
+        },
+        "replaces_baselines": [
+          "matplotlib_baseline"
+        ],
+        "from_name": "Vega-Lite JSON (Tier 1)",
+        "from_syntax": "cfg",
+        "from_semantics": "declarative_relational",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "SVG Vector Markup",
+          "PDF Document",
+          "PNG Raster Image",
+          "Progressive-Enhancement Interactive Chart Bundle"
+        ]
+      },
+      {
+        "id": "sculta_viz_scientific",
+        "label": "Sculta-Viz Scientific Packs (Tier 2: stat/field/multi/geo)",
+        "from": "sculta_viz_sci_spec",
+        "through_irs": [
+          "sculta_route_graph",
+          "sculta_scene2d"
+        ],
+        "to": [
+          "svg",
+          "pdf",
+          "png",
+          "interactive_chart_bundle"
+        ],
+        "tool": "sculta-viz",
+        "tier": "tier_2",
+        "status": "planned",
+        "solver_value_add": "Adds beeswarm/raincloud/ECDF, clustered heatmaps with dendrograms, aligned small multiples, choropleths, high-N hybrid vector/raster rendering, and figure_contract provenance.",
+        "lints_attached_at": "sculta_scene2d",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "interactive_chart_bundle",
+          "verifier": "planned dual-gate chart oracle (Gate A math parity; Gate B CVD + Playwright renderAt(t) check)"
+        },
+        "replaces_baselines": [
+          "matplotlib_baseline"
+        ],
+        "from_name": "Sculta-Viz Scientific Modality Pack Spec (stat/field/multi/geo)",
+        "from_syntax": "cfg",
+        "from_semantics": "declarative_relational",
+        "from_exposure": "medium",
+        "from_containment": [],
+        "target_names": [
+          "SVG Vector Markup",
+          "PDF Document",
+          "PNG Raster Image",
+          "Progressive-Enhancement Interactive Chart Bundle"
+        ]
+      },
+      {
+        "id": "sculta_img",
+        "label": "Sculta-Img (Deterministic Image & PBR Pipeline)",
+        "from": "sculta_pipe_img",
+        "through_irs": [
+          "sculta_img_dag_ir"
+        ],
+        "to": [
+          "png",
+          "webp_exr_ktx2"
+        ],
+        "tool": "sculta-img",
+        "tier": "tier_3",
+        "status": "planned",
+        "solver_value_add": "Deterministic crop/frame/atlas/PBR DAG replacing brittle CLI scripts with SEAM_DISCONTINUITY, CLIPPING, alpha-halo, normal-map norm, and pixel-patch WCAG CONTRAST lints.",
+        "lints_attached_at": "sculta_img_dag_ir",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "png",
+          "verifier": "planned independent seam/alpha/normal-map + WCAG pixel-patch oracle"
+        },
+        "replaces_baselines": [
+          "imagemagick_ffmpeg_baseline"
+        ],
+        "from_name": "Sculta-Pipe Image & PBR DAG DSL",
+        "from_syntax": "regular",
+        "from_semantics": "total_bounded",
+        "from_exposure": "low",
+        "from_containment": [],
+        "target_names": [
+          "PNG Raster Image",
+          "Raster / HDR / GPU Texture Formats (.webp / .exr / .ktx2)"
+        ]
+      },
+      {
+        "id": "sculta_audio",
+        "label": "Sculta-Audio (Headless DSP & Mastering)",
+        "from": "sculta_pipe_audio",
+        "through_irs": [
+          "sculta_dsp_graph_ir"
+        ],
+        "to": [
+          "wav_flac_ogg",
+          "png"
+        ],
+        "tool": "sculta-audio",
+        "tier": "tier_3",
+        "status": "planned",
+        "solver_value_add": "Left-to-right DSP signal chain with ITU-R BS.1770 LUFS, true-peak CLIPPING, stereo PHASE, splice-click TIMING checks, waveform/spectrogram PNG proofs, and timing_cues export.",
+        "lints_attached_at": "sculta_dsp_graph_ir",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "wav_flac_ogg",
+          "verifier": "planned ITU-R BS.1770 LUFS, true-peak, phase, and splice-click oracle"
+        },
+        "replaces_baselines": [
+          "imagemagick_ffmpeg_baseline"
+        ],
+        "from_name": "Sculta-Pipe DSP Signal-Chain DSL",
+        "from_syntax": "regular",
+        "from_semantics": "total_bounded",
+        "from_exposure": "low",
+        "from_containment": [],
+        "target_names": [
+          "Mastered Audio Formats (.wav / .flac / .ogg / .midi)",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "sculta_stage",
+        "label": "Sculta-Stage (3D Framing & Atlas Choreography)",
+        "from": "sculta_stage_manifest",
+        "through_irs": [
+          "canonical_3d_scene_ir",
+          "sculta_route_graph",
+          "sculta_scene2d"
+        ],
+        "to": [
+          "png",
+          "solved_camera_json"
+        ],
+        "tool": "sculta-stage",
+        "tier": "tier_2",
+        "status": "planned",
+        "solver_value_add": "Zero-Rust ingest adapter into canonical 3D Scene IR; CPU z-buffer OCCLUSION, multi-viewport CLIPPING, projected label COLLISION/CROSSING, and surface-snap CLEARANCE lints.",
+        "lints_attached_at": "sculta_scene2d",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "solved_camera_json",
+          "verifier": "planned headless WebGL/Playwright multi-viewport visibility oracle"
+        },
+        "replaces_baselines": [
+          "blender_bpy_baseline"
+        ],
+        "from_name": "sculta-stage.json Manifest + Zero-Rust Ingest Adapter",
+        "from_syntax": "cfg",
+        "from_semantics": "declarative_relational",
+        "from_exposure": "medium",
+        "from_containment": [],
+        "target_names": [
+          "PNG Raster Image",
+          "Solved Multi-Viewport Camera & Marker JSON"
+        ]
+      },
+      {
+        "id": "sculta_slice",
+        "label": "sculta-slice (Closed-Snapshot Data Slicer)",
+        "from": "duckdb_sqlite_sql",
+        "through_irs": [
+          "sculta_relational_slice_ir"
+        ],
+        "to": [
+          "csv_parquet"
+        ],
+        "tool": "sculta-slice",
+        "tier": "tier_1",
+        "status": "planned",
+        "solver_value_add": "Zero custom query DSL over DuckDB/SQLite snapshots; compresses schema skeletons, tracks named working-set transactions, and enforces non-empty/non-null/row-cap invariants.",
+        "lints_attached_at": "sculta_relational_slice_ir",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "csv_parquet",
+          "verifier": "planned independent DuckDB/SQLite schema, null-key, and row-cap oracle"
+        },
+        "replaces_baselines": [],
+        "from_name": "Read-Only DuckDB / SQLite SQL",
+        "from_syntax": "cfg",
+        "from_semantics": "declarative_relational",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "Tidy Tabular Slice (.csv / .parquet)"
+        ]
+      },
+      {
+        "id": "sculta_web_step1",
+        "label": "Sculta-Web Step 1 (Tier 1.5 HTML/CSS + Manifest)",
+        "from": "raw_html_css",
+        "through_irs": [
+          "blitz_taffy_layout_ir"
+        ],
+        "to": [
+          "static_web_bundle",
+          "png"
+        ],
+        "tool": "sculta-web",
+        "tier": "tier_1_5",
+        "status": "planned",
+        "solver_value_add": "Zero new authoring syntax over pretrained HTML/CSS; adds pure-Rust multi-viewport layout proofs, A11Y_VIOLATION, DESIGN_TOKEN_DRIFT, BROKEN_REF, BUNDLE_BUDGET, and two-plane CONTRAST lints.",
+        "lints_attached_at": "blitz_taffy_layout_ir",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "static_web_bundle",
+          "verifier": "planned headless Playwright + axe-core multi-viewport/multi-state parity oracle"
+        },
+        "replaces_baselines": [],
+        "from_name": "Standard HTML + CSS (+ sculta-web.json / DESIGN.md manifest)",
+        "from_syntax": "cfg",
+        "from_semantics": "declarative_relational",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "Multi-File Static Web Bundle (HTML/CSS/ES/assets)",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "sculta_web_step2",
+        "label": "Sculta-Web Step 2 (Optional Tier 2 Compile-Away <sc-*>)",
+        "from": "sculta_web_elements",
+        "through_irs": [
+          "raw_html_css",
+          "blitz_taffy_layout_ir"
+        ],
+        "to": [
+          "static_web_bundle",
+          "png"
+        ],
+        "tool": "sculta-web",
+        "tier": "tier_2",
+        "status": "planned",
+        "solver_value_add": "Optional additive <sc-*> custom elements compiling away to pre-rendered semantic HTML5 + minimal ES runtime with zero fallback drift (gated on Step 1 evidence).",
+        "lints_attached_at": "blitz_taffy_layout_ir",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "static_web_bundle",
+          "verifier": "planned headless Playwright + axe-core multi-viewport/multi-state parity oracle"
+        },
+        "replaces_baselines": [],
+        "from_name": "Sculta-Web Compile-Away Custom Elements (<sc-*>)",
+        "from_syntax": "cfg",
+        "from_semantics": "total_bounded",
+        "from_exposure": "medium",
+        "from_containment": [],
+        "target_names": [
+          "Multi-File Static Web Bundle (HTML/CSS/ES/assets)",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "sculta_3d",
+        "label": "Upstream 3D sculta (Constructive Polyhedral CAD)",
+        "from": "sculta_3d_dsl",
+        "through_irs": [
+          "polyhedral_brep_ir"
+        ],
+        "to": [
+          "glb",
+          "step_stl_3mf",
+          "svg",
+          "png"
+        ],
+        "tool": "sculta",
+        "tier": "tier_3",
+        "status": "built",
+        "solver_value_add": "~15 ms cold eval, watertightness/Euler-genus/wall-thickness/contact lints, 4-view CPU PNG proof, and semantic anchor/orthographic SVG exports.",
+        "lints_attached_at": "polyhedral_brep_ir",
+        "sidecar": "sculta_meta_v1",
+        "external_oracle": {
+          "target": "step_stl_3mf",
+          "verifier": "upstream sculta watertight/genus/B-Rep verification + Blender 5.3 parity suite"
+        },
+        "replaces_baselines": [
+          "blender_bpy_baseline"
+        ],
+        "from_name": "Upstream 3D sculta Constructive Geometry DSL",
+        "from_syntax": "cfg",
+        "from_semantics": "total_bounded",
+        "from_exposure": "low",
+        "from_containment": [],
+        "target_names": [
+          "glTF Binary 3D Mesh (.glb)",
+          "CAD 3D Interchange (.step / .stl / .3mf / .obj)",
+          "SVG Vector Markup",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "chrome_html_to_pdf",
+        "label": "Headless Chrome HTML/CSS to PDF+PNG Baseline",
+        "from": "raw_html_css",
+        "through_irs": [],
+        "to": [
+          "pdf",
+          "png"
+        ],
+        "tool": "chromium",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Strong pretrained CSS layout engine, but ~894 ms PDF+PNG latency and no built-in closed-world semantic Frame lint or atomic CoW rollback.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "Standard HTML + CSS (+ sculta-web.json / DESIGN.md manifest)",
+        "from_syntax": "cfg",
+        "from_semantics": "declarative_relational",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "PDF Document",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "python_pptx_baseline",
+        "label": "python-pptx Imperative Slide Script Baseline",
+        "from": "python_pptx_script",
+        "through_irs": [],
+        "to": [
+          "pptx",
+          "pdf"
+        ],
+        "tool": "python-pptx",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Direct OOXML emission with no geometry/text-wrap solver, driving heavy overflow and retry loops.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "Python python-pptx Imperative Script",
+        "from_syntax": "cfg_extended",
+        "from_semantics": "turing_complete",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "Office Open XML Presentation (.pptx)",
+          "PDF Document"
+        ]
+      },
+      {
+        "id": "raw_llm_svg_baseline",
+        "label": "Raw LLM SVG Markup Baseline",
+        "from": "svg",
+        "through_irs": [],
+        "to": [
+          "png"
+        ],
+        "tool": "resvg / browser",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Zero layout solver; LLM directly hallucinates coordinates, Bezier paths, and text widths.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "SVG Vector Markup",
+        "from_syntax": "cfg",
+        "from_semantics": "ground_data",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "raw_kicad_sexpr_baseline",
+        "label": "Raw KiCad S-Expression / kicad-cli Export Baseline",
+        "from": "kicad_sexpr",
+        "through_irs": [],
+        "to": [
+          "gerber_excellon",
+          "svg"
+        ],
+        "tool": "kicad-cli",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Direct KiCad S-expression authoring lowered via stock kicad-cli; also serves as the 2nd hop for kicad_sexpr -> gerber_excellon compilation.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "KiCad S-Expressions (.kicad_sch / .kicad_pcb)",
+        "from_syntax": "cfg",
+        "from_semantics": "ground_data",
+        "from_exposure": "medium",
+        "from_containment": [],
+        "target_names": [
+          "Gerber / Excellon Fabrication Package",
+          "SVG Vector Markup"
+        ]
+      },
+      {
+        "id": "mermaid_dot_baseline",
+        "label": "Mermaid / Graphviz DOT Auto-Layout Baseline",
+        "from": "mermaid_dot",
+        "through_irs": [],
+        "to": [
+          "svg",
+          "png"
+        ],
+        "tool": "mermaid / dot",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Fast topological graph layout without spatial zones, dimensional blueprints, CAD tolerances, or semantic domain lints.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "Mermaid / Graphviz DOT",
+        "from_syntax": "cfg",
+        "from_semantics": "declarative_relational",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "SVG Vector Markup",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "tikz_tex_baseline",
+        "label": "LaTeX TikZ / PGF Baseline",
+        "from": "tikz_tex",
+        "through_irs": [],
+        "to": [
+          "pdf",
+          "svg"
+        ],
+        "tool": "pdflatex / tikz",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Expressive print quality but Type 0 macro syntax, slow compile loops, and manual coordinate positioning.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "LaTeX TikZ / PGF",
+        "from_syntax": "turing_complete_syntax",
+        "from_semantics": "turing_complete",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "PDF Document",
+          "SVG Vector Markup"
+        ]
+      },
+      {
+        "id": "matplotlib_baseline",
+        "label": "Python Matplotlib / Seaborn Script Baseline",
+        "from": "matplotlib_python",
+        "through_irs": [],
+        "to": [
+          "svg",
+          "pdf",
+          "png"
+        ],
+        "tool": "matplotlib",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Broad scientific ecosystem but imperative scripts frequently ship overlapping ticks, clipped legends, and unverified scales.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "Python Matplotlib / Seaborn Script",
+        "from_syntax": "cfg_extended",
+        "from_semantics": "turing_complete",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "SVG Vector Markup",
+          "PDF Document",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "manim_remotion_baseline",
+        "label": "Manim / Remotion Video Baseline",
+        "from": "manim_remotion",
+        "through_irs": [],
+        "to": [
+          "mp4_webm_gif",
+          "png"
+        ],
+        "tool": "manim / remotion",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Rich scripting surface with slow per-frame renders and no deterministic collision or reading-speed dwell checks.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "Python Manim / Chromium Remotion Script",
+        "from_syntax": "cfg_extended",
+        "from_semantics": "turing_complete",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "Encoded Video (.mp4 / .webm / .gif)",
+          "PNG Raster Image"
+        ]
+      },
+      {
+        "id": "imagemagick_ffmpeg_baseline",
+        "label": "ImageMagick / FFmpeg CLI Baseline",
+        "from": "imagemagick_ffmpeg_cli",
+        "through_irs": [],
+        "to": [
+          "webp_exr_ktx2",
+          "png",
+          "wav_flac_ogg",
+          "mp4_webm_gif"
+        ],
+        "tool": "imagemagick / ffmpeg",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Fast raw transcoding primitives with brittle CLI graphs and no integrated semantic QA or rollback.",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "ImageMagick / FFmpeg filter_complex Strings",
+        "from_syntax": "cfg_extended",
+        "from_semantics": "turing_complete",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "Raster / HDR / GPU Texture Formats (.webp / .exr / .ktx2)",
+          "PNG Raster Image",
+          "Mastered Audio Formats (.wav / .flac / .ogg / .midi)",
+          "Encoded Video (.mp4 / .webm / .gif)"
+        ]
+      },
+      {
+        "id": "blender_bpy_baseline",
+        "label": "Headless Blender 5.3 (bpy) Baseline",
+        "from": "blender_bpy_python",
+        "through_irs": [],
+        "to": [
+          "glb",
+          "step_stl_3mf",
+          "png"
+        ],
+        "tool": "blender",
+        "tier": "baseline_legacy",
+        "status": "baseline",
+        "solver_value_add": "Full 3D suite baseline (~1,307 ms cold eval, ~223 MB RAM, 79.1% pass rate in upstream sculta benchmark).",
+        "lints_attached_at": null,
+        "sidecar": null,
+        "external_oracle": null,
+        "replaces_baselines": [],
+        "from_name": "Headless Blender bpy Python Script",
+        "from_syntax": "cfg_extended",
+        "from_semantics": "turing_complete",
+        "from_exposure": "high",
+        "from_containment": [],
+        "target_names": [
+          "glTF Binary 3D Mesh (.glb)",
+          "CAD 3D Interchange (.step / .stl / .3mf / .obj)",
+          "PNG Raster Image"
+        ]
+      }
+    ],
+    "narrow_waists": [
+      {
+        "id": "typst_frame_ir",
+        "name": "Typst Frame Tree IR",
+        "kind": "solved_ir",
+        "description": "Concrete post-eval Typst document frames carrying sculta_container/sculta_id metadata for millisecond zero-ML linting and deterministic PDF/SVG/PNG emission.",
+        "fan_in": 1,
+        "fan_out": 3,
+        "lint_layers": [
+          "OVERFLOW",
+          "COLLISION",
+          "CONTRAST",
+          "TYPOGRAPHY",
+          "ALIGNMENT",
+          "ASSET_INTEGRITY",
+          "REPRODUCIBILITY"
+        ]
+      },
+      {
+        "id": "sculta_scene2d",
+        "name": "sculta-scene2d Semantic 2D Scene IR",
+        "kind": "solved_ir",
+        "description": "Shared typed 2D scene graph (sculta_id, role, bbox, z-order, paint), cosmic-text measurement, rstar repulsion/label solver, CVD luminance hooks, and SVG/PNG emitters avoiding N x M translators.",
+        "fan_in": 6,
+        "fan_out": 11,
+        "lint_layers": [
+          "OVERFLOW",
+          "COLLISION",
+          "NEAR_GAP",
+          "CONTRAST",
+          "CLIPPING",
+          "CROSSING",
+          "OCCLUSION",
+          "SCALE_INTEGRITY",
+          "EVIDENCE_COMPLETENESS",
+          "PERCEPTUAL_ENCODING",
+          "ERC_ERROR",
+          "DRC_ERROR",
+          "TIMING"
+        ]
+      },
+      {
+        "id": "sculta_route_graph",
+        "name": "sculta-route Orthogonal & Hierarchical Graph IR",
+        "kind": "semantic_ir",
+        "description": "Shared Hanan/visibility A* orthogonal router and optional Sugiyama hierarchical rank seeder beneath Sculta-2D, Sculta-EDA, Sculta-Viz dendrograms, and Sculta-Stage leader lines.",
+        "fan_in": 4,
+        "fan_out": 9,
+        "lint_layers": [
+          "UNCONNECTED",
+          "CROSSING",
+          "CLEARANCE"
+        ]
+      },
+      {
+        "id": "canonical_3d_scene_ir",
+        "name": "Canonical 3D Scene / Polyhedral Mesh IR",
+        "kind": "solved_ir",
+        "description": "Shared static 3D geometry and camera/visibility representation bridging upstream constructive 3D sculta CAD assemblies and Sculta-Stage framing/atlas choreography.",
+        "fan_in": 1,
+        "fan_out": 2,
+        "lint_layers": [
+          "CLEARANCE",
+          "NEAR_GAP",
+          "CLIPPING",
+          "OCCLUSION",
+          "UNCONNECTED"
+        ]
+      },
+      {
+        "id": "sculta_meta_v1",
+        "name": ".sculta-meta.json Handoff Sidecar (v1.0)",
+        "kind": "semantic_ir",
+        "description": "Cross-tool handoff contract emitted as sidecar alongside exports (bounds, semantic_anchors, palette_tokens, safe_zones, timing_cues, keepouts_3d, optional figure_contract). Consumed out-of-band by downstream tools (fan_out 0 direct lowering edges).",
+        "fan_in": 13,
+        "fan_out": 0,
+        "lint_layers": [
+          "ASSET_INTEGRITY",
+          "REPRODUCIBILITY",
+          "EVIDENCE_COMPLETENESS"
+        ]
+      }
+    ],
+    "ecosystem_boundaries": [
+      {
+        "domain": "Lossless legacy proprietary round-tripping (.psd, .dwg, .aep, .pptx, .docx, .indd)",
+        "hand_off_to": "ArtCraft",
+        "reason": "Sculta keeps spec/code as source of truth and excludes messy legacy proprietary round-tripping from v1 kernels."
+      },
+      {
+        "domain": "Open-world live browsers, OS desktops, auth sessions, and mutable SaaS APIs",
+        "hand_off_to": "betterwright",
+        "reason": "External side effects break pure-state closed-world CoW rollback and deterministic replay."
+      },
+      {
+        "domain": "Purely subjective art direction, portrait retouching, and generative illustration",
+        "hand_off_to": "VLM / diffusion / human creative editors",
+        "reason": "No mathematically decidable Layer 1 structural invariant captures aesthetic taste or expressive brushwork."
+      },
+      {
+        "domain": "Arbitrary general-purpose computation and ad-hoc analytics",
+        "hand_off_to": "Python / sculta-slice SQL",
+        "reason": "Avoids inventing a Type 0 custom DSL; read-only DuckDB/SQLite snapshots cover relational slicing without DSL tax."
+      },
+      {
+        "domain": "Constructive 3D solid modeling, CSG, and mechanical enclosures",
+        "hand_off_to": "wrong-nebula/sculta (upstream 3D sculta)",
+        "reason": "3D CSG lives in upstream sculta; sculta-variants consumes orthographic SVGs, .glb meshes, and keepouts_3d sidecars."
+      }
+    ]
+  },
+  "whitepaper": {
+    "status": "planned",
+    "title": "Methodology Plan & White Paper Spec",
+    "planned_doc": "docs/10-research-whitepaper.md",
+    "plan_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/09-methodology-formalism-and-whitepaper-plan.md",
+    "language_map_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json",
+    "note": "Co-authored research white paper is queued across checkpoints CP1\u2013CP4; read the committed plan and machine-audited lowering map now."
   },
   "benchmarks": {
     "original_sculta_vs_blender": {
@@ -1704,36 +2620,38 @@
     {
       "id": "sculta-viz",
       "name": "Sculta-Viz",
-      "stage": "Stage 3",
+      "stage": "Stage 3C",
       "status": "Notional \u00b7 Concept",
       "state": "planned",
       "maturity": "notional",
-      "role": "Verified data charts and clean statistical plots",
-      "replaces": "Trial-and-error Matplotlib scripts with clipped legends and colliding axis labels",
-      "tier": "Tier 1 \u00b7 Wraps standard Vega-Lite JSON",
-      "language_stack": "Planned Vega-Lite JSON wrapper + Sculta-2D label and color checks",
-      "summary": "Reuses Vega-Lite chart syntax that AI models already know well, adding automatic checks for overlapping labels, colorblind readability, and misleading chart scales.",
-      "how_it_works": "Instead of inventing a new charting language, Sculta-Viz would check standard Vega-Lite specs directly. It could measure whether tick labels collide, verify colors stay distinct for colorblind readers, and warn about clipped legends, missing units, or bar charts that do not start at zero.",
+      "role": "Scientific charts, Tufte integrity lints, and interactive web widgets",
+      "replaces": "Trial-and-error Matplotlib scripts with clipped legends, deceptive axes, and colliding labels",
+      "tier": "Tier 1 + Tier 2 \u00b7 Vega-Lite + scientific packs",
+      "language_stack": "Planned Vega-Lite wrapper + stat/field/multi/geo packs over sculta-scene2d",
+      "summary": "Reuses pretrained Vega-Lite JSON for standard charts and adds four scientific packs (stat, field, multi, geo) with Tufte scale/evidence lints, figure_contract sidecars, and dual static + interactive web export.",
+      "how_it_works": "Rather than inventing a charting DSL from scratch, Sculta-Viz wraps Vega-Lite and layers scientific modalities (raincloud, volcano, clustered heatmaps, small multiples, choropleths) onto sculta-scene2d. It enforces zero-based bars, grayscale/CVD separation, and figure_contract provenance, then emits the exact same SVG for print/decks and a tiny progressive-enhancement web widget.",
       "use_cases": [
-        "Generate publication-ready benchmark charts straight from clean CSV or Parquet tables.",
-        "Test color palettes automatically so series remain readable under red-green colorblindness.",
-        "Share labeled callout positions so Sculta-Doc and Sculta-Motion can highlight peaks cleanly."
+        "Plot distributions, volcano/Manhattan hits, clustered heatmaps with dendrograms, and aligned small multiples.",
+        "Enforce exact-zero baselines, lie-factor bounds, Unicode minus, tnum alignment, and CVD luminance survival.",
+        "Export static SVG/PDF/PNG plus a progressive-enhancement interactive HTML widget sharing the exact same SVG.",
+        "Attach figure_contract provenance (units, denominators, uncertainty, missing policy) to Sculta-Doc and Motion."
       ],
-      "example_snippet": "{\n  \"mark\": \"bar\",\n  \"encoding\": {\n    \"x\": { \"field\": \"tool\" },\n    \"y\": { \"field\": \"ms\" }\n  }\n}\n// + annotate(peak(s), \"Baseline\")",
+      "example_snippet": "{\n  \"pack\": \"stat\",\n  \"mark\": \"dot_interval\",\n  \"unit\": \"ms\",\n  \"missing\": \"gap\",\n  \"export\": [\"svg\", \"web_widget\"]\n}",
       "killer_lints": [
-        "Overlapping ticks & labels",
-        "Clipped legends & margins",
-        "Colorblind contrast checks",
-        "Zero-baseline & unit warnings"
+        "Scale & zero-baseline integrity",
+        "Evidence completeness",
+        "Grayscale/CVD perceptual encoding",
+        "Occlusion & label repulsion",
+        "Data-ink hygiene (warning)"
       ],
-      "handoffs": "Planned to consume tables from sculta-slice and export SVG, PNG, and metadata to Sculta-Doc and Motion.",
+      "handoffs": "Planned to consume slices from sculta-slice and export SVG, PDF, PNG, interactive chart bundles, and figure_contract sidecars.",
       "amputations": [
         "No bespoke illustrated infographics (owned by Sculta-2D)",
-        "No live web dashboard server"
+        "No live BI dashboard server"
       ],
-      "gate_threshold": "Under 2% clipped or overlapping labels across 25 messy real-world chart datasets.",
+      "gate_threshold": "Dual-gate oracle (Gate A math parity; Gate B visual/CVD + Playwright interactive check) and <2% occlusion across 25 datasets.",
       "repo_url": "https://github.com/sculta-variants/sculta-variants",
-      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#3-sculta-viz--linted-data-visualization--cartography-quick-stage-accelerator"
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#3-sculta-viz--scientific-visualization-tufte-lints--interactive-web-charts-stage-3c"
     },
     {
       "id": "sculta-img",
@@ -1867,7 +2785,43 @@
       ],
       "gate_threshold": "Optional helper verified end-to-end feeding Sculta-Viz charts and Sculta-Doc tables.",
       "repo_url": "https://github.com/sculta-variants/sculta-variants",
-      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#appendix-optional-closed-snapshot-data-slicer-sculta-slice-connector"
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#appendix-a-optional-closed-snapshot-data-slicer-sculta-slice-connector"
+    },
+    {
+      "id": "sculta-web",
+      "name": "Sculta-Web",
+      "stage": "Stage 3E (Appendix)",
+      "status": "Notional \u00b7 Low Priority",
+      "state": "planned",
+      "maturity": "notional",
+      "role": "Closed-world static sites with multi-viewport layout and token verification",
+      "replaces": "Unchecked static HTML/CSS edits and slow browser-only layout verification loops",
+      "tier": "Tier 1.5 \u2192 Tier 2 \u00b7 HTML/CSS + policy",
+      "language_stack": "Planned pure-Rust blitz-dom/stylo + taffy + parley wrapper; optional compile-away <sc-*>",
+      "summary": "Low-priority Stage 3E appendix parked behind Stage 3D. Wraps an off-the-shelf Rust HTML/CSS layout subset with a policy manifest to verify multi-viewport layout, accessibility, design tokens, broken refs, and two-plane contrast before serving zero-build static bundles.",
+      "how_it_works": "Models already write strong HTML/CSS, so Step 1 (Tier 1.5) adds zero new authoring syntax \u2014 just a compact sculta-web.json / DESIGN.md policy manifest declaring breakpoints, planes, and finite UI states. Step 2 (optional Tier 2 <sc-*> compile-away elements) unlocks only if Step 1 reveals recurring ARIA or token drift.",
+      "use_cases": [
+        "Verify responsive breakpoints (1440 / 960 / 390 px) and horizontal overflow in milliseconds without launching Chrome.",
+        "Catch off-palette colors, broken #fragment anchors, missing assets/fonts, and bundle weight bloat deterministically.",
+        "Audit stateful two-plane contrast, focus rings, ARIA wiring, and table equivalents for charts (dogfooding site/)."
+      ],
+      "example_snippet": "{\n  \"viewports\": [1440, 960, 390],\n  \"planes\": [\"blueprint\", \"vellum\"],\n  \"policy\": \"DESIGN.md\",\n  \"oracle\": \"playwright+axe\"\n}",
+      "killer_lints": [
+        "A11Y violations",
+        "Design token drift",
+        "Broken refs & anchors",
+        "Bundle weight budgets",
+        "Two-plane contrast"
+      ],
+      "handoffs": "Planned to consume SVG/meta from Sculta-2D/Viz/Img/Doc and emit multi-file static web bundles with SHA-256 manifests.",
+      "amputations": [
+        "No open-world SPAs, arbitrary JS, or live auth/APIs",
+        "No custom CSS layout engine",
+        "No legacy HTML/CSS round-tripping"
+      ],
+      "gate_threshold": "Parked behind Stage 3D. Step 1: >=20\u00d7 faster proofs vs Playwright + axe-core parity; Step 2 gated on Step 1 evidence.",
+      "repo_url": "https://github.com/sculta-variants/sculta-variants",
+      "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/03-stage3-portfolio-briefs.md#appendix-b-optional-low-priority-sculta-web-stage-3e--closed-world-static-sites"
     }
   ]
 }

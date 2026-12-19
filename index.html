@@ -37,7 +37,8 @@
               <li><a href="#benchmarks">Benchmarks</a></li>
               <li><a href="#how-it-works">How It Works</a></li>
               <li><a href="#waves">Roadmap</a></li>
-              <li><a href="#variants">10 Variants</a></li>
+              <li><a href="#variants">11 Variants</a></li>
+              <li><a href="#lowering-map">Lowering Map</a></li>
               <li><a href="#try-sculta">Try It</a></li>
               <li><a href="#repos">Repos</a></li>
             </ul>
@@ -284,7 +285,7 @@
         <div class="plate">
           <div class="plate-head">
             <h2 class="plate-title">Plate B · Wave Status</h2>
-            <span class="plate-sub">2 built · 8 notional</span>
+            <span class="plate-sub">2 built · 9 notional</span>
           </div>
 
           <table class="wave-mini-table">
@@ -319,7 +320,7 @@
               <tr>
                 <td><a href="#waves">Stage 3</a></td>
                 <td><span class="stamp stamp-notional">Notional · Concept</span></td>
-                <td>7 expansion briefs (unbuilt)</td>
+                <td>8 expansion briefs (unbuilt)</td>
               </tr>
             </tbody>
           </table>
@@ -540,7 +541,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
               </div>
             </div>
             <div>
-              <h3 class="spec-block-title">3-Tier Language Strategy</h3>
+              <h3 class="spec-block-title">Language Insertion Ladder</h3>
               <div class="table-scroll">
                 <table class="data-table" style="min-width: 360px;">
                   <thead>
@@ -553,6 +554,23 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
                   <tbody id="tiers-tbody"></tbody>
                 </table>
               </div>
+            </div>
+          </div>
+          <div style="margin-top: 26px;">
+            <h3 class="spec-block-title">Four-Layer Quality Separation</h3>
+            <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Layer</th>
+                    <th>Role</th>
+                    <th>Enforcement</th>
+                    <th>Examples</th>
+                  </tr>
+                </thead>
+                <tbody id="quality-layers-tbody"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -575,25 +593,25 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
       </div>
     </section>
 
-    <!-- Sheet 04: All 10 Variants (Equal Billing + Built vs Notional) -->
+    <!-- Sheet 04: All 11 Variants (Equal Billing + Built vs Notional) -->
     <section class="sheet-section" id="variants" aria-labelledby="variants-heading">
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="variants-heading">All 10 Suite Variants</h2>
-            <span class="sheet-tag">SHEET 04 · 2 BUILT · 8 NOTIONAL</span>
+            <h2 id="variants-heading">All 11 Suite Variants</h2>
+            <span class="sheet-tag">SHEET 04 · 2 BUILT · 9 NOTIONAL</span>
           </div>
           <p class="section-note">
-            Every module shares the same 4-command blueprint. Two are built today; eight are notional designs written up before committing engineering time. Open any entry to read how it works, or how we expect it to work.
+            Every module shares the same 4-command blueprint. Two are built today; nine are notional designs written up before committing engineering time. Open any entry to read how it works, or how we expect it to work.
           </p>
         </div>
 
         <div class="binder-toolbar">
           <div class="filter-group" role="group" aria-label="Filter variants by status">
-            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 10</button>
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 11</button>
             <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">Built (2)</button>
             <button class="filter-btn" type="button" data-filter="stage-2" aria-pressed="false">Notional · Next (1)</button>
-            <button class="filter-btn" type="button" data-filter="stage-3" aria-pressed="false">Notional · Concept (7)</button>
+            <button class="filter-btn" type="button" data-filter="stage-3" aria-pressed="false">Notional · Concept (8)</button>
           </div>
           <button class="btn btn-vellum-ghost" type="button" id="toggle-binder-mode">Expand All Specs</button>
         </div>
@@ -607,8 +625,86 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
       </div>
     </section>
 
+    <!-- Sheet 04B: Compiler Lowering Map & Formal Budgets -->
+    <section class="sheet-section alt" id="lowering-map" aria-labelledby="lowering-heading">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 id="lowering-heading">Compiler Lowering Map &amp; Formal Budgets</h2>
+            <span class="sheet-tag">SHEET 04B · LANGUAGE REGISTRY</span>
+          </div>
+          <p class="section-note">
+            Pretraining exposure does not equal synthesis reliability. This registry tracks every intent language, syntax and computability class, shared narrow-waist IR, and external oracle—audited for declared metadata and containment keywords by <code>scripts/query_language_map.py audit-power</code>.
+          </p>
+        </div>
+
+        <div class="binder-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter lowering paths by status">
+            <button class="filter-btn" type="button" data-map-filter="all" aria-pressed="true">All Paths</button>
+            <button class="filter-btn" type="button" data-map-filter="built" aria-pressed="false">Built</button>
+            <button class="filter-btn" type="button" data-map-filter="planned" aria-pressed="false">Planned</button>
+            <button class="filter-btn" type="button" data-map-filter="baseline" aria-pressed="false">Baselines</button>
+          </div>
+          <span class="plate-sub" id="lowering-summary-sub">Loading registry…</span>
+        </div>
+
+        <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+        <div class="table-scroll">
+          <table class="data-table lowering-table">
+            <thead>
+              <tr>
+                <th>Tool / Path</th>
+                <th>Intent Language</th>
+                <th>Syntax × Semantics</th>
+                <th>Solved IR (Lints)</th>
+                <th>Target Formats</th>
+                <th>External Oracle</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="lowering-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="lowering-detail" id="lowering-detail" aria-live="polite">
+          <p class="lowering-detail-empty">Select any lowering path row above (click, Enter, or Space) to inspect its solver value-add, containment notes, sidecar, and replaced baselines.</p>
+        </div>
+
+        <div class="plates-2col lowering-plates">
+          <div class="bench-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Shared Narrow-Waist IRs</h3>
+              <span class="plate-sub" id="narrow-waists-sub">convergence layers</span>
+            </div>
+            <div class="registry-list" id="narrow-waists-list"></div>
+          </div>
+
+          <div class="bench-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Ecosystem Boundaries</h3>
+              <span class="plate-sub" id="boundaries-sub">non-sculta handoffs</span>
+            </div>
+            <div class="registry-list" id="boundaries-list"></div>
+          </div>
+        </div>
+
+        <div class="bench-callout lowering-callout">
+          <div>
+            <h3>Formal Methodology &amp; Co-Authored White Paper Plan</h3>
+            <p>
+              Deep theory, Chomsky syntax × computability budgets, Stage 1.0–1.5.4 empirical interpretation, and pre-registered Stage 2/3 hypotheses are tracked in the committed White Paper Plan (drafting of <code>docs/10-research-whitepaper.md</code> is paused for collaborative CP1–CP4 co-authoring).
+            </p>
+          </div>
+          <div class="lowering-callout-actions">
+            <a class="btn btn-vellum" id="wp-plan-link" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/09-methodology-formalism-and-whitepaper-plan.md" target="_blank" rel="noopener noreferrer">Read White Paper Plan</a>
+            <a class="btn btn-vellum-ghost" id="lm-json-link" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">View language-map.json</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Sheet 05: Live Repositories -->
-    <section class="sheet-section alt" id="repos" aria-labelledby="repos-heading">
+    <section class="sheet-section" id="repos" aria-labelledby="repos-heading">
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
@@ -661,6 +757,8 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <a href="https://github.com/sculta-variants" target="_blank" rel="noopener noreferrer">GitHub Org</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/00-suite-charter.md" target="_blank" rel="noopener noreferrer">Suite Charter</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/04-benchmark-methodology.md" target="_blank" rel="noopener noreferrer">Test Methodology</a>
+        <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/09-methodology-formalism-and-whitepaper-plan.md" target="_blank" rel="noopener noreferrer">White Paper Plan</a>
+        <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">Language Map</a>
         <span class="mono" id="footer-sync-ts">SYNC: 2026-12-19</span>
       </div>
     </div>
