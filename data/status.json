@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T19:27:18Z",
+  "generated_at": "2026-12-19T20:41:08Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -10,10 +10,10 @@
       "name": "sculta-variants",
       "url": "https://github.com/sculta-variants/sculta-variants",
       "role": "Umbrella repo with design charter, module briefs, and benchmark reports",
-      "sha": "a02cd22f6342e9563c8b1e6f2521da4a6de9442c",
-      "short_sha": "a02cd22",
+      "sha": "ec9f050a4c80a42883009ab620b56e7589387bf8",
+      "short_sha": "ec9f050",
       "date": "2026-12-19",
-      "subject": "docs: add methodology formalism, lowering map, and white paper plan"
+      "subject": "docs(whitepaper): add Transactional DSL Interfaces research white paper"
     },
     {
       "name": "sculta-core",
@@ -46,10 +46,10 @@
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "e27dcffbda940b053dae54294385efaa30018f13",
-      "short_sha": "e27dcff",
+      "sha": "528798cd3e7b69a635d3fb3b423025f373e83912",
+      "short_sha": "528798c",
       "date": "2026-12-19",
-      "subject": "feat(site): sync Stage 1.5.4 provisional closeout and fix deep-link anchors"
+      "subject": "feat(site): add Sheet 04B lowering map, four-layer protocol, and 11-variant sync"
     }
   ],
   "specimens": [
@@ -1151,12 +1151,13 @@
     ]
   },
   "whitepaper": {
-    "status": "planned",
-    "title": "Methodology Plan & White Paper Spec",
-    "planned_doc": "docs/10-research-whitepaper.md",
+    "status": "draft",
+    "title": "Transactional DSL Interfaces for Closed-World Agent Synthesis",
+    "doc_path": "docs/10-research-whitepaper.md",
+    "url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md",
     "plan_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/09-methodology-formalism-and-whitepaper-plan.md",
     "language_map_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json",
-    "note": "Co-authored research white paper is queued across checkpoints CP1\u2013CP4; read the committed plan and machine-audited lowering map now."
+    "note": "Cross-provider audited working draft covering the four-verb transactional DSL paradigm, Sub-Turing expressiveness budgets, four-layer quality separation, and Stage 1 empirical evaluation."
   },
   "benchmarks": {
     "original_sculta_vs_blender": {

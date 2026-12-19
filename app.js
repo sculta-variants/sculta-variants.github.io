@@ -867,7 +867,7 @@ function hydrateLoweringMap(data) {
 
   const wp = data.whitepaper || {};
   const wpLink = document.getElementById("wp-plan-link");
-  if (wpLink && wp.plan_url) wpLink.setAttribute("href", wp.plan_url);
+  if (wpLink && (wp.url || wp.plan_url)) wpLink.setAttribute("href", wp.url || wp.plan_url);
   const lmLink = document.getElementById("lm-json-link");
   if (lmLink && wp.language_map_url) lmLink.setAttribute("href", wp.language_map_url);
 
