@@ -214,6 +214,18 @@ body {
   overflow-x: clip;
 }
 
+#specimens,
+#try-sculta,
+#benchmarks,
+#how-it-works,
+#waves,
+#variants,
+#variant-detail,
+#repos,
+.expanded-item {
+  scroll-margin-top: 20px;
+}
+
 ::selection {
   background: var(--cyan-dim);
   color: var(--prussian-well);

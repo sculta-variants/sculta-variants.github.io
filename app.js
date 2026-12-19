@@ -255,6 +255,14 @@ function initTabs() {
     });
   });
   activate(0);
+  return function activateTabById(id) {
+    const idx = tabs.findIndex(
+      (t, i) => t.id === id || (panels[i] && panels[i].id === id)
+    );
+    if (idx === -1) return false;
+    activate(idx);
+    return true;
+  };
 }
 
 function activeLivePanel(data) {
@@ -270,7 +278,7 @@ function activeLivePanel(data) {
     return {
       panel: b.gate1_live_panel_v1_5_canary,
       label: b.gate1_live_panel_v1_5_canary_label || "v1.5.0 canary",
-      sourceFile: "gate1_panel_v1_5_canary_summary.json"
+      sourceFile: b.gate1_live_panel_v1_5_canary_source || "gate1_panel_v1_5_canary_summary.json"
     };
   }
   return {
@@ -357,7 +365,9 @@ function hydrateHeroAndOpening(data) {
 
   const agentNote = document.getElementById("opening-agent-note");
   if (agentNote) {
-    agentNote.textContent = `Across Claude, Codex, and Antigravity: ${fmtInt(scLive.tokens_per_passing_artifact)} tokens per valid doc (vs ${fmtInt(chLive.tokens_per_passing_artifact)} Chrome) and ${fmt(scLive.mean_blind_score, 2)}/5 visual score (vs ${fmt(chLive.mean_blind_score, 2)} Chrome). Render speed: ${fmt(scDoc.warm_p50_ms, 2)} ms vs ${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms (${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×). Source: ${livePick.sourceFile}.`;
+    const isCanary = livePick.sourceFile !== "gate1_panel_summary.json" && livePick.sourceFile.includes("canary");
+    const reuseNote = isCanary ? " (18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines)" : "";
+    agentNote.textContent = `Across Claude, Codex, and Antigravity: ${fmtInt(scLive.tokens_per_passing_artifact)} tokens per valid doc (vs ${fmtInt(chLive.tokens_per_passing_artifact)} Chrome) and ${fmt(scLive.mean_blind_score, 2)}/5 visual score (vs ${fmt(chLive.mean_blind_score, 2)} Chrome). Render speed: ${fmt(scDoc.warm_p50_ms, 2)} ms vs ${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms (${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×).${reuseNote} Source: ${livePick.sourceFile}.`;
   }
 
   const tbOracle = document.getElementById("tb-oracle");
@@ -581,7 +591,11 @@ function hydrateLivePanelTab(data) {
     if (tableHeading) tableHeading.textContent = `Provider Breakdown: ${pick.label} (${pick.totalRuns} runs)`;
 
     const tableNote = document.getElementById("live-table-note");
-    if (tableNote) tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity. Source: sculta-bench/results/${pick.sourceFile}.`;
+    if (tableNote) {
+      const isCanary = !pick.isV1 && pick.sourceFile.includes("canary");
+      const reuseNote = isCanary ? " (18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines)" : "";
+      tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity.${reuseNote} Source: sculta-bench/results/${pick.sourceFile}.`;
+    }
 
     const tbody = document.getElementById("live-provider-tbody");
     if (tbody && live.by_provider) {
@@ -834,7 +848,8 @@ function hydrateProtocolTab(data) {
 
 function renderSpecSheet(v, isExpanded = false) {
   const sheet = el(isExpanded ? "article" : "div", {
-    class: isExpanded ? "spec-sheet expanded-item" : ""
+    class: isExpanded ? "spec-sheet expanded-item" : "",
+    id: isExpanded ? `variant-${v.id}` : null
   });
   const isNotional = v.maturity === "notional";
   const nodes = [];
@@ -936,15 +951,24 @@ function renderSpecSheet(v, isExpanded = false) {
   return frag;
 }
 
-function hydrateWavesAndVariants(data) {
+function hydrateWavesAndVariants(data, activateTabById) {
   const variants = data.variants || [];
   let activeFilter = "all";
   let expandedMode = false;
   let selectedId = variants[1] ? variants[1].id : (variants[0] ? variants[0].id : null);
 
-  const hashMatch = window.location.hash.match(/^#variant=([a-z0-9-]+)$/i);
-  if (hashMatch && variants.some((v) => v.id === hashMatch[1])) {
-    selectedId = hashMatch[1];
+  function parseVariantHash(rawHash) {
+    const h = String(rawHash || "").trim();
+    const m = h.match(/^#variant=([a-z0-9-]+)$/i) || h.match(/^#([a-z0-9-]+)$/i);
+    if (!m) return null;
+    const candidate = m[1].toLowerCase();
+    const found = variants.find((v) => v.id.toLowerCase() === candidate);
+    return found ? found.id : null;
+  }
+
+  const initialVariant = parseVariantHash(window.location.hash);
+  if (initialVariant) {
+    selectedId = initialVariant;
   }
 
   function filteredVariants() {
@@ -1014,6 +1038,7 @@ function hydrateWavesAndVariants(data) {
             const next = list[(idx + 1) % list.length];
             selectedId = next.id;
             renderBinder();
+            history.replaceState(null, "", `#variant=${next.id}`);
             const target = document.getElementById(`vtab-${next.id}`);
             if (target) target.focus();
           } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
@@ -1021,6 +1046,7 @@ function hydrateWavesAndVariants(data) {
             const prev = list[(idx - 1 + list.length) % list.length];
             selectedId = prev.id;
             renderBinder();
+            history.replaceState(null, "", `#variant=${prev.id}`);
             const target = document.getElementById(`vtab-${prev.id}`);
             if (target) target.focus();
           }
@@ -1056,6 +1082,51 @@ function hydrateWavesAndVariants(data) {
     });
   }
 
+  function selectVariant(id, { updateHash = false, scroll = false, behavior = "smooth" } = {}) {
+    if (!variants.some((v) => v.id === id)) return false;
+    if (!filteredVariants().some((v) => v.id === id)) {
+      activeFilter = "all";
+      document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.filter === "all" ? "true" : "false");
+      });
+    }
+    selectedId = id;
+    renderBinder();
+    if (updateHash) {
+      history.replaceState(null, "", `#variant=${id}`);
+    }
+    if (scroll) {
+      if (expandedMode) {
+        document.getElementById(`variant-${id}`)?.scrollIntoView({ behavior });
+      } else if (window.innerWidth <= 900) {
+        document.getElementById("variant-detail")?.scrollIntoView({ behavior });
+      } else {
+        const tabBtn = document.getElementById(`vtab-${id}`);
+        if (tabBtn && indexEl && indexEl.scrollHeight > indexEl.clientHeight) {
+          tabBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+        document.getElementById("variants")?.scrollIntoView({ behavior });
+      }
+    }
+    return true;
+  }
+
+  function applyLocationHash(behavior = "auto") {
+    const raw = window.location.hash;
+    if (!raw || raw === "#" || raw === "#top") return;
+    const vid = parseVariantHash(raw);
+    if (vid) {
+      selectVariant(vid, { scroll: true, behavior });
+      return;
+    }
+    const targetId = raw.slice(1);
+    if (typeof activateTabById === "function" && activateTabById(targetId)) {
+      document.getElementById("benchmarks")?.scrollIntoView({ behavior });
+      return;
+    }
+    document.getElementById(targetId)?.scrollIntoView({ behavior });
+  }
+
   const waveList = document.getElementById("wave-list");
   if (waveList && Array.isArray(data.stages)) {
     waveList.textContent = "";
@@ -1065,15 +1136,12 @@ function hydrateWavesAndVariants(data) {
         const chip = el("button", { class: "mod-chip", type: "button", text: modId });
         chip.addEventListener("click", () => {
           if (match) {
-            activeFilter = "all";
-            document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => {
-              b.setAttribute("aria-pressed", b.dataset.filter === "all" ? "true" : "false");
-            });
             expandedMode = false;
-            selectedId = match.id;
-            renderBinder();
+            selectVariant(match.id, { updateHash: true, scroll: true, behavior: "smooth" });
+          } else {
+            history.replaceState(null, "", "#repos");
+            document.getElementById("repos")?.scrollIntoView({ behavior: "smooth" });
           }
-          document.getElementById("variants")?.scrollIntoView({ behavior: "smooth" });
         });
         return chip;
       });
@@ -1094,7 +1162,13 @@ function hydrateWavesAndVariants(data) {
     }
   }
 
+  if (!window.__scultaHashBound) {
+    window.__scultaHashBound = true;
+    window.addEventListener("hashchange", () => applyLocationHash("smooth"));
+  }
+
   renderBinder();
+  return applyLocationHash;
 }
 
 function hydrateRepos(data) {
@@ -1119,7 +1193,7 @@ function hydrateRepos(data) {
 }
 
 async function boot() {
-  initTabs();
+  const activateTabById = initTabs();
   initScrollFadeListeners();
   initCopyButtons();
   initFlowChart(null);
@@ -1135,13 +1209,23 @@ async function boot() {
     hydrateSystemsTab(data);
     hydrateAnchorTab(data);
     hydrateProtocolTab(data);
-    hydrateWavesAndVariants(data);
+    const applyHash = hydrateWavesAndVariants(data, activateTabById);
     hydrateRepos(data);
     syncScrollableTables();
+    requestAnimationFrame(() => applyHash("auto"));
   } catch (err) {
     const notice = document.getElementById("sync-notice");
     if (notice) notice.hidden = false;
     console.error("Failed to load ./data/status.json:", err);
+    const raw = window.location.hash;
+    if (raw && raw.length > 1 && raw !== "#top") {
+      const targetId = raw.slice(1);
+      if (activateTabById(targetId)) {
+        document.getElementById("benchmarks")?.scrollIntoView({ behavior: "auto" });
+      } else {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: "auto" });
+      }
+    }
   }
 }
 

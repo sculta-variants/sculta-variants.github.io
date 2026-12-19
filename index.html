@@ -6,7 +6,7 @@
   <title>sculta-variants — Verified Decks, Briefs &amp; Drawings for AI Agents</title>
   <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into slide decks, technical briefs, posters, and planned 2D and media workflows. Verified by independent external checks in our benchmarks.">
   <meta property="og:title" content="sculta-variants — Decks, Briefs &amp; Drawings Checked Before Delivery">
-  <meta property="og:description" content="100% verified pass rate in the v1.5.0 27-run canary (vs 44% Chrome), 3.6× fewer tokens per valid document, and 207× faster warm renders than headless Chrome.">
+  <meta property="og:description" content="100% verified pass rate in the v1.5.4 27-run flagship canary (vs 67% Chrome), 2.5× fewer tokens per valid document, and 165× faster warm renders than headless Chrome.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sculta-variants.github.io/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -68,14 +68,14 @@
           <div class="hero-kpis" id="hero-kpis">
             <div>
               <div class="hkpi-val" data-kpi="live-pass">100% (9/9)</div>
-              <div class="hkpi-lbl" data-kpi-lbl="live-pass">Verified pass (v1.5.0 canary)</div>
+              <div class="hkpi-lbl" data-kpi-lbl="live-pass">Verified pass (v1.5.4 flagship canary)</div>
             </div>
             <div>
-              <div class="hkpi-val" data-kpi="tok-ratio">3.6×</div>
+              <div class="hkpi-val" data-kpi="tok-ratio">2.5×</div>
               <div class="hkpi-lbl">Fewer tokens/doc vs Chrome</div>
             </div>
             <div>
-              <div class="hkpi-val" data-kpi="doc-speedup">207×</div>
+              <div class="hkpi-val" data-kpi="doc-speedup">165×</div>
               <div class="hkpi-lbl">Faster warm render vs Chrome</div>
             </div>
             <div>
@@ -88,7 +88,7 @@
         <aside class="schematic-frame" id="how-it-works" aria-label="Interactive 4-command workflow diagram">
           <div class="schematic-head">
             <span>FIG 1 · 4-Command Workflow</span>
-            <span id="schematic-metric">4.47 ms median render</span>
+            <span id="schematic-metric">5.42 ms median render</span>
           </div>
 
           <svg class="tx-svg tx-svg-desktop" viewBox="0 0 500 246" role="img" aria-labelledby="tx-svg-title tx-svg-desc">
@@ -259,25 +259,25 @@
             <div class="bar-row">
               <div class="bar-meta">
                 <span>Headless Chrome HTML (pass)</span>
-                <span class="bar-val">44.4% · 4/9</span>
+                <span class="bar-val">66.7% · 6/9</span>
               </div>
               <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill muted" style="width: 44.4%;"></div>
+                <div class="bar-fill muted" style="width: 66.7%;"></div>
               </div>
             </div>
             <div class="bar-row">
               <div class="bar-meta">
                 <span>python-pptx (pass)</span>
-                <span class="bar-val">33.3% · 3/9</span>
+                <span class="bar-val">22.2% · 2/9</span>
               </div>
               <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill iterate" style="width: 33.3%;"></div>
+                <div class="bar-fill iterate" style="width: 22.2%;"></div>
               </div>
             </div>
           </div>
 
           <p class="axis-note" id="opening-agent-note">
-            Across Claude, Codex, and Antigravity: 10,362 tokens per valid doc (vs 36,919 Chrome) and 4.15/5 visual score (vs 4.36 Chrome). Render speed: 4.47 ms vs 925.54 ms (207×). Source: <code>gate1_panel_v1_5_canary_summary.json</code>.
+            Across Claude, Codex, and Antigravity: 9,594 tokens per valid doc (vs 24,316 Chrome) and 4.24/5 visual score (vs 4.44 Chrome). Render speed: 5.42 ms vs 894.22 ms (165×). 18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines. Source: <code>gate1_panel_v1_5_4_canary_summary.json</code>.
           </p>
         </div>
 
@@ -308,7 +308,7 @@
               </tr>
               <tr>
                 <td><a href="#waves">Stage 1.5</a></td>
-                <td><span class="stamp stamp-iterate">Built · Tuning</span></td>
+                <td><span class="stamp stamp-iterate">Built · Provisional</span></td>
                 <td>Polish, recipes &amp; fewer retries</td>
               </tr>
               <tr>
@@ -444,7 +444,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <div id="panel-live" class="tab-panel" role="tabpanel" aria-labelledby="tab-panel">
           <div class="runset-bar">
             <div class="filter-group" role="group" aria-label="Select live benchmark run set">
-              <button class="filter-btn" type="button" data-runset="latest" aria-pressed="true" id="runset-latest-btn">v1.5.0 Canary (27 runs)</button>
+              <button class="filter-btn" type="button" data-runset="latest" aria-pressed="true" id="runset-latest-btn">v1.5.4 flagship canary (27 runs)</button>
               <button class="filter-btn" type="button" data-runset="v1" aria-pressed="false" id="runset-v1-btn">v1.0 Baseline (72 runs)</button>
             </div>
             <span class="runset-note" id="runset-note">Charts and provider table below update together.</span>

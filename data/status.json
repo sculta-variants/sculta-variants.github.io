@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T05:04:49Z",
+  "generated_at": "2026-12-19T18:21:52Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -28,28 +28,28 @@
       "name": "sculta-doc",
       "url": "https://github.com/sculta-variants/sculta-doc",
       "role": "Document builder for decks, briefs, and posters (CLI and agent server)",
-      "sha": "0e935c67f78e4bd714dbe9d811d2e749b9cc63ed",
-      "short_sha": "0e935c6",
-      "date": "2026-12-18",
-      "subject": "feat: Stage 1.5.1 CLI --strict parity, cover/metric craft, and overflow overshoot hints"
+      "sha": "f3668835970fa0ccaf8f2ad41d594240b1c8f39d",
+      "short_sha": "f366883",
+      "date": "2026-12-19",
+      "subject": "feat(stdlib,lint,frame): Stage 1.5.4 raw AA defaults, slide-spill parity, and visual polish"
     },
     {
       "name": "sculta-bench",
       "url": "https://github.com/sculta-variants/sculta-bench",
       "role": "Independent PDF and PowerPoint verification scripts and benchmarks",
-      "sha": "7341023ce471c6a442ed1f91627cf34475b250c7",
-      "short_sha": "7341023",
+      "sha": "7f0cefee281c6882724b58e62b31fde3606890f6",
+      "short_sha": "7f0cefe",
       "date": "2026-12-19",
-      "subject": "fix(oracle): eliminate horizontal stride Nyquist aliasing in PDF pixel contrast check"
+      "subject": "docs(bench): add fail-fast batched Gate 1 certification runbook"
     },
     {
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "e166bb6d12037b4fd80f6785cc8f957443d714d7",
-      "short_sha": "e166bb6",
-      "date": "2026-12-18",
-      "subject": "feat: upgrade UX for Jane and Ailish with proof specimens, quickstart, and Built vs Notional binder"
+      "sha": "6fdc176881addb2c99cca457c80c59a358b2c2f2",
+      "short_sha": "6fdc176",
+      "date": "2026-12-19",
+      "subject": "data: sync Stage 1.5.1 canary and Nyquist-fixed oracle scores"
     }
   ],
   "specimens": [
@@ -111,7 +111,7 @@
       "status": "Built \u00b7 Baseline",
       "state": "iterate",
       "maturity": "built",
-      "detail": "Passed 20/20 independent PDF checks in milliseconds and hit 95.8% pass rate with zero timeouts in a 72-run live agent trial (using 2.3\u00d7\u20134.4\u00d7 fewer tokens per valid document than Chrome and python-pptx). Visual polish (3.74 vs Chrome 4.39) and fix retries stayed open."
+      "detail": "Passed 20/20 independent PDF checks in milliseconds and hit 95.8% pass rate with zero timeouts in a 72-run live agent trial (using 2.1\u00d7\u20134.4\u00d7 fewer tokens per valid document than Chrome and python-pptx). Visual polish (3.74 vs Chrome 4.39) and fix retries stayed open."
     },
     {
       "id": "stage-1-5",
@@ -121,10 +121,10 @@
         "sculta-doc",
         "sculta-bench"
       ],
-      "status": "Built \u00b7 Tuning",
+      "status": "Built \u00b7 Provisional",
       "state": "iterate",
       "maturity": "built",
-      "detail": "v1.5.1 canary scored ITERATE (100% verified pass, 3.11 fix retries, 4.22/5 visual). A small follow-up update is tightening retries and visual polish before the full 72-run check."
+      "detail": "Provisionally closed on v1.5.4 smoke-3 canaries: 100% verified pass (9/9, 0 timeouts) on both Flagship (2.53\u00d7 fewer tokens, 4.24/5 visual) and Fast (2.06\u00d7 fewer tokens, $0.19/valid doc, 4.21/5 visual). Full 72-run stratified-8 certification is deferred to a batched fail-fast run so Stage 2 can begin."
     },
     {
       "id": "stage-2",
@@ -136,7 +136,7 @@
       "status": "Notional \u00b7 Next",
       "state": "queued",
       "maturity": "notional",
-      "detail": "Design complete; no code or benchmarks yet. Queued behind Stage 1.5. Plans a shared 2D layout and line-routing engine serving five packs: diagrams, architecture maps, floor plans, 2D CAD brackets, and UI wireframes."
+      "detail": "Design complete; ready to start (Stage 1.5 provisionally closed). Plans a shared 2D layout and line-routing engine serving five packs: diagrams, architecture maps, floor plans, 2D CAD brackets, and UI wireframes."
     },
     {
       "id": "stage-3",
@@ -295,42 +295,42 @@
         "sculta_doc": {
           "oracle_passed": 20,
           "oracle_pass_rate_pct": 100.0,
-          "warm_p50_ms": 4.47,
-          "warm_p95_ms": 7.76,
-          "cold_p50_ms": 20.8,
-          "cold_p95_ms": 26.14,
-          "median_peak_rss_mb": 28.81,
-          "max_peak_rss_mb": 45.91,
-          "disk_mb": 44.2,
+          "warm_p50_ms": 5.42,
+          "warm_p95_ms": 8.2,
+          "cold_p50_ms": 23.54,
+          "cold_p95_ms": 27.8,
+          "median_peak_rss_mb": 30.8,
+          "max_peak_rss_mb": 45.05,
+          "disk_mb": 44.26,
           "mean_source_tokens": 495.6
         },
         "chrome_html_pdf": {
           "oracle_passed": 20,
           "oracle_pass_rate_pct": 100.0,
-          "pdf_p50_ms": 761.96,
-          "pdf_p95_ms": 783.14,
-          "pdf_plus_png_p50_ms": 925.54,
-          "pdf_plus_png_p95_ms": 1141.87,
-          "median_peak_rss_mb": 199.52,
-          "max_peak_rss_mb": 210.64,
+          "pdf_p50_ms": 747.52,
+          "pdf_p95_ms": 790.52,
+          "pdf_plus_png_p50_ms": 894.22,
+          "pdf_plus_png_p95_ms": 1168.83,
+          "median_peak_rss_mb": 199.76,
+          "max_peak_rss_mb": 207.89,
           "disk_mb": 1502.11,
           "mean_source_tokens": 1636.8
         },
         "python_pptx": {
           "oracle_passed": 20,
           "oracle_pass_rate_pct": 100.0,
-          "p50_ms": 114.7,
-          "p95_ms": 135.65,
+          "p50_ms": 114.52,
+          "p95_ms": 141.22,
           "median_peak_rss_mb": 41.03,
-          "max_peak_rss_mb": 43.58,
+          "max_peak_rss_mb": 43.66,
           "disk_mb": 35.97,
           "mean_source_tokens": 5151.2
         },
         "ratios": {
-          "warm_speedup_vs_chrome_pdf": 170.37,
-          "warm_speedup_vs_chrome_pdf_plus_png": 206.95,
-          "cold_speedup_vs_chrome_pdf_plus_png": 44.49,
-          "warm_speedup_vs_python_pptx": 25.65,
+          "warm_speedup_vs_chrome_pdf": 137.94,
+          "warm_speedup_vs_chrome_pdf_plus_png": 165.01,
+          "cold_speedup_vs_chrome_pdf_plus_png": 37.99,
+          "warm_speedup_vs_python_pptx": 21.13,
           "html_to_sculta_source_token_ratio": 3.3,
           "pptx_to_sculta_source_token_ratio": 10.39
         },
@@ -362,8 +362,8 @@
         }
       },
       "sculta_doc_bench": {
-        "warm_p50_ms": 4.05,
-        "warm_p95_ms": 7.19,
+        "warm_p50_ms": 5.0,
+        "warm_p95_ms": 6.99,
         "internal_passed": 20,
         "oracle_passed": 20,
         "tasks_total": 20
@@ -372,8 +372,8 @@
         {
           "category": "Executive / Pitch Slides (16:9)",
           "tasks": 6,
-          "sculta_warm_med_ms": 4.52,
-          "chrome_pdf_png_med_ms": 979.24,
+          "sculta_warm_med_ms": 5.68,
+          "chrome_pdf_png_med_ms": 966.27,
           "sculta_oracle_passed": 6,
           "chrome_oracle_passed": 6,
           "pptx_oracle_passed": 6
@@ -381,8 +381,8 @@
         {
           "category": "Data & Comparison Decks",
           "tasks": 5,
-          "sculta_warm_med_ms": 3.57,
-          "chrome_pdf_png_med_ms": 886.81,
+          "sculta_warm_med_ms": 4.69,
+          "chrome_pdf_png_med_ms": 879.68,
           "sculta_oracle_passed": 5,
           "chrome_oracle_passed": 5,
           "pptx_oracle_passed": 5
@@ -390,8 +390,8 @@
         {
           "category": "Technical Briefs & Specs (Letter/A4)",
           "tasks": 5,
-          "sculta_warm_med_ms": 6.83,
-          "chrome_pdf_png_med_ms": 931.94,
+          "sculta_warm_med_ms": 6.42,
+          "chrome_pdf_png_med_ms": 903.2,
           "sculta_oracle_passed": 5,
           "chrome_oracle_passed": 5,
           "pptx_oracle_passed": 5
@@ -399,8 +399,8 @@
         {
           "category": "Posters & One-Pagers",
           "tasks": 4,
-          "sculta_warm_med_ms": 6.02,
-          "chrome_pdf_png_med_ms": 863.63,
+          "sculta_warm_med_ms": 6.65,
+          "chrome_pdf_png_med_ms": 847.7,
           "sculta_oracle_passed": 4,
           "chrome_oracle_passed": 4,
           "pptx_oracle_passed": 4
@@ -807,10 +807,17 @@
       "suite": "gate1_doc_20",
       "gate_status": "ITERATE",
       "completion_token_reduction": {
-        "vs_chrome-html": 1.43,
-        "vs_python-pptx": 0.82
+        "vs_chrome-html": 2.53,
+        "vs_python-pptx": 7.79
       },
+      "completion_token_reduction_basis": "tokens_per_passing_artifact",
+      "completion_token_reduction_completed_only": {
+        "vs_chrome-html": 1.25,
+        "vs_python-pptx": 0.72
+      },
+      "token_gate_passed": true,
       "blind_gate_passed": false,
+      "cross_tier_comparison": false,
       "tools": {
         "chrome-html": {
           "runs": 9,
@@ -824,7 +831,7 @@
           "tokens_per_passing_artifact": 24315.5,
           "mean_turns": 15.44,
           "mean_repair_turns": 3.22,
-          "mean_blind_score": 4.51,
+          "mean_blind_score": 4.44,
           "cost_per_passing_artifact_usd": 1.0595
         },
         "python-pptx": {
@@ -839,23 +846,23 @@
           "tokens_per_passing_artifact": 74751.0,
           "mean_turns": 10.89,
           "mean_repair_turns": 4.22,
-          "mean_blind_score": 2.77,
+          "mean_blind_score": 2.74,
           "cost_per_passing_artifact_usd": 2.5261
         },
         "sculta-doc": {
           "runs": 9,
-          "completed_runs": 8,
-          "timed_out_runs": 1,
+          "completed_runs": 9,
+          "timed_out_runs": 0,
           "verified_passes": 9,
           "pass_rate_pct": 100.0,
           "degenerate_runs": 0,
-          "mean_completion_tokens": 8401.4,
-          "mean_completion_tokens_all_runs": 10778.3,
-          "tokens_per_passing_artifact": 10778.3,
-          "mean_turns": 15.0,
-          "mean_repair_turns": 3.11,
-          "mean_blind_score": 4.22,
-          "cost_per_passing_artifact_usd": 0.6448
+          "mean_completion_tokens": 9594.0,
+          "mean_completion_tokens_all_runs": 9594.0,
+          "tokens_per_passing_artifact": 9594.0,
+          "mean_turns": 13.22,
+          "mean_repair_turns": 3.33,
+          "mean_blind_score": 4.24,
+          "cost_per_passing_artifact_usd": 0.5784
         }
       },
       "by_provider": {
@@ -872,7 +879,7 @@
             "tokens_per_passing_artifact": null,
             "mean_turns": 18.33,
             "mean_repair_turns": 3.67,
-            "mean_blind_score": 4.33,
+            "mean_blind_score": 4.27,
             "cost_per_passing_artifact_usd": null
           },
           "python-pptx": {
@@ -887,23 +894,23 @@
             "tokens_per_passing_artifact": null,
             "mean_turns": 15.67,
             "mean_repair_turns": 8.0,
-            "mean_blind_score": 3.23,
+            "mean_blind_score": 3.17,
             "cost_per_passing_artifact_usd": null
           },
           "sculta-doc": {
             "runs": 3,
-            "completed_runs": 2,
-            "timed_out_runs": 1,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
             "verified_passes": 3,
             "pass_rate_pct": 100.0,
             "degenerate_runs": 0,
-            "mean_completion_tokens": 19273.5,
-            "mean_completion_tokens_all_runs": 22780.3,
-            "tokens_per_passing_artifact": 22780.3,
-            "mean_turns": 22.67,
-            "mean_repair_turns": 6.0,
-            "mean_blind_score": 4.25,
-            "cost_per_passing_artifact_usd": 1.0456
+            "mean_completion_tokens": 18751.0,
+            "mean_completion_tokens_all_runs": 18751.0,
+            "tokens_per_passing_artifact": 18751.0,
+            "mean_turns": 19.67,
+            "mean_repair_turns": 5.67,
+            "mean_blind_score": 4.3,
+            "cost_per_passing_artifact_usd": 0.8551
           }
         },
         "claude": {
@@ -919,7 +926,7 @@
             "tokens_per_passing_artifact": 12833.3,
             "mean_turns": 21.0,
             "mean_repair_turns": 4.67,
-            "mean_blind_score": 4.57,
+            "mean_blind_score": 4.48,
             "cost_per_passing_artifact_usd": 0.6977
           },
           "python-pptx": {
@@ -934,7 +941,7 @@
             "tokens_per_passing_artifact": null,
             "mean_turns": 11.33,
             "mean_repair_turns": 3.67,
-            "mean_blind_score": 3.0,
+            "mean_blind_score": 2.8,
             "cost_per_passing_artifact_usd": null
           },
           "sculta-doc": {
@@ -944,13 +951,13 @@
             "verified_passes": 3,
             "pass_rate_pct": 100.0,
             "degenerate_runs": 0,
-            "mean_completion_tokens": 8027.7,
-            "mean_completion_tokens_all_runs": 8027.7,
-            "tokens_per_passing_artifact": 8027.7,
-            "mean_turns": 14.67,
-            "mean_repair_turns": 2.0,
-            "mean_blind_score": 4.32,
-            "cost_per_passing_artifact_usd": 0.6071
+            "mean_completion_tokens": 8722.7,
+            "mean_completion_tokens_all_runs": 8722.7,
+            "tokens_per_passing_artifact": 8722.7,
+            "mean_turns": 13.33,
+            "mean_repair_turns": 3.33,
+            "mean_blind_score": 4.47,
+            "cost_per_passing_artifact_usd": 0.6543
           }
         },
         "codex": {
@@ -966,7 +973,7 @@
             "tokens_per_passing_artifact": 2358.0,
             "mean_turns": 7.0,
             "mean_repair_turns": 1.33,
-            "mean_blind_score": 4.63,
+            "mean_blind_score": 4.58,
             "cost_per_passing_artifact_usd": 0.2592
           },
           "python-pptx": {
@@ -981,7 +988,7 @@
             "tokens_per_passing_artifact": 3435.5,
             "mean_turns": 5.67,
             "mean_repair_turns": 1.0,
-            "mean_blind_score": 2.38,
+            "mean_blind_score": 2.43,
             "cost_per_passing_artifact_usd": 0.3613
           },
           "sculta-doc": {
@@ -991,13 +998,13 @@
             "verified_passes": 3,
             "pass_rate_pct": 100.0,
             "degenerate_runs": 0,
-            "mean_completion_tokens": 1527.0,
-            "mean_completion_tokens_all_runs": 1527.0,
-            "tokens_per_passing_artifact": 1527.0,
-            "mean_turns": 7.67,
-            "mean_repair_turns": 1.33,
-            "mean_blind_score": 4.08,
-            "cost_per_passing_artifact_usd": 0.2818
+            "mean_completion_tokens": 1308.3,
+            "mean_completion_tokens_all_runs": 1308.3,
+            "tokens_per_passing_artifact": 1308.3,
+            "mean_turns": 6.67,
+            "mean_repair_turns": 1.0,
+            "mean_blind_score": 3.95,
+            "cost_per_passing_artifact_usd": 0.2258
           }
         }
       },
@@ -1015,7 +1022,7 @@
             "tokens_per_passing_artifact": 22281.0,
             "mean_turns": 15.0,
             "mean_repair_turns": 3.33,
-            "mean_blind_score": 4.43,
+            "mean_blind_score": 4.28,
             "cost_per_passing_artifact_usd": 1.1297
           },
           "python-pptx": {
@@ -1030,7 +1037,7 @@
             "tokens_per_passing_artifact": 58144.0,
             "mean_turns": 13.33,
             "mean_repair_turns": 4.67,
-            "mean_blind_score": 3.03,
+            "mean_blind_score": 2.98,
             "cost_per_passing_artifact_usd": 2.3901
           },
           "sculta-doc": {
@@ -1040,13 +1047,13 @@
             "verified_passes": 3,
             "pass_rate_pct": 100.0,
             "degenerate_runs": 0,
-            "mean_completion_tokens": 6000.3,
-            "mean_completion_tokens_all_runs": 6000.3,
-            "tokens_per_passing_artifact": 6000.3,
-            "mean_turns": 10.33,
-            "mean_repair_turns": 2.0,
-            "mean_blind_score": 4.28,
-            "cost_per_passing_artifact_usd": 0.4938
+            "mean_completion_tokens": 7625.3,
+            "mean_completion_tokens_all_runs": 7625.3,
+            "tokens_per_passing_artifact": 7625.3,
+            "mean_turns": 12.33,
+            "mean_repair_turns": 3.0,
+            "mean_blind_score": 4.37,
+            "cost_per_passing_artifact_usd": 0.5003
           }
         },
         "Executive / Pitch Slides (16:9)": {
@@ -1062,7 +1069,7 @@
             "tokens_per_passing_artifact": 30560.0,
             "mean_turns": 16.33,
             "mean_repair_turns": 2.33,
-            "mean_blind_score": 4.52,
+            "mean_blind_score": 4.53,
             "cost_per_passing_artifact_usd": 1.3475
           },
           "python-pptx": {
@@ -1077,7 +1084,7 @@
             "tokens_per_passing_artifact": 43769.0,
             "mean_turns": 10.0,
             "mean_repair_turns": 4.33,
-            "mean_blind_score": 2.35,
+            "mean_blind_score": 2.4,
             "cost_per_passing_artifact_usd": 1.4588
           },
           "sculta-doc": {
@@ -1087,13 +1094,13 @@
             "verified_passes": 3,
             "pass_rate_pct": 100.0,
             "degenerate_runs": 0,
-            "mean_completion_tokens": 13337.0,
-            "mean_completion_tokens_all_runs": 13337.0,
-            "tokens_per_passing_artifact": 13337.0,
-            "mean_turns": 19.0,
-            "mean_repair_turns": 4.33,
-            "mean_blind_score": 4.02,
-            "cost_per_passing_artifact_usd": 0.7168
+            "mean_completion_tokens": 11405.0,
+            "mean_completion_tokens_all_runs": 11405.0,
+            "tokens_per_passing_artifact": 11405.0,
+            "mean_turns": 15.67,
+            "mean_repair_turns": 5.0,
+            "mean_blind_score": 4.07,
+            "cost_per_passing_artifact_usd": 0.7045
           }
         },
         "Technical Briefs & Specs (Letter/A4)": {
@@ -1109,7 +1116,7 @@
             "tokens_per_passing_artifact": 20105.5,
             "mean_turns": 15.0,
             "mean_repair_turns": 4.0,
-            "mean_blind_score": 4.58,
+            "mean_blind_score": 4.52,
             "cost_per_passing_artifact_usd": 0.7013
           },
           "python-pptx": {
@@ -1124,35 +1131,394 @@
             "tokens_per_passing_artifact": null,
             "mean_turns": 9.33,
             "mean_repair_turns": 3.67,
-            "mean_blind_score": 2.8,
+            "mean_blind_score": 2.7,
             "cost_per_passing_artifact_usd": null
           },
           "sculta-doc": {
             "runs": 3,
-            "completed_runs": 2,
-            "timed_out_runs": 1,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
             "verified_passes": 3,
             "pass_rate_pct": 100.0,
             "degenerate_runs": 0,
-            "mean_completion_tokens": 4599.5,
-            "mean_completion_tokens_all_runs": 12997.7,
-            "tokens_per_passing_artifact": 12997.7,
-            "mean_turns": 15.67,
-            "mean_repair_turns": 3.0,
-            "mean_blind_score": 4.35,
-            "cost_per_passing_artifact_usd": 0.724
+            "mean_completion_tokens": 9751.7,
+            "mean_completion_tokens_all_runs": 9751.7,
+            "tokens_per_passing_artifact": 9751.7,
+            "mean_turns": 11.67,
+            "mean_repair_turns": 2.0,
+            "mean_blind_score": 4.28,
+            "cost_per_passing_artifact_usd": 0.5303
           }
         }
       },
       "systems_benchmark": {
-        "report_path": "results/gate1_doc_20_report.json",
-        "warm_speedup_vs_chrome_pdf_plus_png": 206.95,
+        "report_path": "sculta-bench/results/gate1_doc_20_report.json",
+        "warm_speedup_vs_chrome_pdf_plus_png": 165.01,
         "sculta_oracle_pass_rate_pct": 100.0,
         "systems_gate_passed": true
       },
       "overall_gate1_status": "ITERATE"
     },
-    "gate1_live_panel_v1_5_canary_label": "v1.5.1 canary",
+    "gate1_live_panel_v1_5_canary_label": "v1.5.4 flagship canary",
+    "gate1_live_panel_v1_5_canary_source": "gate1_panel_v1_5_4_canary_summary.json",
+    "gate1_live_panel_v1_5_fast_canary": {
+      "suite": "gate1_doc_20",
+      "gate_status": "ITERATE",
+      "completion_token_reduction": {
+        "vs_chrome-html": 2.06,
+        "vs_python-pptx": 8.27
+      },
+      "completion_token_reduction_basis": "tokens_per_passing_artifact",
+      "completion_token_reduction_completed_only": {
+        "vs_chrome-html": 1.83,
+        "vs_python-pptx": 1.84
+      },
+      "token_gate_passed": true,
+      "blind_gate_passed": false,
+      "cross_tier_comparison": false,
+      "tools": {
+        "chrome-html": {
+          "runs": 9,
+          "completed_runs": 9,
+          "timed_out_runs": 0,
+          "verified_passes": 8,
+          "pass_rate_pct": 88.89,
+          "degenerate_runs": 0,
+          "mean_completion_tokens": 17910.6,
+          "mean_completion_tokens_all_runs": 17910.6,
+          "tokens_per_passing_artifact": 20149.4,
+          "mean_turns": 14.0,
+          "mean_repair_turns": 1.67,
+          "mean_blind_score": 4.3,
+          "cost_per_passing_artifact_usd": 0.2739
+        },
+        "python-pptx": {
+          "runs": 9,
+          "completed_runs": 9,
+          "timed_out_runs": 0,
+          "verified_passes": 2,
+          "pass_rate_pct": 22.22,
+          "degenerate_runs": 0,
+          "mean_completion_tokens": 17975.3,
+          "mean_completion_tokens_all_runs": 17975.3,
+          "tokens_per_passing_artifact": 80889.0,
+          "mean_turns": 12.78,
+          "mean_repair_turns": 3.11,
+          "mean_blind_score": 2.64,
+          "cost_per_passing_artifact_usd": 1.0699
+        },
+        "sculta-doc": {
+          "runs": 9,
+          "completed_runs": 9,
+          "timed_out_runs": 0,
+          "verified_passes": 9,
+          "pass_rate_pct": 100.0,
+          "degenerate_runs": 0,
+          "mean_completion_tokens": 9777.4,
+          "mean_completion_tokens_all_runs": 9777.4,
+          "tokens_per_passing_artifact": 9777.4,
+          "mean_turns": 12.44,
+          "mean_repair_turns": 2.67,
+          "mean_blind_score": 4.21,
+          "cost_per_passing_artifact_usd": 0.1866
+        }
+      },
+      "by_provider": {
+        "agy": {
+          "chrome-html": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 2,
+            "pass_rate_pct": 66.67,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 40715.7,
+            "mean_completion_tokens_all_runs": 40715.7,
+            "tokens_per_passing_artifact": 61073.5,
+            "mean_turns": 24.33,
+            "mean_repair_turns": 4.0,
+            "mean_blind_score": 4.03,
+            "cost_per_passing_artifact_usd": 0.48
+          },
+          "python-pptx": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 0,
+            "pass_rate_pct": 0.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 38082.0,
+            "mean_completion_tokens_all_runs": 38082.0,
+            "tokens_per_passing_artifact": null,
+            "mean_turns": 16.0,
+            "mean_repair_turns": 5.0,
+            "mean_blind_score": 3.0,
+            "cost_per_passing_artifact_usd": null
+          },
+          "sculta-doc": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 20677.7,
+            "mean_completion_tokens_all_runs": 20677.7,
+            "tokens_per_passing_artifact": 20677.7,
+            "mean_turns": 17.67,
+            "mean_repair_turns": 4.67,
+            "mean_blind_score": 4.23,
+            "cost_per_passing_artifact_usd": 0.1697
+          }
+        },
+        "claude": {
+          "chrome-html": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 10132.3,
+            "mean_completion_tokens_all_runs": 10132.3,
+            "tokens_per_passing_artifact": 10132.3,
+            "mean_turns": 13.33,
+            "mean_repair_turns": 0.33,
+            "mean_blind_score": 4.53,
+            "cost_per_passing_artifact_usd": 0.3207
+          },
+          "python-pptx": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 0,
+            "pass_rate_pct": 0.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 12633.0,
+            "mean_completion_tokens_all_runs": 12633.0,
+            "tokens_per_passing_artifact": null,
+            "mean_turns": 17.0,
+            "mean_repair_turns": 3.67,
+            "mean_blind_score": 2.77,
+            "cost_per_passing_artifact_usd": null
+          },
+          "sculta-doc": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 6866.3,
+            "mean_completion_tokens_all_runs": 6866.3,
+            "tokens_per_passing_artifact": 6866.3,
+            "mean_turns": 13.0,
+            "mean_repair_turns": 2.0,
+            "mean_blind_score": 4.37,
+            "cost_per_passing_artifact_usd": 0.2818
+          }
+        },
+        "codex": {
+          "chrome-html": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 2883.7,
+            "mean_completion_tokens_all_runs": 2883.7,
+            "tokens_per_passing_artifact": 2883.7,
+            "mean_turns": 4.33,
+            "mean_repair_turns": 0.67,
+            "mean_blind_score": 4.33,
+            "cost_per_passing_artifact_usd": 0.0897
+          },
+          "python-pptx": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 2,
+            "pass_rate_pct": 66.67,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 3211.0,
+            "mean_completion_tokens_all_runs": 3211.0,
+            "tokens_per_passing_artifact": 4816.5,
+            "mean_turns": 5.33,
+            "mean_repair_turns": 0.67,
+            "mean_blind_score": 2.17,
+            "cost_per_passing_artifact_usd": 0.1523
+          },
+          "sculta-doc": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 1788.3,
+            "mean_completion_tokens_all_runs": 1788.3,
+            "tokens_per_passing_artifact": 1788.3,
+            "mean_turns": 6.67,
+            "mean_repair_turns": 1.33,
+            "mean_blind_score": 4.03,
+            "cost_per_passing_artifact_usd": 0.1083
+          }
+        }
+      },
+      "by_category": {
+        "Data & Comparison Decks": {
+          "chrome-html": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 2,
+            "pass_rate_pct": 66.67,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 12148.7,
+            "mean_completion_tokens_all_runs": 12148.7,
+            "tokens_per_passing_artifact": 18223.0,
+            "mean_turns": 11.33,
+            "mean_repair_turns": 1.33,
+            "mean_blind_score": 4.17,
+            "cost_per_passing_artifact_usd": 0.2898
+          },
+          "python-pptx": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 1,
+            "pass_rate_pct": 33.33,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 13116.3,
+            "mean_completion_tokens_all_runs": 13116.3,
+            "tokens_per_passing_artifact": 39349.0,
+            "mean_turns": 10.67,
+            "mean_repair_turns": 2.33,
+            "mean_blind_score": 2.77,
+            "cost_per_passing_artifact_usd": 0.5743
+          },
+          "sculta-doc": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 8668.0,
+            "mean_completion_tokens_all_runs": 8668.0,
+            "tokens_per_passing_artifact": 8668.0,
+            "mean_turns": 14.0,
+            "mean_repair_turns": 3.0,
+            "mean_blind_score": 4.27,
+            "cost_per_passing_artifact_usd": 0.1818
+          }
+        },
+        "Executive / Pitch Slides (16:9)": {
+          "chrome-html": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 20412.0,
+            "mean_completion_tokens_all_runs": 20412.0,
+            "tokens_per_passing_artifact": 20412.0,
+            "mean_turns": 14.33,
+            "mean_repair_turns": 1.67,
+            "mean_blind_score": 4.43,
+            "cost_per_passing_artifact_usd": 0.2473
+          },
+          "python-pptx": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 0,
+            "pass_rate_pct": 0.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 17659.3,
+            "mean_completion_tokens_all_runs": 17659.3,
+            "tokens_per_passing_artifact": null,
+            "mean_turns": 13.0,
+            "mean_repair_turns": 3.0,
+            "mean_blind_score": 2.1,
+            "cost_per_passing_artifact_usd": null
+          },
+          "sculta-doc": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 9685.0,
+            "mean_completion_tokens_all_runs": 9685.0,
+            "tokens_per_passing_artifact": 9685.0,
+            "mean_turns": 11.33,
+            "mean_repair_turns": 2.67,
+            "mean_blind_score": 3.97,
+            "cost_per_passing_artifact_usd": 0.203
+          }
+        },
+        "Technical Briefs & Specs (Letter/A4)": {
+          "chrome-html": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 21171.0,
+            "mean_completion_tokens_all_runs": 21171.0,
+            "tokens_per_passing_artifact": 21171.0,
+            "mean_turns": 16.33,
+            "mean_repair_turns": 2.0,
+            "mean_blind_score": 4.3,
+            "cost_per_passing_artifact_usd": 0.2898
+          },
+          "python-pptx": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 1,
+            "pass_rate_pct": 33.33,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 23150.3,
+            "mean_completion_tokens_all_runs": 23150.3,
+            "tokens_per_passing_artifact": 69451.0,
+            "mean_turns": 14.67,
+            "mean_repair_turns": 4.0,
+            "mean_blind_score": 3.07,
+            "cost_per_passing_artifact_usd": 0.8479
+          },
+          "sculta-doc": {
+            "runs": 3,
+            "completed_runs": 3,
+            "timed_out_runs": 0,
+            "verified_passes": 3,
+            "pass_rate_pct": 100.0,
+            "degenerate_runs": 0,
+            "mean_completion_tokens": 10979.3,
+            "mean_completion_tokens_all_runs": 10979.3,
+            "tokens_per_passing_artifact": 10979.3,
+            "mean_turns": 12.0,
+            "mean_repair_turns": 2.33,
+            "mean_blind_score": 4.4,
+            "cost_per_passing_artifact_usd": 0.175
+          }
+        }
+      },
+      "systems_benchmark": {
+        "report_path": "sculta-bench/results/gate1_doc_20_report.json",
+        "warm_speedup_vs_chrome_pdf_plus_png": 165.01,
+        "sculta_oracle_pass_rate_pct": 100.0,
+        "systems_gate_passed": true
+      },
+      "overall_gate1_status": "ITERATE"
+    },
+    "gate1_live_panel_v1_5_fast_canary_label": "v1.5.4 fast canary",
+    "gate1_live_panel_v1_5_fast_canary_source": "gate1_panel_v1_5_4_fast_canary_summary.json",
     "gate1_live_panel_v1_5": null,
     "gate1_live_panel_v1_5_status": "canary_complete"
   },
