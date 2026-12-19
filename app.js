@@ -1031,7 +1031,7 @@ function hydrateLoweringMap(data) {
         },
         [
           el("span", { class: "lowering-cell-main", text: item.label }),
-          el("span", { class: "lowering-cell-sub mono", text: `${item.tool} · ${formatTier(item.tier)}` })
+          el("span", { class: "lowering-cell-sub mono", "aria-hidden": "true", text: `${item.tool} · ${formatTier(item.tier)}` })
         ]
       );
 
@@ -1058,6 +1058,10 @@ function hydrateLoweringMap(data) {
       const select = (restoreFocus) => {
         selectedId = item.id;
         renderTable();
+        const statusAnnouncer = document.getElementById("lowering-status");
+        if (statusAnnouncer) {
+          statusAnnouncer.textContent = `Selected ${item.label} (${item.status}).`;
+        }
         if (restoreFocus) {
           const refreshed = tbody.querySelector(`.lowering-pick-btn[data-lowering-id="${item.id}"]`);
           if (refreshed) refreshed.focus();

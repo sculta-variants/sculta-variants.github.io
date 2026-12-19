@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T20:41:08Z",
+  "generated_at": "2026-12-19T20:50:26Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -10,10 +10,10 @@
       "name": "sculta-variants",
       "url": "https://github.com/sculta-variants/sculta-variants",
       "role": "Umbrella repo with design charter, module briefs, and benchmark reports",
-      "sha": "ec9f050a4c80a42883009ab620b56e7589387bf8",
-      "short_sha": "ec9f050",
+      "sha": "4430ff44bfb0a7f33302966df673d47f337574db",
+      "short_sha": "4430ff4",
       "date": "2026-12-19",
-      "subject": "docs(whitepaper): add Transactional DSL Interfaces research white paper"
+      "subject": "docs: add white paper draft notice and resolve FU-004 doc and stage-label nits"
     },
     {
       "name": "sculta-core",
@@ -46,10 +46,10 @@
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "528798cd3e7b69a635d3fb3b423025f373e83912",
-      "short_sha": "528798c",
+      "sha": "f88eec5fc8aec713335738beedda24903fbfd6aa",
+      "short_sha": "f88eec5",
       "date": "2026-12-19",
-      "subject": "feat(site): add Sheet 04B lowering map, four-layer protocol, and 11-variant sync"
+      "subject": "feat(site): wire Research White Paper links and sync status.json"
     }
   ],
   "specimens": [
@@ -278,7 +278,7 @@
     "schema_version": "1.0",
     "source_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json",
     "summary": {
-      "languages_total": 48,
+      "languages_total": 50,
       "sculta_lowerings": 13,
       "baseline_lowerings": 10,
       "narrow_waists_count": 5,
@@ -374,8 +374,10 @@
         "label": "Sculta-EDA (Schematics & PCB Layout)",
         "from": "sculta_pipe_eda",
         "through_irs": [
+          "sculta_eda_netlist_ir",
           "sculta_route_graph",
-          "sculta_scene2d"
+          "sculta_scene2d",
+          "sculta_eda_board_ir"
         ],
         "to": [
           "kicad_sexpr",
@@ -388,12 +390,12 @@
         "tool": "sculta-eda",
         "tier": "tier_3",
         "status": "planned",
-        "solver_value_add": "Symbolic pin-to-net addressing eliminating UUID/mm guesswork, decoupling/diff-pair constraints, multi-layer routing, ERC/DRC lints, and 3D keepout export.",
-        "lints_attached_at": "sculta_scene2d",
+        "solver_value_add": "Typed part-catalog resolution, Semantic Netlist IR ERC, sculta-route/sculta-scene2d schematic projection, 2.5D constrained placement with bidirectional 3D keepouts, pluggable PCB routing (critical pre-route + Rust Pathfinder or Specctra DSN/SES), and Board IR DRC + physics-proxy lints.",
+        "lints_attached_at": "sculta_eda_board_ir",
         "sidecar": "sculta_meta_v1",
         "external_oracle": {
           "target": "kicad_sexpr",
-          "verifier": "kicad-cli headless ERC/DRC verification"
+          "verifier": "kicad-cli headless ERC/DRC verification (Layer 1) + independent EE placement/physics review rubric (Layer 4)"
         },
         "replaces_baselines": [
           "raw_kicad_sexpr_baseline"
@@ -1075,8 +1077,6 @@
           "SCALE_INTEGRITY",
           "EVIDENCE_COMPLETENESS",
           "PERCEPTUAL_ENCODING",
-          "ERC_ERROR",
-          "DRC_ERROR",
           "TIMING"
         ]
       },
@@ -1084,7 +1084,7 @@
         "id": "sculta_route_graph",
         "name": "sculta-route Orthogonal & Hierarchical Graph IR",
         "kind": "semantic_ir",
-        "description": "Shared Hanan/visibility A* orthogonal router and optional Sugiyama hierarchical rank seeder beneath Sculta-2D, Sculta-EDA, Sculta-Viz dendrograms, and Sculta-Stage leader lines.",
+        "description": "Shared Hanan/visibility A* orthogonal router and optional Sugiyama hierarchical rank seeder beneath Sculta-2D, Sculta-EDA schematics, Sculta-Viz dendrograms, and Sculta-Stage leader lines.",
         "fan_in": 4,
         "fan_out": 9,
         "lint_layers": [
@@ -2621,7 +2621,7 @@
     {
       "id": "sculta-viz",
       "name": "Sculta-Viz",
-      "stage": "Stage 3C",
+      "stage": "Stage 3",
       "status": "Notional \u00b7 Concept",
       "state": "planned",
       "maturity": "notional",
