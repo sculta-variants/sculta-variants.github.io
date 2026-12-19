@@ -1,27 +1,27 @@
 const FALLBACK_FLOW = {
   eval: {
-    title: "eval · Compile & Lint Against CoW State",
-    body: "Compiles source against copy-on-write state, runs deterministic zero-ML structural checks, and optionally emits an inline CPU PNG proof grid."
+    title: "eval · Build & Check Draft",
+    body: "Build the file against your current draft, run automatic checks, and optionally render a preview grid."
   },
   inspect: {
-    title: "inspect · Lazy Docs, Bounds & Diagnostics",
-    body: "Reads Frame-tree metrics, lint diagnostics, semantic anchors, or lazy topic reference docs (inspect(topic=\"recipes\")) without mutating state."
+    title: "inspect · Read Bounds, Errors & Guides",
+    body: "Read page sizes, errors, named targets, or starter guides without changing your draft."
   },
   tx: {
-    title: "tx · Checkpoints, Undo & Version Locks",
-    body: "Manages checkpoint, rollback, undo, reset, and immutable version finalization. With strict=true (default), invalid edits never persist."
+    title: "tx · Save Checkpoints & Undo Bad Edits",
+    body: "Save checkpoints, undo bad edits, restore a prior snapshot, or lock a finished version."
   },
   export: {
-    title: "export · Deterministic Artifact + Sidecar",
-    body: "Atomically writes verified deliverables (.pdf, .svg, .png, .wav, .step) alongside <artifact>.sculta-meta.json (schema_version \"1.0\")."
+    title: "export · Write Verified File + Sidecar",
+    body: "Write the verified final file (.pdf, .svg, .png) alongside a matching .sculta-meta.json record."
   },
   rollback: {
-    title: "Atomic Rollback · Exit Codes 1 & 3",
-    body: "Syntax/kernel failures (exit 1) and strict lint violations (exit 3) restore the previous copy-on-write snapshot in milliseconds with zero partial writes."
+    title: "Automatic Rollback · Exit Codes 1 & 3",
+    body: "Syntax errors (exit 1) and failed layout checks (exit 3) restore the last working draft automatically so broken edits never persist."
   },
   oracle: {
-    title: "External Oracle · Zero Self-Grading",
-    body: "Gate benchmarks verify outputs independently with external tools (Poppler pdftotext + pixel contrast, usvg, kicad-cli, headless WebGL) — never the tool's own linter."
+    title: "Independent Check · No Self-Grading",
+    body: "Benchmarks verify every deliverable with external tools (Poppler PDF checks, PowerPoint structure checks, and planned kicad-cli), never the tool's own checker."
   }
 };
 
@@ -69,20 +69,14 @@ function fmtInt(n) {
   return Math.round(Number(n)).toLocaleString("en-US");
 }
 
-function stampClass(state) {
+function stampClass(state, maturity) {
+  if (maturity === "notional" || state === "queued" || state === "planned") {
+    return "stamp stamp-notional";
+  }
   if (state === "done" || state === "pass") return "stamp stamp-done";
   if (state === "iterate") return "stamp stamp-iterate";
   if (state === "active") return "stamp stamp-active";
-  if (state === "queued") return "stamp stamp-queued";
-  return "stamp stamp-planned";
-}
-
-function shortWaveStatus(stage) {
-  if (stage.state === "done") return "Complete";
-  if (stage.state === "iterate") return "Iterate";
-  if (stage.state === "active") return "Canary";
-  if (stage.state === "queued") return "Queued";
-  return "Specified";
+  return "stamp stamp-notional";
 }
 
 function buildBarPlate(title, sub, rows, maxVal, footerNote, maxLabel) {
@@ -124,18 +118,25 @@ function buildBarPlate(title, sub, rows, maxVal, footerNote, maxLabel) {
   return wrap;
 }
 
+function timeoutText(n) {
+  return `${n} ${n === 1 ? "timeout" : "timeouts"}`;
+}
+
+let activeFlowCopy = { ...FALLBACK_FLOW };
+let flowBound = false;
+
 function initFlowChart(protocol) {
-  const flowCopy = { ...FALLBACK_FLOW };
+  activeFlowCopy = { ...FALLBACK_FLOW };
   if (protocol && Array.isArray(protocol.verbs)) {
     const map = {
-      eval: "eval · Compile & Lint Against CoW State",
-      inspect: "inspect · Lazy Docs, Bounds & Diagnostics",
-      tx: "tx · Checkpoints, Undo & Version Locks",
-      export: "export · Deterministic Artifact + Sidecar"
+      eval: "eval · Build & Check Draft",
+      inspect: "inspect · Read Bounds, Errors & Guides",
+      tx: "tx · Save Checkpoints & Undo Bad Edits",
+      export: "export · Write Verified File + Sidecar"
     };
     for (const v of protocol.verbs) {
       if (map[v.name]) {
-        flowCopy[v.name] = { title: map[v.name], body: v.role };
+        activeFlowCopy[v.name] = { title: map[v.name], body: v.role };
       }
     }
   }
@@ -156,7 +157,7 @@ function initFlowChart(protocol) {
   const edgeIds = ["edge-eval-inspect", "edge-inspect-tx", "edge-tx-export", "edge-rollback"];
 
   function selectStep(step) {
-    const info = flowCopy[step] || flowCopy.eval;
+    const info = activeFlowCopy[step] || activeFlowCopy.eval;
     if (titleEl) titleEl.textContent = info.title;
     if (bodyEl) bodyEl.textContent = info.body;
 
@@ -170,17 +171,39 @@ function initFlowChart(protocol) {
     });
   }
 
-  nodes.forEach((n) => {
-    n.addEventListener("click", () => selectStep(n.dataset.step));
-    n.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        selectStep(n.dataset.step);
+  if (!flowBound) {
+    flowBound = true;
+    nodes.forEach((n) => {
+      n.addEventListener("click", () => selectStep(n.dataset.step));
+      n.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectStep(n.dataset.step);
+        }
+      });
+    });
+    btns.forEach((b) => b.addEventListener("click", () => selectStep(b.dataset.step)));
+  }
+  selectStep("eval");
+}
+
+function initCopyButtons() {
+  document.querySelectorAll(".copy-btn[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent || "");
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        window.setTimeout(() => {
+          btn.textContent = prev;
+        }, 1600);
+      } catch {
+        btn.textContent = "Select text";
       }
     });
   });
-  btns.forEach((b) => b.addEventListener("click", () => selectStep(b.dataset.step)));
-  selectStep("eval");
 }
 
 function syncScrollableTables() {
@@ -234,39 +257,88 @@ function initTabs() {
   activate(0);
 }
 
+function activeLivePanel(data) {
+  const b = data.benchmarks || {};
+  if (b.gate1_live_panel_v1_5 && b.gate1_live_panel_v1_5.tools) {
+    return {
+      panel: b.gate1_live_panel_v1_5,
+      label: "v1.5 full panel",
+      sourceFile: "gate1_panel_v1_5_summary.json"
+    };
+  }
+  if (b.gate1_live_panel_v1_5_canary && b.gate1_live_panel_v1_5_canary.tools) {
+    return {
+      panel: b.gate1_live_panel_v1_5_canary,
+      label: b.gate1_live_panel_v1_5_canary_label || "v1.5.0 canary",
+      sourceFile: "gate1_panel_v1_5_canary_summary.json"
+    };
+  }
+  return {
+    panel: b.gate1_live_panel_v1_0,
+    label: "v1.0 baseline",
+    sourceFile: "gate1_panel_summary.json"
+  };
+}
+
 function hydrateHeroAndOpening(data) {
   const sys = data.benchmarks.gate1_systems.summary;
-  const anc = data.benchmarks.original_sculta_vs_blender;
-  const live = data.benchmarks.gate1_live_panel_v1_0;
+  const livePick = activeLivePanel(data);
+  const live = livePick.panel;
   const scDoc = sys.sculta_doc;
   const chrome = sys.chrome_html_pdf;
-  const pptx = sys.python_pptx;
+  const scLive = live.tools["sculta-doc"];
+  const chLive = live.tools["chrome-html"];
+  const pxLive = live.tools["python-pptx"];
+  const tokRatio =
+    scLive.tokens_per_passing_artifact && chLive.tokens_per_passing_artifact
+      ? chLive.tokens_per_passing_artifact / scLive.tokens_per_passing_artifact
+      : null;
 
   const setKpi = (key, value) => {
     const node = document.querySelector(`[data-kpi="${key}"]`);
     if (node) node.textContent = value;
   };
-  setKpi("doc-speedup", `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 1)}×`);
-  setKpi("anchor-speedup", `${fmt(anc.cold_eval_ms.ratio, 1)}×`);
-  setKpi("live-pass", `${fmt(live.tools["sculta-doc"].pass_rate_pct, 2)}%`);
+  setKpi("live-pass", `${fmt(scLive.pass_rate_pct, scLive.pass_rate_pct === 100 ? 0 : 1)}% (${scLive.verified_passes}/${scLive.runs})`);
+  setKpi("tok-ratio", tokRatio ? `${fmt(tokRatio, 1)}×` : "—");
+  setKpi("doc-speedup", `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×`);
   setKpi("mcp-tokens", `${sys.mcp_schema_tokens} tok`);
 
-  const metric = document.getElementById("schematic-metric");
-  if (metric) metric.textContent = `${fmt(scDoc.warm_p50_ms, 2)} ms warm MCP p50`;
+  const passLbl = document.querySelector(`[data-kpi-lbl="live-pass"]`);
+  if (passLbl) passLbl.textContent = `Verified pass (${livePick.label})`;
 
-  const latencyHost = document.getElementById("opening-latency-bars");
-  if (latencyHost) {
-    latencyHost.textContent = "";
-    const maxMs = chrome.pdf_plus_png_p50_ms;
+  const metric = document.getElementById("schematic-metric");
+  if (metric) metric.textContent = `${fmt(scDoc.warm_p50_ms, 2)} ms median render`;
+
+  const agentSub = document.getElementById("opening-agent-sub");
+  const totalRuns = (scLive.runs || 0) + (chLive.runs || 0) + (pxLive.runs || 0);
+  if (agentSub) agentSub.textContent = `${livePick.label} · n = ${totalRuns}`;
+
+  const agentHost = document.getElementById("opening-agent-bars");
+  if (agentHost) {
+    agentHost.textContent = "";
     const rows = [
-      { label: "Sculta-Doc (MCP PDF + PNG)", value: scDoc.warm_p50_ms, display: `${fmt(scDoc.warm_p50_ms, 2)} ms · ${scDoc.oracle_passed}/${sys.tasks_total}`, tone: "pass" },
-      { label: "python-pptx (no render)", value: pptx.p50_ms, display: `${fmt(pptx.p50_ms, 2)} ms · ${pptx.oracle_passed}/${sys.tasks_total}`, tone: "muted" },
-      { label: "Chrome (PDF only)", value: chrome.pdf_p50_ms, display: `${fmt(chrome.pdf_p50_ms, 2)} ms · ${chrome.oracle_passed}/${sys.tasks_total}`, tone: "muted" },
-      { label: "Chrome (PDF + PNG proof)", value: chrome.pdf_plus_png_p50_ms, display: `${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms · ${chrome.oracle_passed}/${sys.tasks_total}`, tone: "" }
+      {
+        label: "Sculta-Doc (verified pass)",
+        value: scLive.pass_rate_pct,
+        display: `${fmt(scLive.pass_rate_pct, 1)}% · ${scLive.verified_passes}/${scLive.runs}`,
+        tone: "pass"
+      },
+      {
+        label: "Headless Chrome HTML (pass)",
+        value: chLive.pass_rate_pct,
+        display: `${fmt(chLive.pass_rate_pct, 1)}% · ${chLive.verified_passes}/${chLive.runs}`,
+        tone: "muted"
+      },
+      {
+        label: "python-pptx (pass)",
+        value: pxLive.pass_rate_pct,
+        display: `${fmt(pxLive.pass_rate_pct, 1)}% · ${pxLive.verified_passes}/${pxLive.runs}`,
+        tone: "iterate"
+      }
     ];
     for (const r of rows) {
-      const pct = Math.max(0, Math.min(100, (r.value / maxMs) * 100));
-      latencyHost.appendChild(
+      const pct = Math.max(0, Math.min(100, r.value || 0));
+      agentHost.appendChild(
         el("div", { class: "bar-row" }, [
           el("div", { class: "bar-meta" }, [
             el("span", { text: r.label }),
@@ -275,7 +347,7 @@ function hydrateHeroAndOpening(data) {
           el("div", { class: "bar-track", "aria-hidden": "true" }, [
             el("div", {
               class: `bar-fill ${r.tone}`.trim(),
-              style: `width:${pct.toFixed(2)}%;${pct < 1.2 ? " min-width:3px;" : ""}`
+              style: `width:${pct.toFixed(1)}%;`
             })
           ])
         ])
@@ -283,9 +355,9 @@ function hydrateHeroAndOpening(data) {
     }
   }
 
-  const latNote = document.getElementById("opening-latency-note");
-  if (latNote) {
-    latNote.textContent = `Zero-based linear scale (0–${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms warm p50). Cold: ${fmt(scDoc.cold_p50_ms, 2)} ms; RSS: ${fmt(scDoc.median_peak_rss_mb, 2)} vs ${fmt(chrome.median_peak_rss_mb, 2)} MB. Source: gate1_doc_20_report.json (Stage 1.5).`;
+  const agentNote = document.getElementById("opening-agent-note");
+  if (agentNote) {
+    agentNote.textContent = `Across Claude, Codex, and Antigravity: ${fmtInt(scLive.tokens_per_passing_artifact)} tokens per valid doc (vs ${fmtInt(chLive.tokens_per_passing_artifact)} Chrome) and ${fmt(scLive.mean_blind_score, 2)}/5 visual score (vs ${fmt(chLive.mean_blind_score, 2)} Chrome). Render speed: ${fmt(scDoc.warm_p50_ms, 2)} ms vs ${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms (${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×). Source: ${livePick.sourceFile}.`;
   }
 
   const tbOracle = document.getElementById("tb-oracle");
@@ -300,27 +372,265 @@ function hydrateHeroAndOpening(data) {
   const openingWaves = document.getElementById("opening-waves-tbody");
   if (openingWaves && Array.isArray(data.stages)) {
     openingWaves.textContent = "";
-    const v15StatusFlag = data.benchmarks.gate1_live_panel_v1_5_status;
-    const s15Focus = v15StatusFlag === "complete"
-      ? "v1.5 72-run panel complete"
-      : (v15StatusFlag === "canary_complete" ? "smoke-3 canary scored" : "craft, recipes & smoke-3 run");
     const shortFocus = {
-      "stage-0": "sculta-core & oracles",
-      "stage-1": `v1.0 systems PASS · blind ${fmt(live.tools["sculta-doc"].mean_blind_score, 2)}/5`,
-      "stage-1-5": s15Focus,
-      "stage-2": "sculta-2d & 5 domain packs",
-      "stage-3": "7 verticals + Sculta-Stage"
+      "stage-0": "Shared core & checkers",
+      "stage-1": `72-run baseline (${fmt(data.benchmarks.gate1_live_panel_v1_0.tools["sculta-doc"].pass_rate_pct, 1)}% pass)`,
+      "stage-1-5": "Polish, recipes & fewer retries",
+      "stage-2": "2D diagrams (unbuilt)",
+      "stage-3": "7 expansion briefs (unbuilt)"
     };
     for (const st of data.stages) {
       openingWaves.appendChild(
         el("tr", {}, [
           el("td", {}, [el("a", { href: "#waves", text: st.label })]),
-          el("td", {}, [el("span", { class: stampClass(st.state), text: shortWaveStatus(st) })]),
+          el("td", {}, [el("span", { class: stampClass(st.state, st.maturity), text: st.status })]),
           el("td", { text: shortFocus[st.id] || st.title })
         ])
       );
     }
   }
+}
+
+function hydrateSpecimens(data) {
+  const grid = document.getElementById("specimen-grid");
+  const dialog = document.getElementById("specimen-dialog");
+  const dTag = document.getElementById("specimen-dialog-tag");
+  const dTitle = document.getElementById("specimen-dialog-title");
+  const dMat = document.getElementById("specimen-dialog-mat");
+  const dProv = document.getElementById("specimen-dialog-prov");
+  const dClose = document.getElementById("specimen-dialog-close");
+  const items = data.specimens || [];
+  if (!grid || !items.length) return;
+
+  const openModal = (item) => {
+    if (!dialog || !dMat) return;
+    if (dTag) dTag.textContent = item.tag;
+    if (dTitle) dTitle.textContent = item.title;
+    dMat.textContent = "";
+    dMat.appendChild(el("img", { src: item.src, alt: item.alt }));
+    if (dProv) dProv.textContent = item.provenance;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+  };
+
+  if (dClose && dialog) {
+    dClose.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  grid.textContent = "";
+  for (const item of items) {
+    const thumbBtn = el(
+      "button",
+      {
+        class: "specimen-trigger",
+        type: "button",
+        "aria-label": `Open full preview of ${item.title}`
+      },
+      [
+        el("div", { class: "specimen-mat" }, [
+          el("img", { src: item.src, alt: item.alt })
+        ])
+      ]
+    );
+    thumbBtn.addEventListener("click", () => openModal(item));
+
+    const inspectBtn = el("button", {
+      class: "specimen-action",
+      type: "button",
+      text: "Inspect full proof ↗"
+    });
+    inspectBtn.addEventListener("click", () => openModal(item));
+
+    grid.appendChild(
+      el("article", { class: "specimen-plate" }, [
+        el("div", { class: "specimen-plate-head" }, [
+          el("span", { text: item.tag })
+        ]),
+        thumbBtn,
+        el("div", { class: "specimen-body" }, [
+          el("div", { class: "specimen-title-row" }, [
+            el("h3", { class: "specimen-title", text: item.title }),
+            el("span", { class: stampClass(item.badge_tone, "built"), text: item.badge })
+          ]),
+          el("p", { class: "specimen-caption", text: item.caption }),
+          inspectBtn
+        ])
+      ])
+    );
+  }
+}
+
+function hydrateLivePanelTab(data) {
+  const latestPick = activeLivePanel(data);
+  const v1Panel = data.benchmarks.gate1_live_panel_v1_0;
+  const v1Total = v1Panel && v1Panel.tools
+    ? (v1Panel.tools["sculta-doc"].runs || 0) + (v1Panel.tools["chrome-html"].runs || 0) + (v1Panel.tools["python-pptx"].runs || 0)
+    : 0;
+  const latestTotal = latestPick.panel && latestPick.panel.tools
+    ? (latestPick.panel.tools["sculta-doc"].runs || 0) + (latestPick.panel.tools["chrome-html"].runs || 0) + (latestPick.panel.tools["python-pptx"].runs || 0)
+    : 0;
+
+  const latestBtn = document.getElementById("runset-latest-btn");
+  const v1Btn = document.getElementById("runset-v1-btn");
+  if (latestBtn) latestBtn.textContent = `${latestPick.label} (${latestTotal} runs)`;
+  if (v1Btn) v1Btn.textContent = `v1.0 Baseline (${v1Total} runs)`;
+
+  function renderRunset(mode) {
+    const pick = mode === "v1" && v1Panel
+      ? { panel: v1Panel, label: "v1.0 baseline", sourceFile: "gate1_panel_summary.json", totalRuns: v1Total, isV1: true }
+      : { panel: latestPick.panel, label: latestPick.label, sourceFile: latestPick.sourceFile, totalRuns: latestTotal, isV1: latestPick.sourceFile === "gate1_panel_summary.json" };
+    const live = pick.panel;
+    const sc = live.tools["sculta-doc"];
+    const ch = live.tools["chrome-html"];
+    const px = live.tools["python-pptx"];
+    const status = live.overall_gate1_status || live.gate_status || "COMPLETE";
+    const v1Blind = v1Panel && v1Panel.tools ? v1Panel.tools["sculta-doc"].mean_blind_score : null;
+
+    const verdictSlot = document.getElementById("live-verdict-slot");
+    if (verdictSlot) {
+      verdictSlot.textContent = "";
+      const ratioTok = ch.tokens_per_passing_artifact && sc.tokens_per_passing_artifact
+        ? ch.tokens_per_passing_artifact / sc.tokens_per_passing_artifact
+        : null;
+      const ratioPptx = px.tokens_per_passing_artifact && sc.tokens_per_passing_artifact
+        ? px.tokens_per_passing_artifact / sc.tokens_per_passing_artifact
+        : null;
+      const bodyText = pick.isV1
+        ? `Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% of independent PDF checks (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) and used ${fmt(ratioTok, 1)}× fewer tokens per valid document than Chrome (${fmt(ratioPptx, 1)}× vs python-pptx). Fix retries (${fmt(sc.mean_repair_turns, 2)}) and visual score (${fmt(sc.mean_blind_score, 2)} vs Chrome ${fmt(ch.mean_blind_score, 2)}) kept the gate at ${status}.`
+        : `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 in v1.0. ` : ""}Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries.`;
+      verdictSlot.appendChild(
+        el("div", { class: status === "GO" ? "bench-callout" : "bench-callout iterate" }, [
+          el("div", {}, [
+            el("h3", { text: `${pick.label} (${pick.totalRuns} runs): ${fmt(sc.pass_rate_pct, 1)}% verified pass · ${fmt(sc.mean_blind_score, 2)}/5 visual` }),
+            el("p", { text: bodyText })
+          ]),
+          el("span", { class: stampClass(status === "GO" ? "pass" : "iterate", "built"), text: status })
+        ])
+      );
+    }
+
+    const plates = document.getElementById("live-plates");
+    if (plates) {
+      plates.textContent = "";
+      plates.appendChild(
+        buildBarPlate(
+          "Verified Pass Rate (%)",
+          `${pick.label} · ${sc.runs} runs per tool · higher is better`,
+          [
+            { label: `Sculta-Doc (${timeoutText(sc.timed_out_runs)})`, value: sc.pass_rate_pct, display: `${fmt(sc.pass_rate_pct, 1)}% (${sc.verified_passes}/${sc.runs})`, tone: "pass" },
+            { label: `Chrome HTML (${timeoutText(ch.timed_out_runs)})`, value: ch.pass_rate_pct, display: `${fmt(ch.pass_rate_pct, 1)}% (${ch.verified_passes}/${ch.runs})`, tone: "muted" },
+            { label: `python-pptx (${timeoutText(px.timed_out_runs)})`, value: px.pass_rate_pct, display: `${fmt(px.pass_rate_pct, 1)}% (${px.verified_passes}/${px.runs})`, tone: "iterate" }
+          ],
+          100,
+          `Independent PDF and PowerPoint checks across Claude, Codex, and Antigravity. Source: ${pick.sourceFile}.`,
+          "100%"
+        )
+      );
+
+      const maxTok = Math.max(sc.tokens_per_passing_artifact || 0, ch.tokens_per_passing_artifact || 0, px.tokens_per_passing_artifact || 0);
+      plates.appendChild(
+        buildBarPlate(
+          "Tokens per Valid Document",
+          "includes failed attempts · lower is cheaper",
+          [
+            { label: "Sculta-Doc", value: sc.tokens_per_passing_artifact, display: `${fmtInt(sc.tokens_per_passing_artifact)} tok`, tone: "pass" },
+            { label: "Chrome HTML", value: ch.tokens_per_passing_artifact, display: `${fmtInt(ch.tokens_per_passing_artifact)} tok`, tone: "muted" },
+            { label: "python-pptx", value: px.tokens_per_passing_artifact, display: `${fmtInt(px.tokens_per_passing_artifact)} tok`, tone: "iterate" }
+          ],
+          maxTok,
+          `Counts tokens wasted on failed and timed-out runs too. Source: ${pick.sourceFile}.`,
+          `${fmtInt(maxTok)} tok`
+        )
+      );
+
+      const maxCost = Math.max(sc.cost_per_passing_artifact_usd || 0, ch.cost_per_passing_artifact_usd || 0, px.cost_per_passing_artifact_usd || 0);
+      plates.appendChild(
+        buildBarPlate(
+          "Estimated Cost per Valid Doc (USD)",
+          "API-equivalent · lower is cheaper",
+          [
+            { label: "Sculta-Doc", value: sc.cost_per_passing_artifact_usd, display: `$${fmt(sc.cost_per_passing_artifact_usd, 2)}`, tone: "pass" },
+            { label: "Chrome HTML", value: ch.cost_per_passing_artifact_usd, display: `$${fmt(ch.cost_per_passing_artifact_usd, 2)}`, tone: "muted" },
+            { label: "python-pptx", value: px.cost_per_passing_artifact_usd, display: `$${fmt(px.cost_per_passing_artifact_usd, 2)}`, tone: "iterate" }
+          ],
+          maxCost,
+          `Real cost to finish one deliverable that passes independent checks. Source: ${pick.sourceFile}.`,
+          `$${fmt(maxCost, 2)}`
+        )
+      );
+
+      plates.appendChild(
+        buildBarPlate(
+          "Blind Visual Quality (0–5)",
+          "non-author judges · higher is better",
+          [
+            { label: `Sculta-Doc (${pick.label})`, value: sc.mean_blind_score, display: `${fmt(sc.mean_blind_score, 2)} / 5.00`, tone: "pass" },
+            { label: "Chrome HTML", value: ch.mean_blind_score, display: `${fmt(ch.mean_blind_score, 2)} / 5.00`, tone: "muted" },
+            { label: "python-pptx", value: px.mean_blind_score, display: `${fmt(px.mean_blind_score, 2)} / 5.00`, tone: "iterate" }
+          ],
+          5,
+          `Scores rated without knowing which tool created the page. Source: ${pick.sourceFile}.`,
+          "5.00"
+        )
+      );
+    }
+
+    const tableHeading = document.getElementById("live-table-heading");
+    if (tableHeading) tableHeading.textContent = `Provider Breakdown: ${pick.label} (${pick.totalRuns} runs)`;
+
+    const tableNote = document.getElementById("live-table-note");
+    if (tableNote) tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity. Source: sculta-bench/results/${pick.sourceFile}.`;
+
+    const tbody = document.getElementById("live-provider-tbody");
+    if (tbody && live.by_provider) {
+      tbody.textContent = "";
+      const providers = [
+        ["claude", "Claude"],
+        ["codex", "Codex"],
+        ["agy", "Antigravity"]
+      ];
+      const tools = [
+        ["sculta-doc", "Sculta-Doc"],
+        ["chrome-html", "Chrome HTML"],
+        ["python-pptx", "python-pptx"]
+      ];
+      for (const [pk, pLabel] of providers) {
+        const pObj = live.by_provider[pk];
+        if (!pObj) continue;
+        for (const [tk, tLabel] of tools) {
+          const row = pObj[tk];
+          if (!row) continue;
+          tbody.appendChild(
+            el("tr", {}, [
+              el("td", { text: pLabel }),
+              el("td", { text: tLabel }),
+              el("td", { class: "num", text: `${row.runs} (${row.timed_out_runs})` }),
+              el("td", { class: "num", text: `${fmt(row.pass_rate_pct, 1)}%` }),
+              el("td", { class: "num", text: fmtInt(row.mean_completion_tokens) }),
+              el("td", { class: "num", text: row.tokens_per_passing_artifact ? fmtInt(row.tokens_per_passing_artifact) : "—" }),
+              el("td", { class: "num", text: fmt(row.mean_repair_turns, 2) }),
+              el("td", { class: "num", text: fmt(row.mean_blind_score, 2) }),
+              el("td", { class: "num", text: row.cost_per_passing_artifact_usd ? `$${fmt(row.cost_per_passing_artifact_usd, 2)}` : "—" })
+            ])
+          );
+        }
+      }
+    }
+    syncScrollableTables();
+  }
+
+  const runsetBtns = Array.from(document.querySelectorAll(".filter-btn[data-runset]"));
+  runsetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.runset === "v1" ? "v1" : "latest";
+      runsetBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      renderRunset(mode);
+    });
+  });
+
+  renderRunset("latest");
 }
 
 function hydrateSystemsTab(data) {
@@ -335,63 +645,63 @@ function hydrateSystemsTab(data) {
     plates.textContent = "";
     plates.appendChild(
       buildBarPlate(
-        "Median Latency (p50, ms)",
+        "Median Render Time (ms)",
         `n = ${sys.tasks_total} · lower is faster`,
         [
-          { label: "Sculta-Doc warm MCP", value: s.warm_p50_ms, display: `${fmt(s.warm_p50_ms, 2)} ms`, tone: "pass" },
-          { label: "Sculta-Doc cold CLI", value: s.cold_p50_ms, display: `${fmt(s.cold_p50_ms, 2)} ms`, tone: "active" },
-          { label: "python-pptx (no render)", value: p.p50_ms, display: `${fmt(p.p50_ms, 2)} ms`, tone: "muted" },
-          { label: "Chrome PDF only", value: c.pdf_p50_ms, display: `${fmt(c.pdf_p50_ms, 2)} ms`, tone: "muted" },
-          { label: "Chrome PDF + PNG proof", value: c.pdf_plus_png_p50_ms, display: `${fmt(c.pdf_plus_png_p50_ms, 2)} ms` }
+          { label: "Sculta-Doc (staying open)", value: s.warm_p50_ms, display: `${fmt(s.warm_p50_ms, 2)} ms`, tone: "pass" },
+          { label: "Sculta-Doc (cold start)", value: s.cold_p50_ms, display: `${fmt(s.cold_p50_ms, 2)} ms`, tone: "active" },
+          { label: "python-pptx (no preview)", value: p.p50_ms, display: `${fmt(p.p50_ms, 2)} ms`, tone: "iterate" },
+          { label: "Chrome (PDF only)", value: c.pdf_p50_ms, display: `${fmt(c.pdf_p50_ms, 2)} ms`, tone: "muted" },
+          { label: "Chrome (PDF + preview)", value: c.pdf_plus_png_p50_ms, display: `${fmt(c.pdf_plus_png_p50_ms, 2)} ms`, tone: "muted" }
         ],
         c.pdf_plus_png_p50_ms,
-        `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 2)}× faster than Chrome PDF+PNG; ${fmt(sys.ratios.warm_speedup_vs_python_pptx, 2)}× vs python-pptx. Source: gate1_doc_20_report.json.`,
+        `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 1)}× faster than Chrome PDF+PNG; ${fmt(sys.ratios.warm_speedup_vs_python_pptx, 1)}× faster than python-pptx. Source: gate1_doc_20_report.json.`,
         `${fmt(c.pdf_plus_png_p50_ms, 2)} ms`
       )
     );
 
     plates.appendChild(
       buildBarPlate(
-        "Mean Source Size (tokens)",
-        `n = ${sys.tasks_total} · lower is smaller`,
+        "Average Source Size (tokens)",
+        `n = ${sys.tasks_total} · shorter is easier for agents`,
         [
           { label: "Sculta-Doc (@sculta/doc)", value: s.mean_source_tokens, display: `${fmt(s.mean_source_tokens, 1)} tok`, tone: "pass" },
           { label: "Chrome HTML + CSS", value: c.mean_source_tokens, display: `${fmt(c.mean_source_tokens, 1)} tok`, tone: "muted" },
-          { label: "python-pptx script", value: p.mean_source_tokens, display: `${fmt(p.mean_source_tokens, 1)} tok` }
+          { label: "python-pptx script", value: p.mean_source_tokens, display: `${fmt(p.mean_source_tokens, 1)} tok`, tone: "iterate" }
         ],
         p.mean_source_tokens,
-        `${fmt(sys.ratios.html_to_sculta_source_token_ratio, 2)}× smaller than HTML/CSS; ${fmt(sys.ratios.pptx_to_sculta_source_token_ratio, 2)}× vs python-pptx. Source: gate1_doc_20_report.json.`,
+        `${fmt(sys.ratios.html_to_sculta_source_token_ratio, 1)}× shorter than HTML/CSS; ${fmt(sys.ratios.pptx_to_sculta_source_token_ratio, 1)}× shorter than python-pptx. Source: gate1_doc_20_report.json.`,
         `${fmt(p.mean_source_tokens, 1)} tok`
       )
     );
 
     plates.appendChild(
       buildBarPlate(
-        "Median Peak Memory (RSS, MB)",
-        `n = ${sys.tasks_total} · lower is leaner`,
+        "Median Peak Memory (MB)",
+        `n = ${sys.tasks_total} · lower is lighter`,
         [
-          { label: "Sculta-Doc", value: s.median_peak_rss_mb, display: `${fmt(s.median_peak_rss_mb, 2)} MB`, tone: "pass" },
-          { label: "python-pptx", value: p.median_peak_rss_mb, display: `${fmt(p.median_peak_rss_mb, 2)} MB`, tone: "muted" },
-          { label: "Chrome headless", value: c.median_peak_rss_mb, display: `${fmt(c.median_peak_rss_mb, 2)} MB` }
+          { label: "Sculta-Doc", value: s.median_peak_rss_mb, display: `${fmt(s.median_peak_rss_mb, 1)} MB`, tone: "pass" },
+          { label: "Chrome headless", value: c.median_peak_rss_mb, display: `${fmt(c.median_peak_rss_mb, 1)} MB`, tone: "muted" },
+          { label: "python-pptx", value: p.median_peak_rss_mb, display: `${fmt(p.median_peak_rss_mb, 1)} MB`, tone: "iterate" }
         ],
         c.median_peak_rss_mb,
-        `Max RSS: Sculta-Doc ${fmt(s.max_peak_rss_mb, 1)} MB vs Chrome ${fmt(c.max_peak_rss_mb, 1)} MB. Source: gate1_doc_20_report.json.`,
-        `${fmt(c.median_peak_rss_mb, 2)} MB`
+        `Highest memory seen: Sculta-Doc ${fmt(s.max_peak_rss_mb, 1)} MB vs Chrome ${fmt(c.max_peak_rss_mb, 1)} MB. Source: gate1_doc_20_report.json.`,
+        `${fmt(c.median_peak_rss_mb, 1)} MB`
       )
     );
 
     plates.appendChild(
       buildBarPlate(
-        "Runtime Disk Footprint (MB)",
-        "binary / browser install",
+        "Disk Size (MB)",
+        "app / browser install",
         [
-          { label: "python-pptx package*", value: p.disk_mb, display: `${fmt(p.disk_mb, 2)} MB`, tone: "muted" },
-          { label: "Sculta-Doc release binary", value: s.disk_mb, display: `${fmt(s.disk_mb, 2)} MB`, tone: "pass" },
-          { label: "Google Chrome binary", value: c.disk_mb, display: `${fmt(c.disk_mb, 2)} MB` }
+          { label: "Sculta-Doc single binary", value: s.disk_mb, display: `${fmt(s.disk_mb, 1)} MB`, tone: "pass" },
+          { label: "Google Chrome binary", value: c.disk_mb, display: `${fmt(c.disk_mb, 1)} MB`, tone: "muted" },
+          { label: "python-pptx package*", value: p.disk_mb, display: `${fmt(p.disk_mb, 1)} MB`, tone: "iterate" }
         ],
         c.disk_mb,
-        "*Python env included; Sculta-Doc bundles Typst, fonts, and rasterizer. Source: gate1_doc_20_report.json.",
-        `${fmt(c.disk_mb, 2)} MB`
+        "*Includes Python environment; Sculta-Doc bundles Typst, fonts, and preview renderer. Source: gate1_doc_20_report.json.",
+        `${fmt(c.disk_mb, 1)} MB`
       )
     );
   }
@@ -417,140 +727,7 @@ function hydrateSystemsTab(data) {
   const env = sysObj.environment;
   const envNote = document.getElementById("systems-env-note");
   if (envNote && env) {
-    envNote.textContent = `Measured on ${env.system} ${env.machine} · Python ${env.python} · ${env.warm_runs_per_task} warm runs and ${env.baseline_runs_per_task} baseline runs per task. Standalone sculta-doc bench: ${fmt(sysObj.sculta_doc_bench.warm_p50_ms, 2)} ms p50 (${sysObj.sculta_doc_bench.internal_passed}/${sysObj.sculta_doc_bench.tasks_total} clean).`;
-  }
-}
-
-function hydrateLivePanelTab(data) {
-  const live = data.benchmarks.gate1_live_panel_v1_0;
-  const sc = live.tools["sculta-doc"];
-  const ch = live.tools["chrome-html"];
-  const px = live.tools["python-pptx"];
-
-  const canaryStamp = document.getElementById("v15-canary-stamp");
-  const canarySlot = document.getElementById("v15-canary-slot");
-  if (canarySlot) {
-    canarySlot.textContent = "";
-    const v15 = data.benchmarks.gate1_live_panel_v1_5 || data.benchmarks.gate1_live_panel_v1_5_canary;
-    if (v15 && v15.tools && v15.tools["sculta-doc"]) {
-      const label = data.benchmarks.gate1_live_panel_v1_5 ? "Stage 1.5 Full Panel" : "Stage 1.5 smoke-3 Canary";
-      const v15Status = v15.overall_gate1_status || v15.gate_status || "COMPLETE";
-      if (canaryStamp) {
-        canaryStamp.className = stampClass(v15Status === "GO" ? "pass" : "iterate");
-        canaryStamp.textContent = `${label}: ${v15Status}`;
-      }
-      canarySlot.appendChild(
-        el("div", { class: "bench-callout" }, [
-          el("div", {}, [
-            el("h3", { text: `${label} Results Loaded` }),
-            el("p", { text: `Sculta-Doc oracle pass: ${fmt(v15.tools["sculta-doc"].pass_rate_pct, 2)}% · repair turns: ${fmt(v15.tools["sculta-doc"].mean_repair_turns, 2)} · blind visual: ${fmt(v15.tools["sculta-doc"].mean_blind_score, 2)} / 5.00.` })
-          ]),
-          el("span", { class: stampClass(v15Status === "GO" ? "pass" : "iterate"), text: v15Status })
-        ])
-      );
-    } else if (canaryStamp) {
-      canaryStamp.textContent = "Stage 1.5 smoke-3 canary running";
-    }
-  }
-
-  const plates = document.getElementById("live-plates");
-  if (plates) {
-    plates.textContent = "";
-    plates.appendChild(
-      buildBarPlate(
-        "Independent Oracle Pass Rate (%)",
-        "24 live runs per candidate · higher is better",
-        [
-          { label: `Sculta-Doc (${sc.timed_out_runs} timeouts)`, value: sc.pass_rate_pct, display: `${fmt(sc.pass_rate_pct, 2)}% (${sc.verified_passes}/24)`, tone: "pass" },
-          { label: `Chrome HTML (${ch.timed_out_runs} timeouts)`, value: ch.pass_rate_pct, display: `${fmt(ch.pass_rate_pct, 2)}% (${ch.verified_passes}/24)`, tone: "muted" },
-          { label: `python-pptx (${px.timed_out_runs} timeouts)`, value: px.pass_rate_pct, display: `${fmt(px.pass_rate_pct, 2)}% (${px.verified_passes}/24)`, tone: "iterate" }
-        ],
-        100,
-        "Zero-based 0–100% scale across Claude, Codex & Antigravity. Source: gate1_panel_summary.json.",
-        "100%"
-      )
-    );
-
-    plates.appendChild(
-      buildBarPlate(
-        "Tokens per Passing Artifact",
-        "effective cost · lower is better",
-        [
-          { label: "Sculta-Doc", value: sc.tokens_per_passing_artifact, display: `${fmt(sc.tokens_per_passing_artifact, 1)} tok`, tone: "pass" },
-          { label: "Chrome HTML", value: ch.tokens_per_passing_artifact, display: `${fmt(ch.tokens_per_passing_artifact, 1)} tok`, tone: "muted" },
-          { label: "python-pptx", value: px.tokens_per_passing_artifact, display: `${fmt(px.tokens_per_passing_artifact, 1)} tok`, tone: "iterate" }
-        ],
-        px.tokens_per_passing_artifact,
-        `Raw completed-run mean: Sculta-Doc ${fmt(sc.mean_completion_tokens, 1)} vs Chrome ${fmt(ch.mean_completion_tokens, 1)} (${fmt(live.completion_token_reduction["vs_chrome-html"], 2)}×). Source: gate1_panel_summary.json.`,
-        `${fmt(px.tokens_per_passing_artifact, 0)} tok`
-      )
-    );
-
-    plates.appendChild(
-      buildBarPlate(
-        "Cost per Passing Artifact (USD)",
-        "api-equivalent · lower is better",
-        [
-          { label: "Sculta-Doc", value: sc.cost_per_passing_artifact_usd, display: `$${fmt(sc.cost_per_passing_artifact_usd, 2)}`, tone: "pass" },
-          { label: "Chrome HTML", value: ch.cost_per_passing_artifact_usd, display: `$${fmt(ch.cost_per_passing_artifact_usd, 2)}`, tone: "muted" },
-          { label: "python-pptx", value: px.cost_per_passing_artifact_usd, display: `$${fmt(px.cost_per_passing_artifact_usd, 2)}`, tone: "iterate" }
-        ],
-        px.cost_per_passing_artifact_usd,
-        "Includes failed and timed-out attempts spent per verified deliverable. Source: gate1_panel_summary.json.",
-        `$${fmt(px.cost_per_passing_artifact_usd, 2)}`
-      )
-    );
-
-    plates.appendChild(
-      buildBarPlate(
-        "Blind Visual Quality Score (0–5)",
-        "48/48 non-author verdicts · higher is better",
-        [
-          { label: "Chrome HTML", value: ch.mean_blind_score, display: `${fmt(ch.mean_blind_score, 2)} / 5.00`, tone: "active" },
-          { label: "Sculta-Doc (v1.0)", value: sc.mean_blind_score, display: `${fmt(sc.mean_blind_score, 2)} / 5.00`, tone: "iterate" },
-          { label: "python-pptx", value: px.mean_blind_score, display: `${fmt(px.mean_blind_score, 2)} / 5.00`, tone: "muted" }
-        ],
-        5,
-        "Visual gap (−0.65 vs Chrome) drove Stage 1.5 upgrades. Source: gate1_panel_summary.json.",
-        "5.00"
-      )
-    );
-  }
-
-  const tbody = document.getElementById("live-provider-tbody");
-  if (tbody && live.by_provider) {
-    tbody.textContent = "";
-    const providers = [
-      ["claude", "Claude"],
-      ["codex", "Codex"],
-      ["agy", "Antigravity"]
-    ];
-    const tools = [
-      ["sculta-doc", "Sculta-Doc"],
-      ["chrome-html", "Chrome HTML"],
-      ["python-pptx", "python-pptx"]
-    ];
-    for (const [pk, pLabel] of providers) {
-      const pObj = live.by_provider[pk];
-      if (!pObj) continue;
-      for (const [tk, tLabel] of tools) {
-        const row = pObj[tk];
-        if (!row) continue;
-        tbody.appendChild(
-          el("tr", {}, [
-            el("td", { text: pLabel }),
-            el("td", { text: tLabel }),
-            el("td", { class: "num", text: `${row.runs} (${row.timed_out_runs})` }),
-            el("td", { class: "num", text: `${fmt(row.pass_rate_pct, 1)}%` }),
-            el("td", { class: "num", text: fmtInt(row.mean_completion_tokens) }),
-            el("td", { class: "num", text: row.tokens_per_passing_artifact ? fmtInt(row.tokens_per_passing_artifact) : "—" }),
-            el("td", { class: "num", text: fmt(row.mean_repair_turns, 2) }),
-            el("td", { class: "num", text: fmt(row.mean_blind_score, 2) }),
-            el("td", { class: "num", text: row.cost_per_passing_artifact_usd ? `$${fmt(row.cost_per_passing_artifact_usd, 2)}` : "—" })
-          ])
-        );
-      }
-    }
+    envNote.textContent = `Measured on ${env.system} ${env.machine} · Python ${env.python} · ${env.warm_runs_per_task} warm runs and ${env.baseline_runs_per_task} baseline runs per task. Standalone sculta-doc bench: ${fmt(sysObj.sculta_doc_bench.warm_p50_ms, 2)} ms median (${sysObj.sculta_doc_bench.internal_passed}/${sysObj.sculta_doc_bench.tasks_total} clean).`;
   }
 }
 
@@ -561,14 +738,14 @@ function hydrateAnchorTab(data) {
     plates.textContent = "";
     plates.appendChild(
       buildBarPlate(
-        "Cold Eval Time (ms)",
-        "8-model cold eval suite · lower is faster",
+        "Cold-Start Time (ms)",
+        "8-model cold-start suite · lower is faster",
         [
           { label: "Original sculta", value: anc.cold_eval_ms.sculta, display: `${fmt(anc.cold_eval_ms.sculta, 1)} ms`, tone: "pass" },
-          { label: "Blender 5.3 (bpy)", value: anc.cold_eval_ms.baseline, display: `${fmt(anc.cold_eval_ms.baseline, 1)} ms` }
+          { label: "Blender 5.3", value: anc.cold_eval_ms.baseline, display: `${fmt(anc.cold_eval_ms.baseline, 1)} ms` }
         ],
         anc.cold_eval_ms.baseline,
-        `${fmt(anc.cold_eval_ms.ratio, 1)}× faster cold startup and evaluation. Source: wrong-nebula/sculta.`,
+        `${fmt(anc.cold_eval_ms.ratio, 1)}× faster from launch to result. Source: wrong-nebula/sculta.`,
         `${fmt(anc.cold_eval_ms.baseline, 1)} ms`
       )
     );
@@ -578,10 +755,10 @@ function hydrateAnchorTab(data) {
         "67 paired trials · higher is better",
         [
           { label: "Original sculta (floor)", value: anc.pass_rate_pct.sculta_low, display: `${fmt(anc.pass_rate_pct.sculta_low, 1)}–${fmt(anc.pass_rate_pct.sculta_high, 0)}%`, tone: "pass" },
-          { label: "Blender 5.3 (bpy)", value: anc.pass_rate_pct.baseline, display: `${fmt(anc.pass_rate_pct.baseline, 1)}%`, tone: "muted" }
+          { label: "Blender 5.3", value: anc.pass_rate_pct.baseline, display: `${fmt(anc.pass_rate_pct.baseline, 1)}%`, tone: "muted" }
         ],
         100,
-        `+${fmt(anc.pass_rate_pct.delta_pp, 1)} pp improvement at the lower bound. Source: wrong-nebula/sculta.`,
+        `+${fmt(anc.pass_rate_pct.delta_pp, 1)} percentage points higher at the lower bound. Source: wrong-nebula/sculta.`,
         "100%"
       )
     );
@@ -591,12 +768,12 @@ function hydrateAnchorTab(data) {
   if (tbody) {
     tbody.textContent = "";
     const rows = [
-      ["Cold eval latency", `${fmt(anc.cold_eval_ms.sculta, 1)} ms`, `${fmt(anc.cold_eval_ms.baseline, 1)} ms`, `${fmt(anc.cold_eval_ms.ratio, 1)}× faster`],
+      ["Cold-start time", `${fmt(anc.cold_eval_ms.sculta, 1)} ms`, `${fmt(anc.cold_eval_ms.baseline, 1)} ms`, `${fmt(anc.cold_eval_ms.ratio, 1)}× faster`],
       ["Verified pass rate", `${fmt(anc.pass_rate_pct.sculta_low, 1)}–${fmt(anc.pass_rate_pct.sculta_high, 0)}%`, `${fmt(anc.pass_rate_pct.baseline, 1)}%`, `+${fmt(anc.pass_rate_pct.delta_pp, 1)} pp`],
-      ["Completion tokens", "1.00× baseline", `${fmt(anc.completion_tokens_ratio, 2)}× higher`, `${fmt(anc.completion_tokens_ratio, 2)}× fewer`],
-      ["Peak memory (RSS)", `${fmt(anc.peak_rss_mb.sculta_low, 1)}–${fmt(anc.peak_rss_mb.sculta_high, 1)} MB`, `${fmt(anc.peak_rss_mb.baseline, 0)} MB`, "16–37× leaner"],
-      ["Binary size", `${fmt(anc.binary_mb.sculta, 1)} MB`, `${fmt(anc.binary_mb.baseline, 0)} MB`, "561× smaller"],
-      ["MCP tool schema", `${anc.mcp_schema_tokens} tokens`, "No 4-tool budget", "<1,000 cap"]
+      ["Tokens written", "1.00× baseline", `${fmt(anc.completion_tokens_ratio, 2)}× higher`, `${fmt(anc.completion_tokens_ratio, 2)}× fewer`],
+      ["Peak memory", `${fmt(anc.peak_rss_mb.sculta_low, 1)}–${fmt(anc.peak_rss_mb.sculta_high, 1)} MB`, `${fmt(anc.peak_rss_mb.baseline, 0)} MB`, "16–37× lighter"],
+      ["Download size", `${fmt(anc.binary_mb.sculta, 1)} MB`, `${fmt(anc.binary_mb.baseline, 0)} MB`, "561× smaller"],
+      ["Tool prompt size", `${anc.mcp_schema_tokens} tokens`, "Unbounded script", "<1,000 cap"]
     ];
     for (const cols of rows) {
       tbody.appendChild(
@@ -659,6 +836,7 @@ function renderSpecSheet(v, isExpanded = false) {
   const sheet = el(isExpanded ? "article" : "div", {
     class: isExpanded ? "spec-sheet expanded-item" : ""
   });
+  const isNotional = v.maturity === "notional";
   const nodes = [];
 
   nodes.push(
@@ -669,10 +847,19 @@ function renderSpecSheet(v, isExpanded = false) {
       ]),
       el("div", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap;" }, [
         el("span", { class: "stamp stamp-queued", text: v.stage }),
-        el("span", { class: stampClass(v.state), text: v.status })
+        el("span", { class: stampClass(v.state, v.maturity), text: v.status })
       ])
     ])
   );
+
+  if (isNotional) {
+    nodes.push(
+      el("p", { class: "notional-banner" }, [
+        el("strong", { text: "Notional design:" }),
+        "Not prototyped, built, or benchmarked yet. The notes below explain our planned approach and what must be tested before release."
+      ])
+    );
+  }
 
   nodes.push(
     el("dl", { class: "spec-meta-strip" }, [
@@ -681,13 +868,22 @@ function renderSpecSheet(v, isExpanded = false) {
         el("dd", { text: v.replaces })
       ]),
       el("div", {}, [
-        el("dt", { text: "Tier & Implementation Stack" }),
-        el("dd", { text: `${v.tier} — ${v.language_stack}` })
+        el("dt", { text: "Approach & Building Blocks" }),
+        el("dd", { text: `${v.tier}: ${v.language_stack}` })
       ])
     ])
   );
 
   nodes.push(el("p", { class: "spec-summary", text: v.summary }));
+
+  if (v.how_it_works) {
+    nodes.push(
+      el("div", { class: isNotional ? "how-box notional" : "how-box" }, [
+        el("h4", { text: isNotional ? "How We Expect It to Work" : "How & Why It Works" }),
+        el("p", { text: v.how_it_works })
+      ])
+    );
+  }
 
   nodes.push(
     el("div", { class: "spec-mid" }, [
@@ -696,7 +892,7 @@ function renderSpecSheet(v, isExpanded = false) {
         el("ul", { class: "spec-list" }, v.use_cases.map((u) => el("li", { text: u })))
       ]),
       el("div", {}, [
-        el("h4", { class: "spec-block-title", text: "Minimal DSL / Source Example" }),
+        el("h4", { class: "spec-block-title", text: isNotional ? "Planned Input Example" : "Example Input" }),
         el("pre", { class: "code-inset" }, [el("code", { text: v.example_snippet })])
       ])
     ])
@@ -705,14 +901,14 @@ function renderSpecSheet(v, isExpanded = false) {
   nodes.push(
     el("div", { class: "spec-grid-bottom" }, [
       el("div", {}, [
-        el("h4", { class: "spec-block-title", text: "Deterministic Lints & Handoffs" }),
+        el("h4", { class: "spec-block-title", text: "Automated Checks & Handoffs" }),
         el("div", { class: "lint-tags" }, v.killer_lints.map((l) => el("span", { class: "lint-tag", text: l }))),
-        el("p", { class: "spec-subnote" }, [el("strong", { text: "Handoffs: " }), v.handoffs])
+        el("p", { class: "spec-subnote" }, [el("strong", { text: "Works with: " }), v.handoffs])
       ]),
       el("div", {}, [
-        el("h4", { class: "spec-block-title", text: "Explicit Amputations & Gate Exit" }),
+        el("h4", { class: "spec-block-title", text: "Explicit Non-Goals & Release Gate" }),
         el("ul", { class: "spec-list", style: "margin-bottom:10px;" }, v.amputations.map((a) => el("li", { text: a }))),
-        el("p", { class: "spec-subnote" }, [el("strong", { text: "Gate exit: " }), v.gate_threshold])
+        el("p", { class: "spec-subnote" }, [el("strong", { text: "Release bar: " }), v.gate_threshold])
       ])
     ])
   );
@@ -725,7 +921,7 @@ function renderSpecSheet(v, isExpanded = false) {
         externalArrowSvg()
       ]),
       el("a", { class: "btn btn-vellum-ghost", href: v.doc_url, target: "_blank", rel: "noopener noreferrer" }, [
-        "Read Stage Brief",
+        isNotional ? "Read Design Brief" : "Read Module Brief",
         externalArrowSvg()
       ])
     ])
@@ -752,7 +948,7 @@ function hydrateWavesAndVariants(data) {
   }
 
   function filteredVariants() {
-    if (activeFilter === "active") return variants.filter((v) => v.state === "done" || v.state === "active");
+    if (activeFilter === "built") return variants.filter((v) => v.maturity === "built");
     if (activeFilter === "stage-2") return variants.filter((v) => v.stage.startsWith("Stage 2"));
     if (activeFilter === "stage-3") return variants.filter((v) => v.stage.startsWith("Stage 3"));
     return variants;
@@ -784,6 +980,7 @@ function hydrateWavesAndVariants(data) {
       indexEl.textContent = "";
       list.forEach((v, idx) => {
         const selected = v.id === selectedId;
+        const matClass = v.maturity === "built" ? "index-maturity built" : "index-maturity notional";
         const btn = el(
           "button",
           {
@@ -798,6 +995,9 @@ function hydrateWavesAndVariants(data) {
           [
             el("div", { class: "index-item-top" }, [
               el("span", { class: "index-item-name", text: v.name }),
+              el("span", { class: matClass, text: v.maturity === "built" ? "Built" : "Notional" })
+            ]),
+            el("div", { class: "index-item-meta" }, [
               el("span", { class: "index-item-stage", text: v.stage })
             ]),
             el("span", { class: "index-item-role", text: v.role })
@@ -882,7 +1082,7 @@ function hydrateWavesAndVariants(data) {
         el("div", { class: "wave-row" }, [
           el("div", { class: "wave-stage" }, [
             el("span", { class: "wave-label", text: st.label }),
-            el("span", { class: stampClass(st.state), style: "width:fit-content;", text: st.status })
+            el("span", { class: stampClass(st.state, st.maturity), style: "width:fit-content;", text: st.status })
           ]),
           el("div", { class: "wave-body" }, [
             el("h3", { text: st.title }),
@@ -921,6 +1121,7 @@ function hydrateRepos(data) {
 async function boot() {
   initTabs();
   initScrollFadeListeners();
+  initCopyButtons();
   initFlowChart(null);
 
   try {
@@ -929,8 +1130,9 @@ async function boot() {
     const data = await res.json();
     initFlowChart(data.protocol);
     hydrateHeroAndOpening(data);
-    hydrateSystemsTab(data);
+    hydrateSpecimens(data);
     hydrateLivePanelTab(data);
+    hydrateSystemsTab(data);
     hydrateAnchorTab(data);
     hydrateProtocolTab(data);
     hydrateWavesAndVariants(data);

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sculta-variants — Closed-World Agent Synthesis Suite</title>
-  <meta name="description" content="Pure-Rust, closed-world headless synthesis tools sharing one 4-tool MCP protocol, atomic rollback, zero-ML linting, and independent external oracle benchmarks.">
-  <meta property="og:title" content="sculta-variants — Closed-World Agent Synthesis Suite">
-  <meta property="og:description" content="200.3x faster than Chrome PDF+PNG, 85.4x faster than headless Blender bpy, 20/20 independent Poppler oracle pass, 595-token 4-tool MCP schema.">
+  <title>sculta-variants — Verified Decks, Briefs &amp; Drawings for AI Agents</title>
+  <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into slide decks, technical briefs, posters, and planned 2D and media workflows. Verified by independent external checks in our benchmarks.">
+  <meta property="og:title" content="sculta-variants — Decks, Briefs &amp; Drawings Checked Before Delivery">
+  <meta property="og:description" content="100% verified pass rate in the v1.5.0 27-run canary (vs 44% Chrome), 3.6× fewer tokens per valid document, and 207× faster warm renders than headless Chrome.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sculta-variants.github.io/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -17,9 +17,9 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div id="sync-notice" class="sync-notice" hidden>Showing embedded baseline snapshot because <code>data/status.json</code> could not be loaded. Serve over HTTP to hydrate live updates.</div>
+  <div id="sync-notice" class="sync-notice" hidden>Showing embedded baseline snapshot because <code>data/status.json</code> could not be loaded. Serve over HTTP to load live updates.</div>
 
-  <section class="hero-field" aria-label="Suite overview and closed-world transaction loop">
+  <section class="hero-field" aria-label="Suite overview and interactive 4-command workflow">
     <div class="shell">
       <header class="draft-nav">
         <a class="brand" href="#top" id="top">
@@ -33,11 +33,13 @@
         <div class="nav-group">
           <nav class="nav-strip" aria-label="Primary navigation">
             <ul class="nav-links">
-              <li><a href="#benchmarks">Performance</a></li>
+              <li><a href="#specimens">Examples</a></li>
+              <li><a href="#benchmarks">Benchmarks</a></li>
               <li><a href="#how-it-works">How It Works</a></li>
-              <li><a href="#waves">Wave Status</a></li>
-              <li><a href="#variants">Variants</a></li>
-              <li><a href="#repos">Repositories</a></li>
+              <li><a href="#waves">Roadmap</a></li>
+              <li><a href="#variants">10 Variants</a></li>
+              <li><a href="#try-sculta">Try It</a></li>
+              <li><a href="#repos">Repos</a></li>
             </ul>
           </nav>
 
@@ -55,43 +57,43 @@
 
       <div class="hero-grid">
         <div class="hero-thesis">
-          <h1>Deterministic tools,<br>verified before delivery.</h1>
+          <h1>Decks, briefs &amp; drawings<br>checked before delivery.</h1>
           <p class="hero-lede">
-            Ten planned variants (five live repositories today) extending <code>sculta</code> with one 4-tool MCP loop, copy-on-write rollback, zero-ML structural linters, and independent external oracles.
+            Pure-Rust tools extending <code>sculta</code> beyond 3D into slide decks, technical briefs, posters, and planned 2D and media workflows. AI agents use one compact 4-command loop that catches broken layouts in milliseconds, rolls back bad edits automatically, and is verified by independent tools in our benchmarks.
           </p>
           <div class="hero-actions">
-            <a id="cta-benchmarks" class="btn btn-primary" href="#benchmarks">Inspect Benchmarks</a>
-            <a class="btn btn-ghost" href="#variants">Browse 10 Variants</a>
+            <a class="btn btn-primary" href="#try-sculta">Try Sculta-Doc</a>
+            <a id="cta-benchmarks" class="btn btn-ghost" href="#benchmarks">See Real-World Results</a>
           </div>
           <div class="hero-kpis" id="hero-kpis">
             <div>
-              <div class="hkpi-val" data-kpi="doc-speedup">200.3×</div>
-              <div class="hkpi-lbl">vs Chrome PDF+PNG</div>
+              <div class="hkpi-val" data-kpi="live-pass">100% (9/9)</div>
+              <div class="hkpi-lbl" data-kpi-lbl="live-pass">Verified pass (v1.5.0 canary)</div>
             </div>
             <div>
-              <div class="hkpi-val" data-kpi="anchor-speedup">85.4×</div>
-              <div class="hkpi-lbl">3D sculta vs Blender</div>
+              <div class="hkpi-val" data-kpi="tok-ratio">3.6×</div>
+              <div class="hkpi-lbl">Fewer tokens/doc vs Chrome</div>
             </div>
             <div>
-              <div class="hkpi-val" data-kpi="live-pass">95.83%</div>
-              <div class="hkpi-lbl">v1.0 live oracle pass</div>
+              <div class="hkpi-val" data-kpi="doc-speedup">207×</div>
+              <div class="hkpi-lbl">Faster warm render vs Chrome</div>
             </div>
             <div>
               <div class="hkpi-val" data-kpi="mcp-tokens">595 tok</div>
-              <div class="hkpi-lbl">4-tool MCP schema</div>
+              <div class="hkpi-lbl">Total tool prompt size</div>
             </div>
           </div>
         </div>
 
-        <aside class="schematic-frame" id="how-it-works" aria-label="Interactive closed-world transaction flow chart">
+        <aside class="schematic-frame" id="how-it-works" aria-label="Interactive 4-command workflow diagram">
           <div class="schematic-head">
-            <span>FIG 1 · Closed-World TX Loop</span>
-            <span id="schematic-metric">4.75 ms warm MCP p50</span>
+            <span>FIG 1 · 4-Command Workflow</span>
+            <span id="schematic-metric">4.47 ms median render</span>
           </div>
 
           <svg class="tx-svg tx-svg-desktop" viewBox="0 0 500 246" role="img" aria-labelledby="tx-svg-title tx-svg-desc">
-            <title id="tx-svg-title">Closed-world 4-tool MCP transaction loop</title>
-            <desc id="tx-svg-desc">Flow chart linking eval, inspect, tx with strict atomic rollback on exit codes 1 or 3, and export emitting artifact plus .sculta-meta.json sidecar checked by an independent external oracle.</desc>
+            <title id="tx-svg-title">4-command workflow with automatic rollback and independent verification</title>
+            <desc id="tx-svg-desc">Flow chart linking eval, inspect, tx with automatic rollback on exit codes 1 or 3, and export writing the deliverable plus .sculta-meta.json verified by an independent checker.</desc>
             <defs>
               <marker id="arr-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.3"/>
@@ -101,71 +103,62 @@
               </marker>
             </defs>
 
-            <!-- Top measurement rail -->
             <line x1="16" y1="22" x2="484" y2="22" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.72"/>
             <line x1="16" y1="16" x2="16" y2="28" stroke="#7dd3fc" stroke-width="1"/>
             <line x1="484" y1="16" x2="484" y2="28" stroke="#7dd3fc" stroke-width="1"/>
-            <text x="250" y="15" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" letter-spacing="1.1">COPY-ON-WRITE · ZERO-ML DETERMINISTIC</text>
+            <text x="250" y="15" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" letter-spacing="1.1">SAFE DRAFTS · DETERMINISTIC CHECKS</text>
 
-            <!-- Forward connectors -->
             <line id="edge-eval-inspect" x1="120" y1="94" x2="147" y2="94" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
             <line id="edge-inspect-tx" x1="252" y1="94" x2="279" y2="94" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
             <line id="edge-tx-export" x1="372" y1="94" x2="399" y2="94" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
 
-            <!-- Rollback path -->
             <path id="edge-rollback" d="M326,130 L326,170 L68,170 L68,132" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr-cyan)"/>
-            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect atomic rollback on exit codes 1 and 3">
+            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect automatic rollback on exit codes 1 and 3">
               <rect x="122" y="158" width="150" height="24" fill="#09203c" stroke="#7dd3fc" stroke-width="1.1"/>
               <text x="197" y="173.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">EXIT 1 / 3 → ROLLBACK</text>
             </g>
 
-            <!-- Node: eval -->
-            <g class="svg-node is-selected" data-step="eval" tabindex="0" role="button" aria-label="Inspect eval verb">
+            <g class="svg-node is-selected" data-step="eval" tabindex="0" role="button" aria-label="Inspect eval command">
               <rect x="16" y="58" width="104" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="68" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">MCP 1</text>
+              <text x="68" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 1</text>
               <text x="68" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">eval</text>
-              <text x="68" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">CoW draft</text>
+              <text x="68" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">draft &amp; check</text>
             </g>
 
-            <!-- Node: inspect -->
-            <g class="svg-node" data-step="inspect" tabindex="0" role="button" aria-label="Inspect inspect verb">
+            <g class="svg-node" data-step="inspect" tabindex="0" role="button" aria-label="Inspect inspect command">
               <rect x="148" y="58" width="104" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="200" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">MCP 2</text>
+              <text x="200" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 2</text>
               <text x="200" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">inspect</text>
-              <text x="200" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">Frame + PNG</text>
+              <text x="200" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">bounds &amp; proof</text>
             </g>
 
-            <!-- Node: tx -->
-            <g class="svg-node" data-step="tx" tabindex="0" role="button" aria-label="Inspect tx verb">
+            <g class="svg-node" data-step="tx" tabindex="0" role="button" aria-label="Inspect tx command">
               <rect x="280" y="58" width="92" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="326" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">MCP 3</text>
+              <text x="326" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 3</text>
               <text x="326" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">tx</text>
-              <text x="326" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">strict=true</text>
+              <text x="326" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">strict save</text>
             </g>
 
-            <!-- Node: export -->
-            <g class="svg-node is-export" data-step="export" tabindex="0" role="button" aria-label="Inspect export verb">
+            <g class="svg-node is-export" data-step="export" tabindex="0" role="button" aria-label="Inspect export command">
               <rect x="400" y="58" width="84" height="72" fill="#0b5f58" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="442" y="83" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">MCP 4</text>
+              <text x="442" y="83" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 4</text>
               <text x="442" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">export</text>
-              <text x="442" y="121" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">file + meta</text>
+              <text x="442" y="121" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">file + sidecar</text>
             </g>
 
-            <!-- Verification rail -->
-            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external oracle verification">
+            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external check">
               <rect x="16" y="200" width="468" height="32" fill="#0b2442" stroke="rgba(214,236,255,0.44)" stroke-width="1"/>
               <line x1="172" y1="200" x2="172" y2="232" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
               <line x1="328" y1="200" x2="328" y2="232" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
               <text x="94" y="219.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">EXIT: 0 · 1 · 2 · 3</text>
               <text x="250" y="219.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">.sculta-meta.json v1.0</text>
-              <text x="406" y="219.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">EXTERNAL ORACLE</text>
+              <text x="406" y="219.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">INDEPENDENT CHECK</text>
             </g>
           </svg>
 
-          <!-- Compact 2x2 mobile flow chart for legible text at 390px -->
           <svg class="tx-svg tx-svg-mobile" viewBox="0 0 340 278" role="img" aria-labelledby="tx-svg-m-title tx-svg-m-desc">
-            <title id="tx-svg-m-title">Closed-world 4-tool MCP transaction loop (compact view)</title>
-            <desc id="tx-svg-m-desc">Two-row flow linking eval to inspect, then tx with strict rollback on exit 1 or 3, and export verified by an external oracle.</desc>
+            <title id="tx-svg-m-title">4-command workflow (compact view)</title>
+            <desc id="tx-svg-m-desc">Two-row flow linking eval to inspect, then tx with automatic rollback on exit 1 or 3, and export verified independently.</desc>
             <defs>
               <marker id="arr-m-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.4"/>
@@ -175,72 +168,68 @@
               </marker>
             </defs>
 
-            <line x1="12" y1="16" x2="150" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
-            <line x1="190" y1="16" x2="328" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
-            <text x="170" y="20" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">CoW</text>
+            <line x1="12" y1="16" x2="118" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
+            <line x1="222" y1="16" x2="328" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
+            <text x="170" y="20" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">SAFE DRAFTS</text>
 
-            <!-- eval -> inspect -->
             <line x1="152" y1="68" x2="186" y2="68" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
-            <!-- inspect -> tx -->
             <path d="M258,104 L258,120 L82,120 L82,134" fill="none" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
-            <!-- tx -> export -->
             <line x1="152" y1="170" x2="186" y2="170" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
-            <!-- rollback tx -> eval -->
             <path d="M24,170 L6,170 L6,68 L11,68" fill="none" stroke="#7dd3fc" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-m-cyan)"/>
 
-            <g class="svg-node is-selected" data-step="eval" tabindex="0" role="button" aria-label="Inspect eval verb">
+            <g class="svg-node is-selected" data-step="eval" tabindex="0" role="button" aria-label="Inspect eval command">
               <rect x="12" y="34" width="140" height="70" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="82" y="55" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">MCP 1</text>
+              <text x="82" y="55" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 1</text>
               <text x="82" y="77" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">eval</text>
-              <text x="82" y="94" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">CoW draft</text>
+              <text x="82" y="94" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">draft &amp; check</text>
             </g>
 
-            <g class="svg-node" data-step="inspect" tabindex="0" role="button" aria-label="Inspect inspect verb">
+            <g class="svg-node" data-step="inspect" tabindex="0" role="button" aria-label="Inspect inspect command">
               <rect x="188" y="34" width="140" height="70" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="258" y="55" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">MCP 2</text>
+              <text x="258" y="55" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 2</text>
               <text x="258" y="77" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">inspect</text>
-              <text x="258" y="94" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">Frame + PNG</text>
+              <text x="258" y="94" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">bounds &amp; proof</text>
             </g>
 
-            <g class="svg-node" data-step="tx" tabindex="0" role="button" aria-label="Inspect tx verb">
+            <g class="svg-node" data-step="tx" tabindex="0" role="button" aria-label="Inspect tx command">
               <rect x="12" y="136" width="140" height="70" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="82" y="157" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">MCP 3</text>
+              <text x="82" y="157" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 3</text>
               <text x="82" y="179" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">tx</text>
-              <text x="82" y="196" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">strict=true</text>
+              <text x="82" y="196" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">strict save</text>
             </g>
 
-            <g class="svg-node is-export" data-step="export" tabindex="0" role="button" aria-label="Inspect export verb">
+            <g class="svg-node is-export" data-step="export" tabindex="0" role="button" aria-label="Inspect export command">
               <rect x="188" y="136" width="140" height="70" fill="#0b5f58" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="258" y="157" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">MCP 4</text>
+              <text x="258" y="157" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 4</text>
               <text x="258" y="179" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">export</text>
-              <text x="258" y="196" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">file + meta</text>
+              <text x="258" y="196" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">file + sidecar</text>
             </g>
 
-            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect atomic rollback on exit codes 1 and 3">
+            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect automatic rollback on exit codes 1 and 3">
               <rect x="12" y="218" width="154" height="24" fill="#09203c" stroke="#7dd3fc" stroke-width="1.1"/>
               <text x="89" y="234" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">EXIT 1/3 → ROLLBACK</text>
             </g>
 
-            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external oracle verification">
+            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external check">
               <rect x="174" y="218" width="154" height="24" fill="#0b2442" stroke="rgba(214,236,255,0.5)" stroke-width="1.1"/>
-              <text x="251" y="234" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">EXTERNAL ORACLE</text>
+              <text x="251" y="234" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">INDEPENDENT CHECK</text>
             </g>
 
             <text x="170" y="264" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">EXIT: 0 · 1 · 2 · 3  |  .sculta-meta.json v1.0</text>
           </svg>
 
-          <div class="flow-controls" role="group" aria-label="Select protocol step">
+          <div class="flow-controls" role="group" aria-label="Select workflow step">
             <button class="flow-btn" type="button" data-step="eval" aria-pressed="true">eval</button>
             <button class="flow-btn" type="button" data-step="inspect" aria-pressed="false">inspect</button>
             <button class="flow-btn" type="button" data-step="tx" aria-pressed="false">tx</button>
             <button class="flow-btn" type="button" data-step="export" aria-pressed="false">export</button>
             <button class="flow-btn" type="button" data-step="rollback" aria-pressed="false">Rollback</button>
-            <button class="flow-btn" type="button" data-step="oracle" aria-pressed="false">Oracle</button>
+            <button class="flow-btn" type="button" data-step="oracle" aria-pressed="false">Check</button>
           </div>
 
           <div class="flow-readout" aria-live="polite">
-            <div class="flow-readout-title" id="flow-readout-title">eval · Compile &amp; Lint Against CoW State</div>
-            <p class="flow-readout-body" id="flow-readout-body">Compiles source against copy-on-write state, runs deterministic zero-ML structural checks, and optionally emits an inline CPU PNG proof grid.</p>
+            <div class="flow-readout-title" id="flow-readout-title">eval · Build &amp; Check Draft</div>
+            <p class="flow-readout-body" id="flow-readout-body">Build the file against your current draft, run automatic checks, and optionally render a preview grid.</p>
           </div>
         </aside>
       </div>
@@ -248,63 +237,54 @@
   </section>
 
   <main id="main">
-    <!-- Opening Vellum Band: Summary Plates + Title Block -->
-    <section class="opening-band" aria-label="Headline benchmark plate, wave summary, and suite title block">
+    <!-- Opening Vellum Band: Real-World Results + Built vs Notional Waves + Title Block -->
+    <section class="opening-band" aria-label="Real-world agent outcomes, roadmap summary, and drawing title block">
       <div class="shell opening-grid">
         <div class="plate">
           <div class="plate-head">
-            <h2 class="plate-title">Plate A · Warm Render Time</h2>
-            <span class="plate-sub">Gate 1 v1.5 · n = 20</span>
+            <h2 class="plate-title">Plate A · Agent Outcomes</h2>
+            <span class="plate-sub" id="opening-agent-sub">canary · n = 27</span>
           </div>
 
-          <div id="opening-latency-bars">
+          <div id="opening-agent-bars">
             <div class="bar-row">
               <div class="bar-meta">
-                <span>Sculta-Doc (MCP PDF + PNG)</span>
-                <span class="bar-val">4.75 ms · 20/20</span>
+                <span>Sculta-Doc (verified pass)</span>
+                <span class="bar-val">100.0% · 9/9</span>
               </div>
               <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill pass" style="width: 0.5%; min-width: 3px;"></div>
+                <div class="bar-fill pass" style="width: 100%;"></div>
               </div>
             </div>
             <div class="bar-row">
               <div class="bar-meta">
-                <span>python-pptx (no render)</span>
-                <span class="bar-val">124.70 ms · 20/20</span>
+                <span>Headless Chrome HTML (pass)</span>
+                <span class="bar-val">44.4% · 4/9</span>
               </div>
               <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill muted" style="width: 13.1%;"></div>
+                <div class="bar-fill muted" style="width: 44.4%;"></div>
               </div>
             </div>
             <div class="bar-row">
               <div class="bar-meta">
-                <span>Chrome (PDF only)</span>
-                <span class="bar-val">787.56 ms · 20/20</span>
+                <span>python-pptx (pass)</span>
+                <span class="bar-val">33.3% · 3/9</span>
               </div>
               <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill muted" style="width: 82.8%;"></div>
-              </div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span>Chrome (PDF + PNG proof)</span>
-                <span class="bar-val">951.18 ms · 20/20</span>
-              </div>
-              <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill" style="width: 100%;"></div>
+                <div class="bar-fill iterate" style="width: 33.3%;"></div>
               </div>
             </div>
           </div>
 
-          <p class="axis-note" id="opening-latency-note">
-            Zero-based linear scale (0–951.18 ms warm p50). Cold: 21.76 ms; RSS: 28.77 vs 199.96 MB. Source: <code>gate1_doc_20_report.json</code> (Stage 1.5).
+          <p class="axis-note" id="opening-agent-note">
+            Across Claude, Codex, and Antigravity: 10,362 tokens per valid doc (vs 36,919 Chrome) and 4.15/5 visual score (vs 4.36 Chrome). Render speed: 4.47 ms vs 925.54 ms (207×). Source: <code>gate1_panel_v1_5_canary_summary.json</code>.
           </p>
         </div>
 
         <div class="plate">
           <div class="plate-head">
-            <h2 class="plate-title">Plate B · Planned Waves</h2>
-            <span class="plate-sub">Stages 0–3 · 10 modules</span>
+            <h2 class="plate-title">Plate B · Wave Status</h2>
+            <span class="plate-sub">2 built · 8 notional</span>
           </div>
 
           <table class="wave-mini-table">
@@ -318,34 +298,34 @@
             <tbody id="opening-waves-tbody">
               <tr>
                 <td><a href="#waves">Stage 0</a></td>
-                <td><span class="stamp stamp-done">Complete</span></td>
-                <td>sculta-core &amp; oracles</td>
+                <td><span class="stamp stamp-done">Built</span></td>
+                <td>Shared core &amp; checkers</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 1</a></td>
-                <td><span class="stamp stamp-iterate">Iterate</span></td>
-                <td>v1.0 systems PASS · panel 3.74/5</td>
+                <td><span class="stamp stamp-iterate">Built · Baseline</span></td>
+                <td>72-run baseline (95.8% pass)</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 1.5</a></td>
-                <td><span class="stamp stamp-active">Canary</span></td>
-                <td>craft, recipes &amp; smoke-3 run</td>
+                <td><span class="stamp stamp-iterate">Built · Tuning</span></td>
+                <td>Polish, recipes &amp; fewer retries</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 2</a></td>
-                <td><span class="stamp stamp-queued">Queued</span></td>
-                <td>sculta-2d &amp; 5 domain packs</td>
+                <td><span class="stamp stamp-notional">Notional · Next</span></td>
+                <td>2D diagrams (unbuilt)</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 3</a></td>
-                <td><span class="stamp stamp-planned">Specified</span></td>
-                <td>7 verticals + Sculta-Stage</td>
+                <td><span class="stamp stamp-notional">Notional · Concept</span></td>
+                <td>7 expansion briefs (unbuilt)</td>
               </tr>
             </tbody>
           </table>
 
           <p class="axis-note" id="opening-live-note">
-            v1.0 live 72-run panel (48/48 blind): Sculta-Doc 95.83% (3.74/5) vs Chrome 62.50% (4.39/5) &amp; PPTX 25.00% (3.14/5). Source: <code>gate1_panel_summary.json</code>.
+            Solid stamps mark working code you can run today. Dashed stamps mark planned designs that have not been built or tested yet.
           </p>
         </div>
 
@@ -360,23 +340,23 @@
               <div class="tb-v">SCULTA-SUITE-01</div>
             </div>
             <div class="tb-cell">
-              <div class="tb-k">Active Gate</div>
+              <div class="tb-k">Active Stage</div>
               <div class="tb-v iterate" id="tb-gate">STAGE 1.5</div>
             </div>
           </div>
           <div class="tb-row">
             <div class="tb-cell">
-              <div class="tb-k">Oracle Pass</div>
+              <div class="tb-k">PDF Check</div>
               <div class="tb-v pass" id="tb-oracle">20 / 20</div>
             </div>
             <div class="tb-cell">
-              <div class="tb-k">MCP Budget</div>
+              <div class="tb-k">Prompt Size</div>
               <div class="tb-v" id="tb-mcp">595 TOK</div>
             </div>
           </div>
           <div class="tb-bottom">
             <p>
-              <strong>Anchor:</strong> Original <code>sculta</code> vs Blender 5.3 <code>bpy</code>: 15.3 ms vs 1,306.8 ms cold (85.4×), 95.5–100% vs 79.1% pass, 3.49× fewer tokens.
+              <strong>Origin:</strong> Original 3D <code>sculta</code> vs Blender 5.3: 15.3 ms vs 1,307 ms cold start (85.4×), 95.5–100% vs 79.1% pass, 3.49× fewer tokens.
             </p>
             <div class="tb-foot">
               <span>AGPL-3.0-ONLY</span>
@@ -387,27 +367,114 @@
       </div>
     </section>
 
-    <!-- Benchmarks & Protocol Comparisons -->
-    <section class="sheet-section alt" id="benchmarks" aria-labelledby="bench-heading">
+    <!-- Sheet 01B: Verified Output Proofs & Try Sculta-Doc Today -->
+    <section class="sheet-section alt" id="specimens" aria-labelledby="specimens-heading">
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="bench-heading">Speed &amp; Performance Over Heavyweight Methods</h2>
+            <h2 id="specimens-heading">Real Outputs From Sculta-Doc</h2>
+            <span class="sheet-tag">SHEET 01B · VERIFIED PROOFS</span>
+          </div>
+          <p class="section-note">
+            Every preview below came directly out of <code>sculta-doc</code> with zero manual touch-ups. Click any plate to inspect it full size.
+          </p>
+        </div>
+
+        <div class="specimen-grid" id="specimen-grid"></div>
+
+        <div class="quickstart-band" id="try-sculta" aria-labelledby="try-heading">
+          <div class="quickstart-head">
+            <h3 id="try-heading">Try Sculta-Doc Today</h3>
+            <p>Works from your terminal or attached to an AI agent (requires Rust 1.92+ or <code>nix develop</code>). Bundled open fonts and strict layout checks are built in.</p>
+          </div>
+          <div class="quickstart-grid">
+            <div class="quickstart-pane">
+              <div class="quickstart-pane-head">
+                <span>Run from the terminal</span>
+                <button class="copy-btn" type="button" data-copy-target="qs-cli">Copy</button>
+              </div>
+              <pre class="code-inset quickstart-code"><code id="qs-cli">git clone https://github.com/sculta-variants/sculta-doc.git
+cd sculta-doc &amp;&amp; cargo build --release
+printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
+  '#doc-setup[#cover-slide(title: "Hello")]' &gt; deck.typ
+./target/release/sculta-doc eval deck.typ \
+  --out deck.pdf --out proof.png --pages grid</code></pre>
+              <p class="quickstart-note">Exit <code>0</code> saves the file (warnings allowed). Exit <code>3</code> rejects the file before writing broken output.</p>
+            </div>
+            <div class="quickstart-pane">
+              <div class="quickstart-pane-head">
+                <span>Connect to an AI agent (MCP)</span>
+                <button class="copy-btn" type="button" data-copy-target="qs-mcp">Copy</button>
+              </div>
+              <pre class="code-inset quickstart-code"><code id="qs-mcp">{
+  "mcpServers": {
+    "sculta-doc": {
+      "command": "/path/to/sculta-doc/target/release/sculta-doc",
+      "args": ["mcp", "--stdio"]
+    }
+  }
+}</code></pre>
+              <p class="quickstart-note">Adds <code>595</code> prompt tokens upfront; agents call <code>inspect(topic="recipes")</code> for starter examples on demand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet 02: Real-World Performance & Protocol Comparisons -->
+    <section class="sheet-section" id="benchmarks" aria-labelledby="bench-heading">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 id="bench-heading">Real-World Speed, Accuracy &amp; Quality</h2>
             <span class="sheet-tag">SHEET 02 · REV 1.5</span>
           </div>
           <p class="section-note">
-            Every bar starts at zero with explicit units and sample sizes. Gate metrics are verified by independent external oracles (Poppler, OOXML, and planned <code>kicad-cli</code>/WebGL), never by the tool’s own linter.
+            Every bar starts at zero with clear units and run counts. External PDF and PowerPoint checkers score every deliverable. Tools never grade themselves.
           </p>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Benchmark comparison views">
-          <button class="tab-btn" type="button" role="tab" id="tab-systems" aria-selected="true" aria-controls="panel-systems">Systems (n = 20)</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-panel" aria-selected="false" aria-controls="panel-live">Live Agent Panel (v1.0, n = 72)</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-panel" aria-selected="true" aria-controls="panel-live">Real-World Agent Runs</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-systems" aria-selected="false" aria-controls="panel-systems">Render Speed &amp; Memory (n = 20)</button>
           <button class="tab-btn" type="button" role="tab" id="tab-anchor" aria-selected="false" aria-controls="panel-anchor">Original 3D Anchor</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-protocol" aria-selected="false" aria-controls="panel-protocol">Protocol &amp; Exit Codes</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-protocol" aria-selected="false" aria-controls="panel-protocol">Architecture &amp; Exit Codes</button>
         </div>
 
-        <div id="panel-systems" class="tab-panel" role="tabpanel" aria-labelledby="tab-systems">
+        <div id="panel-live" class="tab-panel" role="tabpanel" aria-labelledby="tab-panel">
+          <div class="runset-bar">
+            <div class="filter-group" role="group" aria-label="Select live benchmark run set">
+              <button class="filter-btn" type="button" data-runset="latest" aria-pressed="true" id="runset-latest-btn">v1.5.0 Canary (27 runs)</button>
+              <button class="filter-btn" type="button" data-runset="v1" aria-pressed="false" id="runset-v1-btn">v1.0 Baseline (72 runs)</button>
+            </div>
+            <span class="runset-note" id="runset-note">Charts and provider table below update together.</span>
+          </div>
+          <div id="live-verdict-slot"></div>
+          <div class="plates-2col" id="live-plates"></div>
+          <h3 class="spec-block-title" id="live-table-heading">Provider Breakdown</h3>
+          <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>Tool</th>
+                  <th class="num">Runs (Timeouts)</th>
+                  <th class="num">Verified Pass</th>
+                  <th class="num">Mean Tokens</th>
+                  <th class="num">Tokens / Valid Doc</th>
+                  <th class="num">Fix Retries</th>
+                  <th class="num">Visual Score</th>
+                  <th class="num">Cost / Valid Doc</th>
+                </tr>
+              </thead>
+              <tbody id="live-provider-tbody"></tbody>
+            </table>
+          </div>
+          <p class="axis-note" id="live-table-note" style="margin-top:12px;border-top:none;padding-top:0;"></p>
+        </div>
+
+        <div id="panel-systems" class="tab-panel" role="tabpanel" aria-labelledby="tab-systems" hidden>
           <div class="plates-2col" id="systems-plates"></div>
           <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
           <div class="table-scroll">
@@ -416,56 +483,25 @@
                 <tr>
                   <th>Task Category</th>
                   <th class="num">Tasks</th>
-                  <th class="num">Sculta-Doc Warm p50</th>
-                  <th class="num">Chrome PDF+PNG p50</th>
+                  <th class="num">Sculta-Doc Median</th>
+                  <th class="num">Chrome PDF+PNG</th>
                   <th class="num">Speedup</th>
-                  <th class="num">Oracle Pass (Sc / Ch / Px)</th>
+                  <th class="num">Verified Pass (Sc / Ch / Px)</th>
                 </tr>
               </thead>
               <tbody id="systems-cat-tbody"></tbody>
             </table>
           </div>
           <p class="axis-note" id="systems-env-note" style="margin-top:12px;border-top:none;padding-top:0;">
-            Measured on macOS arm64 · Python 3.13.18 · 5 warm runs and 3 baseline runs per task. Source: <code>sculta-bench/results/gate1_doc_20_report.json</code>.
+            Measured on macOS arm64 · 5 warm runs and 3 baseline runs per task. Source: <code>sculta-bench/results/gate1_doc_20_report.json</code>.
           </p>
-        </div>
-
-        <div id="panel-live" class="tab-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
-          <div class="bench-callout iterate" id="live-verdict-callout">
-            <div>
-              <h3>Gate 1 v1.0 Verdict: ITERATE (48/48 Non-Author Blind Verdicts)</h3>
-              <p>Sculta-Doc cleared reliability (95.83% pass, 0/24 timeouts) and cost per passing artifact (2.33× fewer tokens than Chrome, 4.38× fewer than python-pptx). Two gaps kept Gate 1 on ITERATE: raw completed-run token ratio (1.07× due to 5.12 mean repair turns) and blind visual score (3.74 vs Chrome 4.39). Stage 1.5 upgraded themes, layout primitives, recipes, and labeled light/dark assets to target both.</p>
-            </div>
-            <span class="stamp stamp-active" id="v15-canary-stamp">Stage 1.5 smoke-3 canary running</span>
-          </div>
-          <div id="v15-canary-slot"></div>
-          <div class="plates-2col" id="live-plates"></div>
-          <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Provider</th>
-                  <th>Candidate</th>
-                  <th class="num">Runs (Tout)</th>
-                  <th class="num">Oracle Pass</th>
-                  <th class="num">Mean Tokens</th>
-                  <th class="num">Tok / Pass</th>
-                  <th class="num">Repair Turns</th>
-                  <th class="num">Blind Score</th>
-                  <th class="num">Cost / Pass</th>
-                </tr>
-              </thead>
-              <tbody id="live-provider-tbody"></tbody>
-            </table>
-          </div>
         </div>
 
         <div id="panel-anchor" class="tab-panel" role="tabpanel" aria-labelledby="tab-anchor" hidden>
           <div class="bench-callout">
             <div>
-              <h3>Original 3D Sculta vs Headless Blender 5.3 (<code>bpy</code>)</h3>
-              <p>Empirical anchor that established the closed-world synthesis architecture across 12 recent models from 9 labs (67 paired trials + 8-model cold eval suite). Source: <a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">github.com/wrong-nebula/sculta</a>.</p>
+              <h3>Original 3D Sculta vs Headless Blender 5.3</h3>
+              <p>Published benchmark that inspired this suite: 12 recent models from 9 labs across 67 paired trials and an 8-model cold-start suite. Source: <a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">github.com/wrong-nebula/sculta</a>.</p>
             </div>
             <span class="stamp stamp-pass">Reference Anchor</span>
           </div>
@@ -474,10 +510,10 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Dimension</th>
+                  <th>Measure</th>
                   <th class="num">Original sculta</th>
-                  <th class="num">Blender 5.3 (bpy)</th>
-                  <th class="num">Advantage</th>
+                  <th class="num">Blender 5.3</th>
+                  <th class="num">Difference</th>
                 </tr>
               </thead>
               <tbody id="anchor-tbody"></tbody>
@@ -496,7 +532,7 @@
                     <tr>
                       <th>Code</th>
                       <th>Meaning</th>
-                      <th>State Effect</th>
+                      <th>Draft State</th>
                     </tr>
                   </thead>
                   <tbody id="exit-codes-tbody"></tbody>
@@ -510,7 +546,7 @@
                   <thead>
                     <tr>
                       <th>Tier</th>
-                      <th>Strategy</th>
+                      <th>Approach</th>
                       <th>Suite Modules</th>
                     </tr>
                   </thead>
@@ -523,41 +559,41 @@
       </div>
     </section>
 
-    <!-- Planned Wave Progress Ledger -->
-    <section class="sheet-section" id="waves" aria-labelledby="waves-heading">
+    <!-- Sheet 03: Planned Wave Progress -->
+    <section class="sheet-section alt" id="waves" aria-labelledby="waves-heading">
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="waves-heading">Planned Wave Progress &amp; Gate Status</h2>
+            <h2 id="waves-heading">Roadmap &amp; Build Status</h2>
             <span class="sheet-tag">SHEET 03 · REV 1.5</span>
           </div>
           <p class="section-note">
-            Progress advances by external-oracle funding gates. Select any module chip to view its use cases and scope limits.
+            New stages start only after the current stage clears its independent test gate. Select any module chip to jump to its details and plain-language explanation.
           </p>
         </div>
         <div class="wave-list" id="wave-list"></div>
       </div>
     </section>
 
-    <!-- Variant Use-Case Spec Binder -->
-    <section class="sheet-section alt" id="variants" aria-labelledby="variants-heading">
+    <!-- Sheet 04: All 10 Variants (Equal Billing + Built vs Notional) -->
+    <section class="sheet-section" id="variants" aria-labelledby="variants-heading">
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="variants-heading">Suite Variants &amp; Use-Case Specifications</h2>
-            <span class="sheet-tag">SHEET 04 · REV 1.5</span>
+            <h2 id="variants-heading">All 10 Suite Variants</h2>
+            <span class="sheet-tag">SHEET 04 · 2 BUILT · 8 NOTIONAL</span>
           </div>
           <p class="section-note">
-            Five repositories are live today; Stage 2–3 briefs live in the umbrella repo until gated. Each module shares <code>sculta-core</code> and <code>.sculta-meta.json</code> sidecars without fabricated future metrics.
+            Every module shares the same 4-command blueprint. Two are built today; eight are notional designs written up before committing engineering time. Open any entry to read how it works, or how we expect it to work.
           </p>
         </div>
 
         <div class="binder-toolbar">
-          <div class="filter-group" role="group" aria-label="Filter variants by wave">
+          <div class="filter-group" role="group" aria-label="Filter variants by status">
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 10</button>
-            <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">Shipped &amp; Active</button>
-            <button class="filter-btn" type="button" data-filter="stage-2" aria-pressed="false">Stage 2</button>
-            <button class="filter-btn" type="button" data-filter="stage-3" aria-pressed="false">Stage 3</button>
+            <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">Built (2)</button>
+            <button class="filter-btn" type="button" data-filter="stage-2" aria-pressed="false">Notional · Next (1)</button>
+            <button class="filter-btn" type="button" data-filter="stage-3" aria-pressed="false">Notional · Concept (7)</button>
           </div>
           <button class="btn btn-vellum-ghost" type="button" id="toggle-binder-mode">Expand All Specs</button>
         </div>
@@ -571,16 +607,16 @@
       </div>
     </section>
 
-    <!-- Live Repositories -->
-    <section class="sheet-section" id="repos" aria-labelledby="repos-heading">
+    <!-- Sheet 05: Live Repositories -->
+    <section class="sheet-section alt" id="repos" aria-labelledby="repos-heading">
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="repos-heading">Active Repositories</h2>
-            <span class="sheet-tag">SHEET 05 · LIVE</span>
+            <h2 id="repos-heading">Live Repositories</h2>
+            <span class="sheet-tag">SHEET 05 · 5 REPOS</span>
           </div>
           <p class="section-note">
-            Commit pointers synced automatically from submodule Git metadata via <code>make sync-site</code>.
+            Five repositories exist today. Planned Stage 2–3 briefs live inside the umbrella repo until they clear their release gate.
           </p>
         </div>
         <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
@@ -590,9 +626,9 @@
               <tr>
                 <th>Repository</th>
                 <th>Role</th>
-                <th>HEAD SHA</th>
+                <th>Commit</th>
                 <th>Date</th>
-                <th>Latest Commit</th>
+                <th>Latest Change</th>
               </tr>
             </thead>
             <tbody id="repos-tbody"></tbody>
@@ -602,6 +638,20 @@
     </section>
   </main>
 
+  <dialog id="specimen-dialog" class="specimen-dialog" aria-labelledby="specimen-dialog-title">
+    <div class="specimen-dialog-head">
+      <div>
+        <div class="specimen-dialog-tag" id="specimen-dialog-tag">SPECIMEN</div>
+        <h3 id="specimen-dialog-title">Proof Preview</h3>
+      </div>
+      <button type="button" class="dialog-close-btn" id="specimen-dialog-close" aria-label="Close proof preview">Close ×</button>
+    </div>
+    <div class="specimen-dialog-body">
+      <div class="specimen-dialog-mat" id="specimen-dialog-mat"></div>
+      <p class="specimen-dialog-prov" id="specimen-dialog-prov"></p>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div>
@@ -610,8 +660,8 @@
       <div class="footer-links">
         <a href="https://github.com/sculta-variants" target="_blank" rel="noopener noreferrer">GitHub Org</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/00-suite-charter.md" target="_blank" rel="noopener noreferrer">Suite Charter</a>
-        <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/04-benchmark-methodology.md" target="_blank" rel="noopener noreferrer">Benchmark Methodology</a>
-        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-19T02:15:05Z</span>
+        <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/04-benchmark-methodology.md" target="_blank" rel="noopener noreferrer">Test Methodology</a>
+        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-19</span>
       </div>
     </div>
   </footer>
