@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>sculta-variants — Verified Decks, Briefs &amp; Drawings for AI Agents</title>
-  <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into slide decks, technical briefs, posters, and planned 2D and media workflows. Verified by independent external checks in our benchmarks.">
+  <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams (Phase 2.2), and planned media workflows. Sculta-Doc outputs are verified by independent external checks in Gate 1 benchmarks; Stage 2 Sculta-2D external oracle benchmarks are planned.">
   <meta property="og:title" content="sculta-variants — Decks, Briefs &amp; Drawings Checked Before Delivery">
   <meta property="og:description" content="100% verified pass rate in the v1.5.4 27-run flagship canary (vs 67% Chrome), 2.5× fewer tokens per valid document, and 165× faster warm renders than headless Chrome.">
   <meta property="og:type" content="website">
@@ -60,7 +60,7 @@
         <div class="hero-thesis">
           <h1>Decks, briefs &amp; drawings<br>checked before delivery.</h1>
           <p class="hero-lede">
-            Pure-Rust tools extending <code>sculta</code> beyond 3D into slide decks, technical briefs, posters, and planned 2D and media workflows. AI agents use one compact 4-command loop that catches broken layouts in milliseconds, rolls back bad edits automatically, and is verified by independent tools in our benchmarks.
+            Pure-Rust tools extending <code>sculta</code> beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams (Phase 2.2), and planned media workflows. AI agents use one compact 4-command loop that catches broken layouts in milliseconds and rolls back bad edits automatically; Sculta-Doc outputs are verified by independent external checkers in Gate 1 benchmarks (Stage 2 Sculta-2D external oracle benchmarks are planned).
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#try-sculta">Try Sculta-Doc</a>
@@ -82,7 +82,7 @@
             </div>
             <div>
               <div class="hkpi-val" data-kpi="mcp-tokens">595 tok</div>
-              <div class="hkpi-lbl">Total tool prompt size</div>
+              <div class="hkpi-lbl">Sculta-Doc prompt size</div>
             </div>
           </div>
         </div>
@@ -95,7 +95,7 @@
 
           <svg class="tx-svg tx-svg-desktop" viewBox="0 0 600 252" role="img" aria-labelledby="tx-svg-title tx-svg-desc">
             <title id="tx-svg-title">4-command workflow with automatic rollback and independent verification</title>
-            <desc id="tx-svg-desc">Flow chart linking eval (compile + lint) to inspect (verify), tx (write + sidecar) with automatic rollback on exit codes 1 or 3, and export writing the deliverable plus .sculta-meta.json verified by an independent checker.</desc>
+            <desc id="tx-svg-desc">Flow chart linking eval (compile + lint) to inspect (verify), tx (strict save) with automatic rollback on exit codes 1 or 3, and export (write + sidecar) producing the deliverable plus .sculta-meta.json. Independent external checkers verify Gate 1 Sculta-Doc benchmarks (Gate 2 Sculta-2D external oracle planned).</desc>
             <defs>
               <marker id="arr-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.3"/>
@@ -168,7 +168,7 @@
 
           <svg class="tx-svg tx-svg-mobile" viewBox="0 0 360 302" role="img" aria-labelledby="tx-svg-m-title tx-svg-m-desc">
             <title id="tx-svg-m-title">4-command workflow (compact view)</title>
-            <desc id="tx-svg-m-desc">Two-row flow linking eval (compile + lint) to inspect (verify), then tx (write + sidecar) with automatic rollback on exit 1 or 3, and export verified independently.</desc>
+            <desc id="tx-svg-m-desc">Two-row flow linking eval (compile + lint) to inspect (verify), then tx (strict save) with automatic rollback on exit 1 or 3, and export (write + sidecar) producing the deliverable plus .sculta-meta.json. Independent external checkers verify Gate 1 Sculta-Doc benchmarks (Gate 2 Sculta-2D external oracle planned).</desc>
             <defs>
               <marker id="arr-m-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.4"/>
@@ -303,7 +303,7 @@
         <div class="plate">
           <div class="plate-head">
             <h2 class="plate-title">Plate B · Wave Status</h2>
-            <span class="plate-sub">2 built · 9 notional</span>
+            <span class="plate-sub">3 built (1 active) · 8 notional</span>
           </div>
 
           <table class="wave-mini-table">
@@ -328,12 +328,12 @@
               <tr>
                 <td><a href="#waves">Stage 1.5</a></td>
                 <td><span class="stamp stamp-iterate">Built · Provisional</span></td>
-                <td>Polish, recipes &amp; fewer retries</td>
+                <td>Polish, Tufte micro-visuals &amp; recipes</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 2</a></td>
-                <td><span class="stamp stamp-notional">Notional · Next</span></td>
-                <td>2D diagrams (unbuilt)</td>
+                <td><span class="stamp stamp-active">Built · Phase 2.2</span></td>
+                <td>2D kernel &amp; figure pack (Phase 2.2)</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 3</a></td>
@@ -344,14 +344,14 @@
           </table>
 
           <p class="axis-note" id="opening-live-note">
-            Solid stamps mark working code you can run today. Dashed stamps mark planned designs that have not been built or tested yet.
+            Solid stamps mark working code you can run today (blue = active build in progress). Dashed stamps mark planned designs that have not been built or tested yet.
           </p>
         </div>
 
         <aside class="title-block" aria-label="Suite engineering title block">
           <div class="tb-top">
             <span>Drawing Title Block</span>
-            <span id="tb-rev">REV 1.5</span>
+            <span id="tb-rev">REV 2.2</span>
           </div>
           <div class="tb-row">
             <div class="tb-cell">
@@ -360,16 +360,16 @@
             </div>
             <div class="tb-cell">
               <div class="tb-k">Active Stage</div>
-              <div class="tb-v iterate" id="tb-gate">STAGE 1.5</div>
+              <div class="tb-v active" id="tb-gate">STAGE 2.2</div>
             </div>
           </div>
           <div class="tb-row">
             <div class="tb-cell">
-              <div class="tb-k">PDF Check</div>
+              <div class="tb-k">Sculta-Doc PDF</div>
               <div class="tb-v pass" id="tb-oracle">20 / 20</div>
             </div>
             <div class="tb-cell">
-              <div class="tb-k">Prompt Size</div>
+              <div class="tb-k">Sculta-Doc Prompt</div>
               <div class="tb-v" id="tb-mcp">595 TOK</div>
             </div>
           </div>
@@ -379,7 +379,7 @@
             </p>
             <div class="tb-foot">
               <span>AGPL-3.0-ONLY</span>
-              <span id="tb-updated">SHEET 01 · 2026-12-19</span>
+              <span id="tb-updated">SHEET 01 · 2026-12-21</span>
             </div>
           </div>
         </aside>
@@ -391,11 +391,11 @@
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="specimens-heading">Real Outputs From Sculta-Doc</h2>
+            <h2 id="specimens-heading">Real Outputs From Sculta-Doc &amp; Sculta-2D</h2>
             <span class="sheet-tag">SHEET 01B · VERIFIED PROOFS</span>
           </div>
           <p class="section-note">
-            Every preview below came directly out of <code>sculta-doc</code> with zero manual touch-ups. Click any plate to inspect it full size.
+            Every preview below came directly out of <code>sculta-doc</code> or <code>sculta-2d</code> with zero manual touch-ups. Click any plate to inspect it full size.
           </p>
         </div>
 
@@ -446,7 +446,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <div class="section-head">
           <div class="section-title-group">
             <h2 id="bench-heading">Real-World Speed, Accuracy &amp; Quality</h2>
-            <span class="sheet-tag">SHEET 02 · REV 1.5</span>
+            <span class="sheet-tag">SHEET 02 · REV 1.6</span>
           </div>
           <p class="section-note">
             Every bar starts at zero with clear units and run counts. External PDF and PowerPoint checkers score every deliverable; tools never grade themselves. Full report: <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/BATCHED_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Batched Certification Runbook</a> · <a href="./data/status.json">Snapshot JSON</a>.
@@ -473,25 +473,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           <div class="plates-2col" id="live-plates"></div>
           <div id="live-slopegraph-slot"></div>
           <h3 class="spec-block-title" id="live-table-heading">Provider Breakdown</h3>
-          <details class="lowering-glossary">
-          <summary>Plain-English guide to registry terms</summary>
-          <dl class="lowering-glossary-grid">
-            <div>
-              <dt>Syntax × Semantics</dt>
-              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
-            </div>
-            <div>
-              <dt>Solved IR</dt>
-              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
-            </div>
-            <div>
-              <dt>Narrow-Waist IR</dt>
-              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
-            </div>
-          </dl>
-        </details>
-
-        <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+          <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
@@ -515,25 +497,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
 
         <div id="panel-systems" class="tab-panel" role="tabpanel" aria-labelledby="tab-systems" hidden>
           <div class="plates-2col" id="systems-plates"></div>
-          <details class="lowering-glossary">
-          <summary>Plain-English guide to registry terms</summary>
-          <dl class="lowering-glossary-grid">
-            <div>
-              <dt>Syntax × Semantics</dt>
-              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
-            </div>
-            <div>
-              <dt>Solved IR</dt>
-              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
-            </div>
-            <div>
-              <dt>Narrow-Waist IR</dt>
-              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
-            </div>
-          </dl>
-        </details>
-
-        <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+          <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
@@ -614,25 +578,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           </div>
           <div style="margin-top: 26px;">
             <h3 class="spec-block-title">Four-Layer Quality Separation</h3>
-            <details class="lowering-glossary">
-          <summary>Plain-English guide to registry terms</summary>
-          <dl class="lowering-glossary-grid">
-            <div>
-              <dt>Syntax × Semantics</dt>
-              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
-            </div>
-            <div>
-              <dt>Solved IR</dt>
-              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
-            </div>
-            <div>
-              <dt>Narrow-Waist IR</dt>
-              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
-            </div>
-          </dl>
-        </details>
-
-        <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+            <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
@@ -657,7 +603,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <div class="section-head">
           <div class="section-title-group">
             <h2 id="waves-heading">Roadmap &amp; Build Status</h2>
-            <span class="sheet-tag">SHEET 03 · REV 1.5</span>
+            <span class="sheet-tag">SHEET 03 · REV 2.2</span>
           </div>
           <p class="section-note">
             New stages start only after the current stage clears its independent test gate. Select any module chip to jump to its details and plain-language explanation.
@@ -673,18 +619,18 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <div class="section-head">
           <div class="section-title-group">
             <h2 id="variants-heading">All 11 Suite Variants</h2>
-            <span class="sheet-tag">SHEET 04 · 2 BUILT · 9 NOTIONAL</span>
+            <span class="sheet-tag">SHEET 04 · 3 BUILT (1 ACTIVE) · 8 NOTIONAL</span>
           </div>
           <p class="section-note">
-            Every module shares the same 4-command blueprint. Two are built today; nine are notional designs written up before committing engineering time. Open any entry to read how it works, or how we expect it to work.
+            Every module shares the same 4-command blueprint. Three have working Rust code today (<code>sculta-core</code>, <code>Sculta-Doc</code>, and Stage 2 Phase 2.2 <code>Sculta-2D</code>); eight are notional designs written up before committing engineering time. Open any entry to read how it works, or how we expect it to work.
           </p>
         </div>
 
         <div class="binder-toolbar">
           <div class="filter-group" role="group" aria-label="Filter variants by status">
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 11</button>
-            <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">Built (2)</button>
-            <button class="filter-btn" type="button" data-filter="stage-2" aria-pressed="false">Notional · Next (1)</button>
+            <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">Built (3)</button>
+            <button class="filter-btn" type="button" data-filter="stage-2" aria-pressed="false">Stage 2 · Active (1)</button>
             <button class="filter-btn" type="button" data-filter="stage-3" aria-pressed="false">Notional · Concept (8)</button>
           </div>
           <button class="btn btn-vellum-ghost" type="button" id="toggle-binder-mode">Expand All Specs</button>
@@ -802,30 +748,12 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <div class="section-head">
           <div class="section-title-group">
             <h2 id="repos-heading">Live Repositories</h2>
-            <span class="sheet-tag">SHEET 05 · 5 REPOS</span>
+            <span class="sheet-tag" id="repos-sheet-tag">SHEET 05 · 6 REPOS</span>
           </div>
           <p class="section-note">
-            Five repositories exist today. Planned Stage 2–3 briefs live inside the umbrella repo until they clear their release gate.
+            Six repositories exist today. Planned Stage 3 briefs live inside the umbrella repo until they clear their release gate.
           </p>
         </div>
-        <details class="lowering-glossary">
-          <summary>Plain-English guide to registry terms</summary>
-          <dl class="lowering-glossary-grid">
-            <div>
-              <dt>Syntax × Semantics</dt>
-              <dd>Separates how code is written (syntax shape, e.g., regular or context-free) from what it can compute at runtime (always-terminating math vs. full programming).</dd>
-            </div>
-            <div>
-              <dt>Solved IR</dt>
-              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
-            </div>
-            <div>
-              <dt>Narrow-Waist IR</dt>
-              <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
-            </div>
-          </dl>
-        </details>
-
         <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
         <div class="table-scroll">
           <table class="data-table">
@@ -871,7 +799,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Research White Paper</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">Language Map</a>
-        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-19</span>
+        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-21</span>
       </div>
     </div>
   </footer>

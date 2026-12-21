@@ -991,6 +991,7 @@ main, .shell, .opening-band, .sheet-section {
 
 .tb-v.pass { color: var(--pass); }
 .tb-v.iterate { color: var(--iterate); }
+.tb-v.active { color: var(--active); }
 
 .tb-bottom {
   padding: 12px 14px;
@@ -1831,7 +1832,7 @@ main, .shell, .opening-band, .sheet-section {
    ============================================================ */
 .specimen-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-bottom: 32px;
 }
@@ -2152,6 +2153,11 @@ main, .shell, .opening-band, .sheet-section {
   background: var(--pass-bg);
 }
 
+.index-maturity.active {
+  color: var(--active);
+  background: var(--active-bg);
+}
+
 .index-maturity.notional {
   color: var(--ink-secondary);
   background: var(--vellum-paper);
@@ -2164,10 +2170,34 @@ main, .shell, .opening-band, .sheet-section {
   border-color: #ccfbf1;
 }
 
+.index-item[aria-selected="true"] .index-maturity.active {
+  color: #dbeafe;
+  background: #1d4ed8;
+  border-color: #93c5fd;
+}
+
 .index-item[aria-selected="true"] .index-maturity.notional {
   color: var(--blueprint-ink);
   background: transparent;
   border-color: rgba(238, 246, 255, 0.72);
+}
+
+.in-progress-banner {
+  border: 1px solid var(--active);
+  background: var(--active-bg);
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.46;
+  color: var(--ink);
+}
+
+.in-progress-banner strong {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--active);
+  margin-right: 6px;
 }
 
 .notional-banner {

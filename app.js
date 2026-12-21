@@ -21,7 +21,7 @@ const FALLBACK_FLOW = {
   },
   oracle: {
     title: "Independent Check · No Self-Grading",
-    body: "Benchmarks verify every deliverable with external tools (Poppler PDF checks, PowerPoint structure checks, and planned kicad-cli), never the tool's own checker."
+    body: "Benchmarks verify every deliverable with external tools (Poppler PDF checks, PowerPoint structure checks, and planned usvg/resvg + kicad-cli), never the tool's own checker."
   }
 };
 
@@ -437,6 +437,20 @@ function hydrateHeroAndOpening(data) {
   if (tbUpdated) tbUpdated.textContent = `SHEET 01 · ${(data.generated_at || "").slice(0, 10)}`;
   const syncTs = document.getElementById("footer-sync-ts");
   if (syncTs) syncTs.textContent = `SYNC: ${data.generated_at}`;
+  const reposTag = document.getElementById("repos-sheet-tag");
+  if (reposTag && Array.isArray(data.repos)) {
+    reposTag.textContent = `SHEET 05 · ${data.repos.length} REPOS`;
+  }
+  const stage2 = Array.isArray(data.stages) ? data.stages.find((st) => st.id === "stage-2") : null;
+  if (stage2 && stage2.maturity === "built") {
+    const tbRev = document.getElementById("tb-rev");
+    if (tbRev) tbRev.textContent = "REV 2.2";
+    const tbGate = document.getElementById("tb-gate");
+    if (tbGate) {
+      tbGate.textContent = "STAGE 2.2";
+      tbGate.className = "tb-v active";
+    }
+  }
 
   const openingWaves = document.getElementById("opening-waves-tbody");
   if (openingWaves && Array.isArray(data.stages)) {
@@ -444,8 +458,8 @@ function hydrateHeroAndOpening(data) {
     const shortFocus = {
       "stage-0": "Shared core & checkers",
       "stage-1": `72-run baseline (${fmt(data.benchmarks.gate1_live_panel_v1_0.tools["sculta-doc"].pass_rate_pct, 1)}% pass)`,
-      "stage-1-5": "Polish, recipes & fewer retries",
-      "stage-2": "2D diagrams (unbuilt)",
+      "stage-1-5": "Polish, Tufte micro-visuals & recipes",
+      "stage-2": "2D kernel & figure pack (Phase 2.2)",
       "stage-3": "8 expansion briefs (unbuilt)"
     };
     for (const st of data.stages) {
@@ -1642,6 +1656,13 @@ function renderSpecSheet(v, isExpanded = false) {
         "Not prototyped, built, or benchmarked yet. The notes below explain our planned approach and what must be tested before release."
       ])
     );
+  } else if (v.in_progress_note) {
+    nodes.push(
+      el("p", { class: "in-progress-banner" }, [
+        el("strong", { text: "Active build:" }),
+        v.in_progress_note
+      ])
+    );
   }
 
   nodes.push(
@@ -1782,7 +1803,11 @@ function hydrateWavesAndVariants(data, activateTabById) {
       indexEl.textContent = "";
       list.forEach((v, idx) => {
         const selected = v.id === selectedId;
-        const matClass = v.maturity === "built" ? "index-maturity built" : "index-maturity notional";
+        const isActiveBuild = v.maturity === "built" && Boolean(v.in_progress_note);
+        const matClass = isActiveBuild
+          ? "index-maturity active"
+          : (v.maturity === "built" ? "index-maturity built" : "index-maturity notional");
+        const matLabel = isActiveBuild ? "Active" : (v.maturity === "built" ? "Built" : "Notional");
         const btn = el(
           "button",
           {
@@ -1797,7 +1822,7 @@ function hydrateWavesAndVariants(data, activateTabById) {
           [
             el("div", { class: "index-item-top" }, [
               el("span", { class: "index-item-name", text: v.name }),
-              el("span", { class: matClass, text: v.maturity === "built" ? "Built" : "Notional" })
+              el("span", { class: matClass, text: matLabel })
             ]),
             el("div", { class: "index-item-meta" }, [
               el("span", { class: "index-item-stage", text: v.stage })
