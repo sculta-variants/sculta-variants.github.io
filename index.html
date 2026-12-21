@@ -93,9 +93,9 @@
             <span id="schematic-metric">5.42 ms median render</span>
           </div>
 
-          <svg class="tx-svg tx-svg-desktop" viewBox="0 0 500 246" role="img" aria-labelledby="tx-svg-title tx-svg-desc">
+          <svg class="tx-svg tx-svg-desktop" viewBox="0 0 600 252" role="img" aria-labelledby="tx-svg-title tx-svg-desc">
             <title id="tx-svg-title">4-command workflow with automatic rollback and independent verification</title>
-            <desc id="tx-svg-desc">Flow chart linking eval, inspect, tx with automatic rollback on exit codes 1 or 3, and export writing the deliverable plus .sculta-meta.json verified by an independent checker.</desc>
+            <desc id="tx-svg-desc">Flow chart linking eval (compile + lint) to inspect (verify), tx (write + sidecar) with automatic rollback on exit codes 1 or 3, and export writing the deliverable plus .sculta-meta.json verified by an independent checker.</desc>
             <defs>
               <marker id="arr-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.3"/>
@@ -105,62 +105,70 @@
               </marker>
             </defs>
 
-            <line x1="16" y1="22" x2="484" y2="22" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.72"/>
-            <line x1="16" y1="16" x2="16" y2="28" stroke="#7dd3fc" stroke-width="1"/>
-            <line x1="484" y1="16" x2="484" y2="28" stroke="#7dd3fc" stroke-width="1"/>
-            <text x="250" y="15" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" letter-spacing="1.1">SAFE DRAFTS · DETERMINISTIC CHECKS</text>
+            <line x1="14" y1="24" x2="586" y2="24" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.72"/>
+            <line x1="14" y1="18" x2="14" y2="30" stroke="#7dd3fc" stroke-width="1"/>
+            <line x1="586" y1="18" x2="586" y2="30" stroke="#7dd3fc" stroke-width="1"/>
+            <text x="300" y="16" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" letter-spacing="1.1">SAFE DRAFTS · DETERMINISTIC CHECKS</text>
 
-            <line id="edge-eval-inspect" x1="120" y1="94" x2="147" y2="94" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
-            <line id="edge-inspect-tx" x1="252" y1="94" x2="279" y2="94" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
-            <line id="edge-tx-export" x1="372" y1="94" x2="399" y2="94" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
+            <line id="edge-eval-inspect" x1="102" y1="102" x2="189" y2="102" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
+            <rect class="tx-edge-pill" x="105" y="79" width="82" height="16" rx="1"/>
+            <text class="tx-edge-label" x="146" y="90" text-anchor="middle">compile + lint</text>
 
-            <path id="edge-rollback" d="M326,130 L326,170 L68,170 L68,132" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr-cyan)"/>
-            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect automatic rollback on exit codes 1 and 3">
-              <rect x="122" y="158" width="150" height="24" fill="#09203c" stroke="#7dd3fc" stroke-width="1.1"/>
-              <text x="197" y="173.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">EXIT 1 / 3 → ROLLBACK</text>
+            <line id="edge-inspect-tx" x1="278" y1="102" x2="333" y2="102" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
+            <rect class="tx-edge-pill" x="284" y="79" width="44" height="16" rx="1"/>
+            <text class="tx-edge-label" x="306" y="90" text-anchor="middle">verify</text>
+
+            <line id="edge-tx-export" x1="410" y1="102" x2="499" y2="102" stroke="#eef6ff" stroke-width="1.4" marker-end="url(#arr-ice)"/>
+            <rect class="tx-edge-pill" x="411" y="79" width="88" height="16" rx="1"/>
+            <text class="tx-edge-label" x="455" y="90" text-anchor="middle">write + sidecar</text>
+
+            <path id="edge-rollback" d="M372,138 L372,178 L58,178 L58,140" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr-cyan)"/>
+            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect automatic rollback on EXIT 1/3">
+              <rect x="128" y="166" width="174" height="24" fill="#09203c" stroke="#7dd3fc" stroke-width="1.1"/>
+              <text x="215" y="181.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">rollback · exit 1/3</text>
             </g>
 
             <g class="svg-node is-selected" data-step="eval" tabindex="0" role="button" aria-label="Inspect eval command">
-              <rect x="16" y="58" width="104" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="68" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 1</text>
-              <text x="68" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">eval</text>
-              <text x="68" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">draft &amp; check</text>
+              <rect x="14" y="66" width="88" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="58" y="91" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">STEP 1</text>
+              <text x="58" y="113" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">eval</text>
+              <text x="58" y="129" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">draft &amp; check</text>
             </g>
 
             <g class="svg-node" data-step="inspect" tabindex="0" role="button" aria-label="Inspect inspect command">
-              <rect x="148" y="58" width="104" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="200" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 2</text>
-              <text x="200" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">inspect</text>
-              <text x="200" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">bounds &amp; proof</text>
+              <rect x="190" y="66" width="88" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="234" y="91" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">STEP 2</text>
+              <text x="234" y="113" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">inspect</text>
+              <text x="234" y="129" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">bounds &amp; proof</text>
             </g>
 
             <g class="svg-node" data-step="tx" tabindex="0" role="button" aria-label="Inspect tx command">
-              <rect x="280" y="58" width="92" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="326" y="83" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 3</text>
-              <text x="326" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">tx</text>
-              <text x="326" y="121" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">strict save</text>
+              <rect x="334" y="66" width="76" height="72" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="372" y="91" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">STEP 3</text>
+              <text x="372" y="113" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">tx</text>
+              <text x="372" y="129" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">strict save</text>
             </g>
 
             <g class="svg-node is-export" data-step="export" tabindex="0" role="button" aria-label="Inspect export command">
-              <rect x="400" y="58" width="84" height="72" fill="#0b5f58" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="442" y="83" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">STEP 4</text>
-              <text x="442" y="105" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">export</text>
-              <text x="442" y="121" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">file + sidecar</text>
+              <rect x="500" y="66" width="86" height="72" fill="#0b5f58" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="543" y="91" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">STEP 4</text>
+              <text x="543" y="113" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="16" font-weight="700" text-anchor="middle">export</text>
+              <text x="543" y="129" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">file + sidecar</text>
             </g>
 
             <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external check">
-              <rect x="16" y="200" width="468" height="32" fill="#0b2442" stroke="rgba(214,236,255,0.44)" stroke-width="1"/>
-              <line x1="172" y1="200" x2="172" y2="232" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
-              <line x1="328" y1="200" x2="328" y2="232" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
-              <text x="94" y="219.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">EXIT: 0 · 1 · 2 · 3</text>
-              <text x="250" y="219.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">.sculta-meta.json v1.0</text>
-              <text x="406" y="219.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">INDEPENDENT CHECK</text>
+              <rect x="14" y="208" width="572" height="32" fill="#0b2442" stroke="rgba(214,236,255,0.44)" stroke-width="1"/>
+              <line x1="205" y1="208" x2="205" y2="240" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
+              <line x1="395" y1="208" x2="395" y2="240" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
+              <text x="109.5" y="227.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">EXIT: 0 · 1 · 2 · 3</text>
+              <text x="300" y="227.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">.sculta-meta.json v1.0</text>
+              <text x="490.5" y="227.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">INDEPENDENT CHECK</text>
             </g>
           </svg>
 
-          <svg class="tx-svg tx-svg-mobile" viewBox="0 0 340 278" role="img" aria-labelledby="tx-svg-m-title tx-svg-m-desc">
+          <svg class="tx-svg tx-svg-mobile" viewBox="0 0 360 302" role="img" aria-labelledby="tx-svg-m-title tx-svg-m-desc">
             <title id="tx-svg-m-title">4-command workflow (compact view)</title>
-            <desc id="tx-svg-m-desc">Two-row flow linking eval to inspect, then tx with automatic rollback on exit 1 or 3, and export verified independently.</desc>
+            <desc id="tx-svg-m-desc">Two-row flow linking eval (compile + lint) to inspect (verify), then tx (write + sidecar) with automatic rollback on exit 1 or 3, and export verified independently.</desc>
             <defs>
               <marker id="arr-m-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.4"/>
@@ -170,54 +178,63 @@
               </marker>
             </defs>
 
-            <line x1="12" y1="16" x2="118" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
-            <line x1="222" y1="16" x2="328" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
-            <text x="170" y="20" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">SAFE DRAFTS</text>
+            <line x1="14" y1="16" x2="124" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
+            <line x1="236" y1="16" x2="346" y2="16" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.7"/>
+            <text x="180" y="20" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">SAFE DRAFTS</text>
 
-            <line x1="152" y1="68" x2="186" y2="68" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
-            <path d="M258,104 L258,120 L82,120 L82,134" fill="none" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
-            <line x1="152" y1="170" x2="186" y2="170" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
-            <path d="M24,170 L6,170 L6,68 L11,68" fill="none" stroke="#7dd3fc" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-m-cyan)"/>
+            <line x1="130" y1="71" x2="228" y2="71" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
+            <rect class="tx-edge-pill" x="133" y="48" width="94" height="17" rx="1"/>
+            <text class="tx-edge-label tx-edge-label-mobile" x="180" y="60" text-anchor="middle">compile + lint</text>
+
+            <path d="M288,105 L288,128 L72,128 L72,149" fill="none" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
+            <rect class="tx-edge-pill tx-edge-pill-outlined" x="150" y="119" width="60" height="18" rx="1"/>
+            <text class="tx-edge-label tx-edge-label-mobile" x="180" y="131.5" text-anchor="middle">verify</text>
+
+            <line x1="130" y1="184" x2="228" y2="184" stroke="#eef6ff" stroke-width="1.5" marker-end="url(#arr-m-ice)"/>
+            <rect class="tx-edge-pill" x="132" y="161" width="96" height="17" rx="1"/>
+            <text class="tx-edge-label tx-edge-label-mobile" x="180" y="173" text-anchor="middle">write + sidecar</text>
+
+            <path d="M14,184 L4,184 L4,71 L12,71" fill="none" stroke="#7dd3fc" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-m-cyan)"/>
 
             <g class="svg-node is-selected" data-step="eval" tabindex="0" role="button" aria-label="Inspect eval command">
-              <rect x="12" y="34" width="140" height="70" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="82" y="55" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 1</text>
-              <text x="82" y="77" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">eval</text>
-              <text x="82" y="94" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">draft &amp; check</text>
+              <rect x="14" y="37" width="116" height="68" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="72" y="57" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">STEP 1</text>
+              <text x="72" y="79" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">eval</text>
+              <text x="72" y="96" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">draft &amp; check</text>
             </g>
 
             <g class="svg-node" data-step="inspect" tabindex="0" role="button" aria-label="Inspect inspect command">
-              <rect x="188" y="34" width="140" height="70" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="258" y="55" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 2</text>
-              <text x="258" y="77" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">inspect</text>
-              <text x="258" y="94" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">bounds &amp; proof</text>
+              <rect x="230" y="37" width="116" height="68" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="288" y="57" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">STEP 2</text>
+              <text x="288" y="79" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">inspect</text>
+              <text x="288" y="96" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">bounds &amp; proof</text>
             </g>
 
             <g class="svg-node" data-step="tx" tabindex="0" role="button" aria-label="Inspect tx command">
-              <rect x="12" y="136" width="140" height="70" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="82" y="157" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 3</text>
-              <text x="82" y="179" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">tx</text>
-              <text x="82" y="196" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">strict save</text>
+              <rect x="14" y="150" width="116" height="68" fill="#123a68" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="72" y="170" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">STEP 3</text>
+              <text x="72" y="192" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">tx</text>
+              <text x="72" y="209" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">strict save</text>
             </g>
 
             <g class="svg-node is-export" data-step="export" tabindex="0" role="button" aria-label="Inspect export command">
-              <rect x="188" y="136" width="140" height="70" fill="#0b5f58" stroke="#eef6ff" stroke-width="1.5"/>
-              <text x="258" y="157" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">STEP 4</text>
-              <text x="258" y="179" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">export</text>
-              <text x="258" y="196" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">file + sidecar</text>
+              <rect x="230" y="150" width="116" height="68" fill="#0b5f58" stroke="#eef6ff" stroke-width="1.5"/>
+              <text x="288" y="170" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">STEP 4</text>
+              <text x="288" y="192" fill="#eef6ff" font-family="Archivo, sans-serif" font-size="17" font-weight="700" text-anchor="middle">export</text>
+              <text x="288" y="209" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">file + sidecar</text>
             </g>
 
-            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect automatic rollback on exit codes 1 and 3">
-              <rect x="12" y="218" width="154" height="24" fill="#09203c" stroke="#7dd3fc" stroke-width="1.1"/>
-              <text x="89" y="234" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">EXIT 1/3 → ROLLBACK</text>
+            <g class="svg-node" data-step="rollback" tabindex="0" role="button" aria-label="Inspect automatic rollback on EXIT 1/3">
+              <rect x="14" y="232" width="162" height="26" fill="#09203c" stroke="#7dd3fc" stroke-width="1.1"/>
+              <text x="95" y="248.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.8" text-anchor="middle">rollback · exit 1/3</text>
             </g>
 
             <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external check">
-              <rect x="174" y="218" width="154" height="24" fill="#0b2442" stroke="rgba(214,236,255,0.5)" stroke-width="1.1"/>
-              <text x="251" y="234" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">INDEPENDENT CHECK</text>
+              <rect x="184" y="232" width="162" height="26" fill="#0b2442" stroke="rgba(214,236,255,0.5)" stroke-width="1.1"/>
+              <text x="265" y="248.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.8" text-anchor="middle">INDEPENDENT CHECK</text>
             </g>
 
-            <text x="170" y="264" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">EXIT: 0 · 1 · 2 · 3  |  .sculta-meta.json v1.0</text>
+            <text x="180" y="284" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">EXIT: 0 · 1 · 2 · 3  |  .sculta-meta.json v1.0</text>
           </svg>
 
           <div class="flow-controls" role="group" aria-label="Select workflow step">
@@ -454,6 +471,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           </div>
           <div id="live-verdict-slot"></div>
           <div class="plates-2col" id="live-plates"></div>
+          <div id="live-slopegraph-slot"></div>
           <h3 class="spec-block-title" id="live-table-heading">Provider Breakdown</h3>
           <details class="lowering-glossary">
           <summary>Plain-English guide to registry terms</summary>

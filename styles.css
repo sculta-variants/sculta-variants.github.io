@@ -583,6 +583,30 @@ main, .shell, .opening-band, .sheet-section {
   display: none;
 }
 
+.tx-edge-pill {
+  fill: #09203c;
+  fill-opacity: 0.9;
+  pointer-events: none;
+}
+
+.tx-edge-pill-outlined {
+  stroke: rgba(125, 211, 252, 0.45);
+  stroke-width: 0.8;
+}
+
+.tx-edge-label {
+  fill: #bfd7ee;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.tx-edge-label-mobile {
+  font-size: 9.2px;
+}
+
 .svg-node {
   cursor: pointer;
   transition: opacity 150ms var(--ease-draft);
@@ -772,6 +796,51 @@ main, .shell, .opening-band, .sheet-section {
 .bar-fill.pass { background: var(--pass); }
 .bar-fill.iterate { background: var(--iterate); }
 .bar-fill.active { background: var(--active); }
+
+/* Spread whisker overlay (p50→p95, median→max, low–high ranges) */
+.bar-whisker {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(247, 250, 252, 0.9);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bar-whisker-cap {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(247, 250, 252, 0.9);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bar-whisker-cap.is-end {
+  transform: translate(-100%, -50%);
+}
+
+.bar-whisker-cap.is-start {
+  transform: translate(0%, -50%);
+}
+
+.bar-whisker-dot {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--vellum-paper);
+  border: 1.5px solid var(--ink);
+  pointer-events: none;
+  z-index: 4;
+}
 
 .axis-note {
   font-size: 12.5px;
@@ -1086,6 +1155,143 @@ main, .shell, .opening-band, .sheet-section {
   padding-top: 12px;
   background: transparent;
   min-width: 0;
+}
+
+/* Tufte Small-Multiple Slopegraph */
+.slopegraph-section {
+  border-top: 2px solid var(--rule-strong);
+  padding-top: 12px;
+  margin-bottom: 26px;
+  min-width: 0;
+}
+
+.slopegraph-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.slopegraph-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.slope-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.slope-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid var(--pass);
+}
+
+.slope-swatch.ref {
+  border-top: 1.5px dashed #5a7491;
+}
+
+.slopegraph-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slope-card {
+  background: var(--vellum-paper);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--rule-strong);
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.slope-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.slope-card-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.slope-delta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+}
+
+.slope-delta.is-good {
+  color: var(--pass);
+}
+
+.slope-delta.is-bad {
+  color: var(--iterate);
+}
+
+.slope-card-dir {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  margin-bottom: 2px;
+}
+
+.slope-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.slope-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+}
+
+.slope-val.is-sculta {
+  font-weight: 600;
+  fill: var(--pass);
+}
+
+.slope-val.is-chrome {
+  fill: var(--ink-secondary);
+}
+
+.slope-period {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--ink-secondary);
+}
+
+.slopegraph-note {
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: none;
 }
 
 .bench-callout {
@@ -2374,6 +2580,9 @@ main, .shell, .opening-band, .sheet-section {
   .mech-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .slopegraph-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 960px) {
@@ -2470,6 +2679,9 @@ main, .shell, .opening-band, .sheet-section {
     display: none;
   }
   .mech-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slopegraph-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .binder-index {

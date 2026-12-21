@@ -87,20 +87,74 @@ function buildBarPlate(title, sub, rows, maxVal, footerNote, maxLabel) {
       el("span", { class: "plate-sub", text: sub })
     ])
   );
-  const safeMax = maxVal > 0 ? maxVal : 1;
+  let computedMax = Number(maxVal) > 0 ? Number(maxVal) : 0;
   for (const r of rows) {
-    const pct = Math.max(0, Math.min(100, (r.value / safeMax) * 100));
+    const rv = Number(r.value);
+    if (Number.isFinite(rv)) computedMax = Math.max(computedMax, rv);
+    if (r.spread && Number.isFinite(Number(r.spread.high))) {
+      computedMax = Math.max(computedMax, Number(r.spread.high));
+    }
+  }
+  const safeMax = computedMax > 0 ? computedMax : 1;
+  let hasSliver = false;
+  for (const r of rows) {
+    const val = Number(r.value) || 0;
+    const pct = Math.max(0, Math.min(100, (val / safeMax) * 100));
+    const needsSliver = pct > 0 && pct < 1.2;
+    if (needsSliver) hasSliver = true;
     const fillAttrs = {
       class: `bar-fill ${r.tone || ""}`.trim(),
-      style: `width: ${pct.toFixed(2)}%;${pct > 0 && pct < 1.2 ? " min-width: 3px;" : ""}`
+      style: `width: ${pct.toFixed(2)}%;${needsSliver ? " min-width: 3px;" : ""}`
     };
+    const trackChildren = [el("div", fillAttrs)];
+    if (r.spread && Number.isFinite(Number(r.spread.high))) {
+      const hasExplicitLow =
+        r.spread.low !== undefined &&
+        r.spread.low !== null &&
+        Number.isFinite(Number(r.spread.low));
+      const lowVal = hasExplicitLow ? Number(r.spread.low) : val;
+      const highVal = Number(r.spread.high);
+      const startVal = Math.min(lowVal, highVal);
+      const endVal = Math.max(lowVal, highVal);
+      const startPct = Math.max(0, Math.min(100, (startVal / safeMax) * 100));
+      const endPct = Math.max(0, Math.min(100, (endVal / safeMax) * 100));
+      if (endPct > startPct) {
+        trackChildren.push(
+          el("div", {
+            class: "bar-whisker",
+            style: `left: ${startPct.toFixed(2)}%; width: ${(endPct - startPct).toFixed(2)}%;`
+          })
+        );
+      }
+      if (hasExplicitLow && lowVal < val) {
+        trackChildren.push(
+          el("div", {
+            class: `bar-whisker-cap${startPct <= 0.5 ? " is-start" : ""}`,
+            style: `left: ${startPct.toFixed(2)}%;`
+          })
+        );
+      } else if (endPct > startPct && pct > 0.5 && pct < 99.5 && !hasExplicitLow) {
+        trackChildren.push(
+          el("div", {
+            class: "bar-whisker-dot",
+            style: `left: ${pct.toFixed(2)}%;`
+          })
+        );
+      }
+      trackChildren.push(
+        el("div", {
+          class: `bar-whisker-cap${endPct >= 99.2 ? " is-end" : ""}`,
+          style: `left: ${endPct.toFixed(2)}%;`
+        })
+      );
+    }
     wrap.appendChild(
       el("div", { class: "bar-row" }, [
         el("div", { class: "bar-meta" }, [
           el("span", { text: r.label }),
           el("span", { class: "bar-val", text: r.display })
         ]),
-        el("div", { class: "bar-track", "aria-hidden": "true" }, [el("div", fillAttrs)])
+        el("div", { class: "bar-track", "aria-hidden": "true" }, trackChildren)
       ])
     );
   }
@@ -112,8 +166,13 @@ function buildBarPlate(title, sub, rows, maxVal, footerNote, maxLabel) {
       ])
     );
   }
-  if (footerNote) {
-    wrap.appendChild(el("p", { class: "axis-note", text: footerNote }));
+  const sliverNote = "Bars below 1.2% of scale are drawn at a 3 px minimum visibility sliver (exact values labeled).";
+  let finalNote = footerNote || "";
+  if (hasSliver && !finalNote.includes("3 px minimum visibility sliver")) {
+    finalNote = finalNote ? `${finalNote} ${sliverNote}` : sliverNote;
+  }
+  if (finalNote) {
+    wrap.appendChild(el("p", { class: "axis-note", text: finalNote }));
   }
   return wrap;
 }
@@ -690,6 +749,288 @@ function hydrateLivePanelTab(data) {
   renderRunset("latest");
 }
 
+function svgEl(tag, attrs = {}, children = []) {
+  const ns = "http://www.w3.org/2000/svg";
+  const node = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    node.setAttribute(k, String(v));
+  }
+  for (const child of children) {
+    if (child === null || child === undefined) continue;
+    node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+  }
+  return node;
+}
+
+function formatSignedDelta(delta, digits = 2, suffix = "", isInt = false) {
+  if (!Number.isFinite(delta)) return "—";
+  const rounded = isInt ? Math.round(delta) : Number(delta.toFixed(digits));
+  const sign = rounded > 0 ? "+" : rounded < 0 ? "\u2212" : "";
+  const absStr = isInt
+    ? Math.abs(rounded).toLocaleString("en-US")
+    : Math.abs(rounded).toLocaleString("en-US", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+  return `${sign}${absStr}${suffix}`;
+}
+
+function separateLabelPair(ySc, yCh, minGap = 13, minY = 20, maxY = 108) {
+  const items = [
+    { key: "sc", y: ySc },
+    { key: "ch", y: yCh }
+  ].sort((a, b) => a.y - b.y || (a.key === "sc" ? -1 : 1));
+  const gap = items[1].y - items[0].y;
+  if (gap < minGap) {
+    const push = (minGap - gap) / 2;
+    items[0].y -= push;
+    items[1].y += push;
+  }
+  if (items[0].y < minY) {
+    items[0].y = minY;
+    items[1].y = Math.max(items[1].y, minY + minGap);
+  }
+  if (items[1].y > maxY) {
+    items[1].y = maxY;
+    items[0].y = Math.min(items[0].y, maxY - minGap);
+  }
+  const out = {};
+  for (const it of items) out[it.key] = it.y;
+  return out;
+}
+
+function hydrateSlopegraph(data) {
+  const slot = document.getElementById("live-slopegraph-slot");
+  if (!slot) return;
+  const b = (data && data.benchmarks) || {};
+  const v1 = b.gate1_live_panel_v1_0;
+  const latestPick = activeLivePanel(data);
+  const latest = latestPick && latestPick.panel;
+  const hasDistinct =
+    v1 &&
+    v1.tools &&
+    latest &&
+    latest.tools &&
+    v1 !== latest &&
+    v1.tools["sculta-doc"] &&
+    v1.tools["chrome-html"] &&
+    latest.tools["sculta-doc"] &&
+    latest.tools["chrome-html"];
+
+  if (!hasDistinct) {
+    slot.hidden = true;
+    slot.textContent = "";
+    return;
+  }
+
+  slot.hidden = false;
+  slot.textContent = "";
+
+  const v1Sc = v1.tools["sculta-doc"];
+  const v1Ch = v1.tools["chrome-html"];
+  const ltSc = latest.tools["sculta-doc"];
+  const ltCh = latest.tools["chrome-html"];
+  const verMatch = String(latestPick.label || "").match(/v\d+(?:\.\d+)*/i);
+  const endTag = verMatch ? verMatch[0] : "latest";
+  const headingLabel = latestPick.label
+    ? latestPick.label.replace(/\b\w/g, (m) => m.toUpperCase()).replace(/^V(\d)/, "v$1")
+    : "Latest";
+
+  const metrics = [
+    {
+      key: "pass_rate_pct",
+      title: "Verified Pass (%)",
+      direction: "higher is better",
+      higherBetter: true,
+      fmtVal: (v) => `${fmt(v, 1)}%`,
+      deltaStr: formatSignedDelta(Number(ltSc.pass_rate_pct) - Number(v1Sc.pass_rate_pct), 1, " pp", false),
+      sc0: Number(v1Sc.pass_rate_pct),
+      sc1: Number(ltSc.pass_rate_pct),
+      ch0: Number(v1Ch.pass_rate_pct),
+      ch1: Number(ltCh.pass_rate_pct)
+    },
+    {
+      key: "tokens_per_passing_artifact",
+      title: "Tokens / Valid Doc",
+      direction: "lower is better",
+      higherBetter: false,
+      fmtVal: (v) => fmtInt(v),
+      deltaStr: formatSignedDelta(
+        Math.round(Number(ltSc.tokens_per_passing_artifact)) - Math.round(Number(v1Sc.tokens_per_passing_artifact)),
+        0,
+        "",
+        true
+      ),
+      sc0: Number(v1Sc.tokens_per_passing_artifact),
+      sc1: Number(ltSc.tokens_per_passing_artifact),
+      ch0: Number(v1Ch.tokens_per_passing_artifact),
+      ch1: Number(ltCh.tokens_per_passing_artifact)
+    },
+    {
+      key: "mean_repair_turns",
+      title: "Fix Retries",
+      direction: "lower is better",
+      higherBetter: false,
+      fmtVal: (v) => fmt(v, 2),
+      deltaStr: formatSignedDelta(Number(ltSc.mean_repair_turns) - Number(v1Sc.mean_repair_turns), 2, "", false),
+      sc0: Number(v1Sc.mean_repair_turns),
+      sc1: Number(ltSc.mean_repair_turns),
+      ch0: Number(v1Ch.mean_repair_turns),
+      ch1: Number(ltCh.mean_repair_turns)
+    },
+    {
+      key: "mean_blind_score",
+      title: "Blind Visual (/5)",
+      direction: "higher is better",
+      higherBetter: true,
+      fmtVal: (v) => fmt(v, 2),
+      deltaStr: formatSignedDelta(Number(ltSc.mean_blind_score) - Number(v1Sc.mean_blind_score), 2, "", false),
+      sc0: Number(v1Sc.mean_blind_score),
+      sc1: Number(ltSc.mean_blind_score),
+      ch0: Number(v1Ch.mean_blind_score),
+      ch1: Number(ltCh.mean_blind_score)
+    }
+  ];
+
+  const section = el("div", { class: "slopegraph-section" }, [
+    el("div", { class: "slopegraph-head" }, [
+      el("h3", {
+        class: "plate-title",
+        text: `Trajectory: v1.0 Baseline → ${headingLabel}`
+      }),
+      el("div", { class: "slopegraph-legend" }, [
+        el("span", { class: "slope-leg-item" }, [
+          el("span", { class: "slope-swatch", "aria-hidden": "true" }),
+          "Sculta-Doc"
+        ]),
+        el("span", { class: "slope-leg-item" }, [
+          el("span", { class: "slope-swatch ref", "aria-hidden": "true" }),
+          "Chrome HTML (muted reference)"
+        ])
+      ])
+    ])
+  ]);
+
+  const grid = el("div", { class: "slopegraph-grid" });
+
+  for (const m of metrics) {
+    const vals = [m.sc0, m.sc1, m.ch0, m.ch1].filter((v) => Number.isFinite(v));
+    if (vals.length < 4) continue;
+    const rawMin = Math.min(...vals);
+    const rawMax = Math.max(...vals);
+    const span = rawMax - rawMin || 1;
+    const domMin = rawMin - span * 0.14;
+    const domMax = rawMax + span * 0.14;
+
+    const xL = 72;
+    const xR = 176;
+    const yTop = 22;
+    const yBot = 104;
+    const yOf = (v) => yBot - ((v - domMin) / (domMax - domMin)) * (yBot - yTop);
+
+    const ySc0 = yOf(m.sc0);
+    const ySc1 = yOf(m.sc1);
+    const yCh0 = yOf(m.ch0);
+    const yCh1 = yOf(m.ch1);
+
+    const leftLbl = separateLabelPair(ySc0, yCh0, 15, 16, 110);
+    const rightLbl = separateLabelPair(ySc1, yCh1, 15, 16, 110);
+
+    const delta = m.sc1 - m.sc0;
+    const improved = m.higherBetter ? delta > 0 : delta < 0;
+    const worsened = m.higherBetter ? delta < 0 : delta > 0;
+    const deltaCls = improved ? "slope-delta is-good" : worsened ? "slope-delta is-bad" : "slope-delta";
+
+    const titleId = `slope-t-${m.key}`;
+    const descId = `slope-d-${m.key}`;
+    const svg = svgEl(
+      "svg",
+      {
+        class: "slope-svg",
+        viewBox: "0 0 248 134",
+        role: "img",
+        "aria-labelledby": `${titleId} ${descId}`
+      },
+      [
+        svgEl("title", { id: titleId }, [`${m.title}: v1.0 to ${endTag}`]),
+        svgEl("desc", { id: descId }, [
+          `Sculta-Doc changed from ${m.fmtVal(m.sc0)} at v1.0 to ${m.fmtVal(m.sc1)} at ${endTag} (${m.deltaStr}). Chrome HTML reference moved from ${m.fmtVal(m.ch0)} to ${m.fmtVal(m.ch1)}.`
+        ]),
+        svgEl("line", { x1: xL, y1: 12, x2: xL, y2: 112, stroke: "#b8c9da", "stroke-width": 1 }),
+        svgEl("line", { x1: xR, y1: 12, x2: xR, y2: 112, stroke: "#b8c9da", "stroke-width": 1 }),
+        svgEl("line", {
+          x1: xL,
+          y1: yCh0.toFixed(1),
+          x2: xR,
+          y2: yCh1.toFixed(1),
+          stroke: "#5a7491",
+          "stroke-width": 1.4,
+          "stroke-dasharray": "4 3"
+        }),
+        svgEl("line", {
+          x1: xL,
+          y1: ySc0.toFixed(1),
+          x2: xR,
+          y2: ySc1.toFixed(1),
+          stroke: "#0b5f58",
+          "stroke-width": 2.2
+        }),
+        svgEl("circle", { cx: xL, cy: yCh0.toFixed(1), r: 3, fill: "#f7fafc", stroke: "#5a7491", "stroke-width": 1.4 }),
+        svgEl("circle", { cx: xR, cy: yCh1.toFixed(1), r: 3, fill: "#f7fafc", stroke: "#5a7491", "stroke-width": 1.4 }),
+        svgEl("circle", { cx: xL, cy: ySc0.toFixed(1), r: 3.6, fill: "#0b5f58" }),
+        svgEl("circle", { cx: xR, cy: ySc1.toFixed(1), r: 3.6, fill: "#0b5f58" }),
+        svgEl("text", {
+          class: "slope-val is-chrome",
+          x: xL - 7,
+          y: (leftLbl.ch + 3.5).toFixed(1),
+          "text-anchor": "end"
+        }, [m.fmtVal(m.ch0)]),
+        svgEl("text", {
+          class: "slope-val is-sculta",
+          x: xL - 7,
+          y: (leftLbl.sc + 3.5).toFixed(1),
+          "text-anchor": "end"
+        }, [m.fmtVal(m.sc0)]),
+        svgEl("text", {
+          class: "slope-val is-chrome",
+          x: xR + 7,
+          y: (rightLbl.ch + 3.5).toFixed(1),
+          "text-anchor": "start"
+        }, [m.fmtVal(m.ch1)]),
+        svgEl("text", {
+          class: "slope-val is-sculta",
+          x: xR + 7,
+          y: (rightLbl.sc + 3.5).toFixed(1),
+          "text-anchor": "start"
+        }, [m.fmtVal(m.sc1)]),
+        svgEl("text", { class: "slope-period", x: xL, y: 127, "text-anchor": "middle" }, ["v1.0"]),
+        svgEl("text", { class: "slope-period", x: xR, y: 127, "text-anchor": "middle" }, [endTag])
+      ]
+    );
+
+    grid.appendChild(
+      el("div", { class: "slope-card" }, [
+        el("div", { class: "slope-card-head" }, [
+          el("span", { class: "slope-card-title", text: m.title }),
+          el("span", { class: deltaCls, text: m.deltaStr })
+        ]),
+        el("div", { class: "slope-card-dir", text: m.direction }),
+        svg
+      ])
+    );
+  }
+
+  section.appendChild(grid);
+  section.appendChild(
+    el("p", {
+      class: "axis-note slopegraph-note",
+      text: `Sculta-Doc delta shown beside each title. Each metric shares one vertical axis across v1.0 and ${endTag} (scales differ across panels; Chrome HTML is plotted as a muted dashed reference). Source: gate1_panel_summary.json → ${latestPick.sourceFile}.`
+    })
+  );
+  slot.appendChild(section);
+}
+
 function hydrateSystemsTab(data) {
   const sysObj = data.benchmarks.gate1_systems;
   const sys = sysObj.summary;
@@ -700,20 +1041,58 @@ function hydrateSystemsTab(data) {
   const plates = document.getElementById("systems-plates");
   if (plates) {
     plates.textContent = "";
+    const maxRenderMs = Math.max(
+      s.warm_p95_ms || 0,
+      s.cold_p95_ms || 0,
+      p.p95_ms || 0,
+      c.pdf_p95_ms || 0,
+      c.pdf_plus_png_p95_ms || 0,
+      c.pdf_plus_png_p50_ms || 0
+    );
     plates.appendChild(
       buildBarPlate(
         "Median Render Time (ms)",
         `n = ${sys.tasks_total} · lower is faster`,
         [
-          { label: "Sculta-Doc (staying open)", value: s.warm_p50_ms, display: `${fmt(s.warm_p50_ms, 2)} ms`, tone: "pass" },
-          { label: "Sculta-Doc (cold start)", value: s.cold_p50_ms, display: `${fmt(s.cold_p50_ms, 2)} ms`, tone: "active" },
-          { label: "python-pptx (no preview)", value: p.p50_ms, display: `${fmt(p.p50_ms, 2)} ms`, tone: "iterate" },
-          { label: "Chrome (PDF only)", value: c.pdf_p50_ms, display: `${fmt(c.pdf_p50_ms, 2)} ms`, tone: "muted" },
-          { label: "Chrome (PDF + preview)", value: c.pdf_plus_png_p50_ms, display: `${fmt(c.pdf_plus_png_p50_ms, 2)} ms`, tone: "muted" }
+          {
+            label: "Sculta-Doc (staying open)",
+            value: s.warm_p50_ms,
+            spread: { high: s.warm_p95_ms },
+            display: `${fmt(s.warm_p50_ms, 2)} ms (p95 ${fmt(s.warm_p95_ms, 2)})`,
+            tone: "pass"
+          },
+          {
+            label: "Sculta-Doc (cold start)",
+            value: s.cold_p50_ms,
+            spread: { high: s.cold_p95_ms },
+            display: `${fmt(s.cold_p50_ms, 2)} ms (p95 ${fmt(s.cold_p95_ms, 2)})`,
+            tone: "active"
+          },
+          {
+            label: "python-pptx (no preview)",
+            value: p.p50_ms,
+            spread: { high: p.p95_ms },
+            display: `${fmt(p.p50_ms, 2)} ms (p95 ${fmt(p.p95_ms, 2)})`,
+            tone: "iterate"
+          },
+          {
+            label: "Chrome (PDF only)",
+            value: c.pdf_p50_ms,
+            spread: { high: c.pdf_p95_ms },
+            display: `${fmt(c.pdf_p50_ms, 2)} ms (p95 ${fmt(c.pdf_p95_ms, 2)})`,
+            tone: "muted"
+          },
+          {
+            label: "Chrome (PDF + preview)",
+            value: c.pdf_plus_png_p50_ms,
+            spread: { high: c.pdf_plus_png_p95_ms },
+            display: `${fmt(c.pdf_plus_png_p50_ms, 2)} ms (p95 ${fmt(c.pdf_plus_png_p95_ms, 2)})`,
+            tone: "muted"
+          }
         ],
-        c.pdf_plus_png_p50_ms,
-        `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 1)}× faster than Chrome PDF+PNG; ${fmt(sys.ratios.warm_speedup_vs_python_pptx, 1)}× faster than python-pptx. Source: gate1_doc_20_report.json.`,
-        `${fmt(c.pdf_plus_png_p50_ms, 2)} ms`
+        maxRenderMs,
+        `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 1)}× faster than Chrome PDF+PNG; ${fmt(sys.ratios.warm_speedup_vs_python_pptx, 1)}× faster than python-pptx. Whiskers show p95. Source: gate1_doc_20_report.json.`,
+        `${fmt(maxRenderMs, 2)} ms`
       )
     );
 
@@ -732,18 +1111,42 @@ function hydrateSystemsTab(data) {
       )
     );
 
+    const maxRssMb = Math.max(
+      s.max_peak_rss_mb || 0,
+      c.max_peak_rss_mb || 0,
+      p.max_peak_rss_mb || 0,
+      c.median_peak_rss_mb || 0
+    );
     plates.appendChild(
       buildBarPlate(
         "Median Peak Memory (MB)",
         `n = ${sys.tasks_total} · lower is lighter`,
         [
-          { label: "Sculta-Doc", value: s.median_peak_rss_mb, display: `${fmt(s.median_peak_rss_mb, 1)} MB`, tone: "pass" },
-          { label: "Chrome headless", value: c.median_peak_rss_mb, display: `${fmt(c.median_peak_rss_mb, 1)} MB`, tone: "muted" },
-          { label: "python-pptx", value: p.median_peak_rss_mb, display: `${fmt(p.median_peak_rss_mb, 1)} MB`, tone: "iterate" }
+          {
+            label: "Sculta-Doc",
+            value: s.median_peak_rss_mb,
+            spread: { high: s.max_peak_rss_mb },
+            display: `${fmt(s.median_peak_rss_mb, 1)} MB (max ${fmt(s.max_peak_rss_mb, 1)})`,
+            tone: "pass"
+          },
+          {
+            label: "Chrome headless",
+            value: c.median_peak_rss_mb,
+            spread: { high: c.max_peak_rss_mb },
+            display: `${fmt(c.median_peak_rss_mb, 1)} MB (max ${fmt(c.max_peak_rss_mb, 1)})`,
+            tone: "muted"
+          },
+          {
+            label: "python-pptx",
+            value: p.median_peak_rss_mb,
+            spread: { high: p.max_peak_rss_mb },
+            display: `${fmt(p.median_peak_rss_mb, 1)} MB (max ${fmt(p.max_peak_rss_mb, 1)})`,
+            tone: "iterate"
+          }
         ],
-        c.median_peak_rss_mb,
-        `Highest memory seen: Sculta-Doc ${fmt(s.max_peak_rss_mb, 1)} MB vs Chrome ${fmt(c.max_peak_rss_mb, 1)} MB. Source: gate1_doc_20_report.json.`,
-        `${fmt(c.median_peak_rss_mb, 1)} MB`
+        maxRssMb,
+        `Highest memory seen: Sculta-Doc ${fmt(s.max_peak_rss_mb, 1)} MB vs Chrome ${fmt(c.max_peak_rss_mb, 1)} MB. Whiskers show peak max. Source: gate1_doc_20_report.json.`,
+        `${fmt(maxRssMb, 1)} MB`
       )
     );
 
@@ -811,12 +1214,50 @@ function hydrateAnchorTab(data) {
         "Verified Pass Rate (%)",
         "67 paired trials · higher is better",
         [
-          { label: "Original sculta (floor)", value: anc.pass_rate_pct.sculta_low, display: `${fmt(anc.pass_rate_pct.sculta_low, 1)}–${fmt(anc.pass_rate_pct.sculta_high, 0)}%`, tone: "pass" },
+          {
+            label: "Original sculta (range)",
+            value: anc.pass_rate_pct.sculta_low,
+            spread: { low: anc.pass_rate_pct.sculta_low, high: anc.pass_rate_pct.sculta_high },
+            display: `${fmt(anc.pass_rate_pct.sculta_low, 1)}–${fmt(anc.pass_rate_pct.sculta_high, 1)}%`,
+            tone: "pass"
+          },
           { label: "Blender 5.3", value: anc.pass_rate_pct.baseline, display: `${fmt(anc.pass_rate_pct.baseline, 1)}%`, tone: "muted" }
         ],
         100,
-        `+${fmt(anc.pass_rate_pct.delta_pp, 1)} percentage points higher at the lower bound. Source: wrong-nebula/sculta.`,
+        `+${fmt(anc.pass_rate_pct.delta_pp, 1)} percentage points higher at the lower bound. Whisker spans reported ${fmt(anc.pass_rate_pct.sculta_low, 1)}–${fmt(anc.pass_rate_pct.sculta_high, 1)}% range. Source: wrong-nebula/sculta.`,
         "100%"
+      )
+    );
+    plates.appendChild(
+      buildBarPlate(
+        "Peak Memory (MB)",
+        "8-model cold-start suite · lower is lighter",
+        [
+          {
+            label: "Original sculta (range)",
+            value: anc.peak_rss_mb.sculta_low,
+            spread: { low: anc.peak_rss_mb.sculta_low, high: anc.peak_rss_mb.sculta_high },
+            display: `${fmt(anc.peak_rss_mb.sculta_low, 1)}–${fmt(anc.peak_rss_mb.sculta_high, 1)} MB`,
+            tone: "pass"
+          },
+          { label: "Blender 5.3", value: anc.peak_rss_mb.baseline, display: `${fmt(anc.peak_rss_mb.baseline, 0)} MB`, tone: "muted" }
+        ],
+        anc.peak_rss_mb.baseline,
+        `Whisker spans reported ${fmt(anc.peak_rss_mb.sculta_low, 1)}–${fmt(anc.peak_rss_mb.sculta_high, 1)} MB range. Source: wrong-nebula/sculta.`,
+        `${fmt(anc.peak_rss_mb.baseline, 0)} MB`
+      )
+    );
+    plates.appendChild(
+      buildBarPlate(
+        "Binary / Install Size (MB)",
+        "lower is smaller",
+        [
+          { label: "Original sculta", value: anc.binary_mb.sculta, display: `${fmt(anc.binary_mb.sculta, 1)} MB`, tone: "pass" },
+          { label: "Blender 5.3", value: anc.binary_mb.baseline, display: `${fmt(anc.binary_mb.baseline, 0)} MB`, tone: "muted" }
+        ],
+        anc.binary_mb.baseline,
+        `${Math.round(anc.binary_mb.baseline / anc.binary_mb.sculta)}× smaller download footprint. Source: wrong-nebula/sculta.`,
+        `${fmt(anc.binary_mb.baseline, 0)} MB`
       )
     );
   }
@@ -1552,6 +1993,7 @@ async function boot() {
     hydrateHeroAndOpening(data);
     hydrateSpecimens(data);
     hydrateLivePanelTab(data);
+    hydrateSlopegraph(data);
     hydrateSystemsTab(data);
     hydrateAnchorTab(data);
     hydrateProtocolTab(data);
