@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T18:09:25Z",
+  "generated_at": "2026-12-22T21:26:38Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -10,10 +10,10 @@
       "name": "sculta-variants",
       "url": "https://github.com/sculta-variants/sculta-variants",
       "role": "Umbrella repo with design charter, module briefs, and benchmark reports",
-      "sha": "ba47a30ba60e005bb31c73ed7a888e689b9f4c9f",
-      "short_sha": "ba47a30",
+      "sha": "c16710a0cfe3d6f60f4587578035e6b81f1c8636",
+      "short_sha": "c16710a",
       "date": "2026-12-22",
-      "subject": "fix(ci): resolve Rust 1.100 clippy, Linux SVG font fallback, and sculta-bench CI"
+      "subject": "chore(impeccable): compact DESIGN.md and fix surface brief target"
     },
     {
       "name": "sculta-core",
@@ -28,10 +28,10 @@
       "name": "sculta-doc",
       "url": "https://github.com/sculta-variants/sculta-doc",
       "role": "Document builder for decks, briefs, and posters (CLI and agent server)",
-      "sha": "1fd1b3272ff60f0ea519bcf63064a91d00f36087",
-      "short_sha": "1fd1b32",
-      "date": "2026-12-20",
-      "subject": "feat(stdlib): add Stage 1.6 Tufte micro-visuals and scale-integrity guards"
+      "sha": "834223041bbc7dd31155274a50197d0ecaf106ad",
+      "short_sha": "8342230",
+      "date": "2026-12-22",
+      "subject": "feat(stdlib): polish v1.6.2 deck/brief craft, equal-height panels, and proportional tables"
     },
     {
       "name": "sculta-2d",
@@ -55,100 +55,100 @@
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "3d3acd105a6929899279c4c47014ec94b34d57b6",
-      "short_sha": "3d3acd1",
-      "date": "2026-12-21",
-      "subject": "feat(site): sync Stage 1.6 and Stage 2 Phase 2.2 status, add Sculta-2D proof, fix duplicate glossaries"
+      "sha": "acf8a8cae6a6e9beddbdbb5805b929adaea516a9",
+      "short_sha": "acf8a8c",
+      "date": "2026-12-22",
+      "subject": "feat(site): add Stage 2 Phase 2.4 Gate 2 benchmarks, 5-pack proofs, and Sculta-2D quickstart"
     }
   ],
   "specimens": [
     {
       "id": "agent-chart-slide",
-      "tag": "SPECIMEN 01 \u00b7 LIVE AGENT \u00b7 16:9 SLIDE",
-      "title": "Chart & Metric Slide",
-      "badge": "4.5 / 5 visual \u00b7 Verified",
+      "tag": "SPECIMEN 01 \u00b7 SCULTA-DOC \u00b7 16:9 TUFTE ANALYTICS",
+      "title": "Tufte Analytics Slide",
+      "badge": "1 page \u00b7 0 lint \u00b7 PDF oracle PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/agent-chart-slide.png",
-      "alt": "16:9 slide titled Throughput: 238 documents per second on one core, with a zero-based latency bar chart, two metric cards, and takeaway panels.",
-      "caption": "Generated live by Claude during the v1.5.0 canary. Combines an embedded bar chart SVG, metric cards, and a clean two-column grid. Selected from 9 canary runs.",
-      "provenance": "Live v1.5.0 27-run canary (data_02_svg_chart_report__claude__sculta-doc). Passed independent Poppler text, overlap, margin, and contrast checks with 0 errors. Scored 4.4 and 4.6 out of 5 in blind cross-provider review."
+      "alt": "16:9 light slide for a fictional freight company titled On-time delivery up 4.1 pts as hub dwell narrows. Left: a dark hero KPI card (96.4% on-time, 48.2k of 50.0k loads) and three Tufte KPI cards with sparklines (3.2 h median hub dwell, 0.42% damage claims, $1.84 cost per mile) above a warning callout. Middle: a dot-interval chart of hub dwell with 95% confidence intervals and a 4-hour reference rule, above a bar chart of late loads by cause. Right: a slopegraph of on-time percentage by lane from routing model v1.0 to v1.6, above 2-by-2 small multiples of Q2 versus Q3 loads on a shared scale.",
+      "caption": "Deterministic showcase specimen with synthetic sample data, rendered from a checked-in source. Four KPI cards (1 hero, 3 Tufte with sparklines, deltas, and a denominator), a dot-interval with 95% CIs and a reference rule, a Tufte bar chart, a v1.0 \u2192 v1.6 slopegraph, and 2\u00d72 small multiples on one 16:9 page.",
+      "provenance": "scripts/specimens/01_chart_slide.typ compiled by sculta-doc eval --strict --expected-pages 1 (slate-light) with 0 lint errors and 0 warnings, including WCAG AA contrast lints. Passed the independent Poppler PDF oracle (exit 0: exact page count, required terms, pixel contrast). Showcase specimen, not a live agent canary output."
     },
     {
       "id": "agent-rfc-brief",
-      "tag": "SPECIMEN 02 \u00b7 LIVE AGENT \u00b7 LETTER BRIEF",
-      "title": "Technical Protocol Brief",
-      "badge": "4.6 / 5 visual \u00b7 Verified",
+      "tag": "SPECIMEN 02 \u00b7 CROSS-TOOL \u00b7 2-PAGE TECHNICAL BRIEF",
+      "title": "Sculta-2D \u2192 Sculta-Doc Handoff Brief",
+      "badge": "2 live 2D embeds \u00b7 sidecars verified",
       "badge_tone": "done",
       "src": "./assets/proofs/agent-rfc-brief.png",
-      "alt": "Letter-sized technical brief titled The Sculta-Doc MCP Tool Protocol, with an abstract callout, four-row command table, inline code labels, and an embedded pipeline diagram.",
-      "caption": "Generated live by Claude during the v1.5.0 canary. Shows structured tables, inline command names, and an embedded pipeline diagram on Letter paper. Selected from 9 canary runs.",
-      "provenance": "Live v1.5.0 27-run canary (brief_01_rfc_protocol__claude__sculta-doc). Passed independent Poppler text, overlap, margin, and contrast checks with 0 errors. Scored 4.6 and 4.6 out of 5 in blind cross-provider review."
+      "alt": "Two Letter pages side by side. Page 1: an RFC header titled Sculta-2D to Sculta-Doc sidecar handoff, a Decision callout, an embedded Sculta-2D diagram of Producer, Handoff, and Consumer zones (Pipe Source, Strict Export, SVG, Sidecar, figure-ref, Letter PDF), and a pack-verification table listing figure, arch, plan, cad2d, and wire specimens with anchor counts, oracle exit codes, median CLI times, run sparklines, and PASS badges. Page 2: an embedded Sculta-2D CAD drawing of the bracket elevation imported from 3D with 50.0 and 100.0 dimensions, an Option B versus Option A comparison, a four-step timeline, and a dark sign-off callout.",
+      "caption": "A live cross-tool sidecar handoff brief. Two Sculta-2D SVGs exported in the same build are embedded with #figure-ref, which re-verifies each .sculta-meta.json sidecar at compile time. The verification table is generated from that build's real oracle verdicts, sidecar anchor counts, and CLI wall-clock timings.",
+      "provenance": "Built by scripts/specimens/render_specimens.py: 02a_handoff_flow.pipe (figure pack) and 02b_bracket_detail.pipe (cad2d, imported 3D sculta projection) exported with sidecars and passed the independent SVG oracle (exit 0); 02_rfc_brief.typ then compiled strictly to exactly 2 Letter pages (editorial-light, 0 errors, 0 warnings) and passed the Poppler PDF oracle (exit 0). Deterministic showcase specimen, not a live agent canary output."
     },
     {
       "id": "dark-kpi-dashboard",
-      "tag": "SPECIMEN 03 \u00b7 FIXTURE \u00b7 DARK THEME",
-      "title": "Dark-Mode KPI Wall",
-      "badge": "3.6 ms render \u00b7 0 errors",
-      "badge_tone": "active",
+      "tag": "SPECIMEN 03 \u00b7 SCULTA-DOC \u00b7 DARK COMMAND SHEET",
+      "title": "Dark Release-Gate Command Sheet",
+      "badge": "midnight-dark \u00b7 WCAG AA \u00b7 0 lint",
+      "badge_tone": "done",
       "src": "./assets/proofs/dark-kpi-dashboard.png",
-      "alt": "Dark slate 16:9 dashboard titled Production Telemetry Wall, with three metric tiles, a status table, and a green summary bar.",
-      "caption": "Rendered with the built-in slate-dark theme. Every text span passed automatic WCAG AA contrast checks (at least 4.5:1) before export.",
-      "provenance": "Benchmark fixture poster_03_kpi_dashboard.typ rendered by sculta-doc Stage 1.5.1 in memory. Exported with 0 lint errors and 0 warnings; passed the independent Poppler oracle check."
+      "alt": "Dark 16:9 command sheet for a fictional platform titled v4.2 rollout holds: 5 of 6 services inside SLO. Four KPI cards with sparklines (99.94% availability, 212 ms p99 latency, 71% error budget left, 14 deploys) above a Gate: PROCEED to 50% callout; 2-by-2 small multiples of requests per second by region on a shared scale above a p99 latency dot-interval chart against a 250 ms SLA reference; a six-service SLO table with trend sparklines and PASS, HOLD, and WATCH badges above an error-budget bar chart.",
+      "caption": "Deterministic showcase specimen with synthetic data for a fictional platform: four dark KPI cards with sparklines, a release-gate callout, 2\u00d72 small multiples, a p99 dot-interval against a 250 ms SLA line, a 6-service SLO table with sparklines and status badges, and an error-budget chart.",
+      "provenance": "scripts/specimens/03_dark_kpi_dashboard.typ compiled by sculta-doc eval --strict --expected-pages 1 (midnight-dark) with 0 lint errors and 0 warnings; every text span passed the WCAG 2.1 AA contrast lint. Passed the independent Poppler PDF oracle with pixel contrast checks (exit 0). Showcase specimen, not a live agent canary output."
     },
     {
       "id": "sculta-2d-layered-dag",
       "tag": "SPECIMEN 04 \u00b7 SCULTA-2D \u00b7 FIGURE PACK",
-      "title": "Layered Bus-Bundled DAG",
-      "badge": "figure pack \u00b7 0 errors",
+      "title": "Compiler \u2192 Solver \u2192 CoW Proof Pipeline",
+      "badge": "12 nodes \u00b7 15 edges \u00b7 0 crossings",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-layered-dag.png",
-      "alt": "Clean-light left-to-right layered diagram produced by Sculta-2D linking Client (Web / CLI) via two parallel routed arrows (request, telemetry) to API Gateway (REST + gRPC), which routes to Job Worker (async) and Primary DB (pg17).",
-      "caption": "Rendered directly by sculta-2d from the built-in layered-auto-arranged-dag recipe (zero manual coordinates). Demonstrates Sugiyama layered seeding, Hanan A* routing with parallel bus bundling, and rstar non-overlapping edge labels.",
-      "provenance": "Shipped recipe layered-auto-arranged-dag compiled cleanly with 0 lint errors and 0 warnings (clean-light theme, figure pack). Gate 2 independent usvg/resvg SVG oracle passes 6/6 figure tasks with 0% structural defects."
+      "alt": "Light Sculta-2D diagram with four dashed stage zones: Front End (Pipe Source, CFG Parser, Static Semantics), Solve + Route (Constraint Solver, Hanan A* Router, Label Placer, QuickXplain MUS), Commit (Lint Gate, Rollback, CoW Commit), and Proof Bundle (SVG / DXF / PNG, Sidecar Meta). Fifteen labeled arrows connect them, three drawn as parallel bus-bundled pairs, and a callout notes that strict mode exits 3 and rolls back atomically.",
+      "caption": "Deterministic showcase specimen compiled from a checked-in .pipe source using only relative constraints. The pipeline branches at the solver and reconverges at Rollback; Hanan A* routing bundles three parallel edge pairs and every one of the 15 edge labels is placed without overlap.",
+      "provenance": "scripts/specimens/04_layered_dag.pipe compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (clean-light). Passed the independent usvg/resvg SVG oracle (--pack figure, exit 0: 15 connectors, 0 crossings, minimum contrast 6.9:1)."
     },
     {
       "id": "sculta-2d-arch-vpc",
       "tag": "SPECIMEN 05 \u00b7 SCULTA-2D \u00b7 ARCH PACK",
-      "title": "Multi-Region HA VPC",
-      "badge": "arch \u00b7 Gate 2 verified",
+      "title": "Active-Active Platform, 4 Trust Zones",
+      "badge": "13 nodes \u00b7 14 encrypted flows",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-arch-vpc.png",
-      "alt": "Clean-light multi-region architecture diagram showing External Client connecting over TLS 1.3 to Geo Failover DNS in Edge DNS (trust: dmz), routing active traffic to Primary Region VPC (trust: private: API Gateway, Order Service, Primary Postgres pg17) and failover traffic to Standby Region VPC (trust: private-dr: Standby API, Replica Postgres pg17) with WAL sync replication.",
-      "caption": "Compiled from Gate 2 fixture arch_01_multiregion_vpc.pipe with trust-zone boundaries, HA replica badges, cylinder storage nodes, mTLS links, and non-overlapping orthogonal routing.",
-      "provenance": "Gate 2 arch_01_multiregion_vpc.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, clean-light theme). Passed independent usvg/resvg 0.51.0 SVG oracle (6/6 arch tasks; identical verdict after stripping data-* attributes)."
+      "alt": "Dark Sculta-2D architecture diagram: Global Users connect over TLS 1.3 to a Public Edge zone (CDN + WAF, Global LB), which routes active traffic to a Primary Region VPC (API Gateway, Order Service, Fulfillment, Session Cache, Order Events queue, Primary Postgres) and failover traffic to a DR Standby VPC (Replica Postgres, Standby API). Labeled flows include mTLS, CDC, WAL stream, and OTLP to an Observability zone (OTel Collector, Metrics TSDB). Every service shows its replica count and HA status.",
+      "caption": "Deterministic showcase specimen: 13 nodes across 4 trust zones with HA replicas, a Kafka-style event queue, encrypted Postgres and Redis stores, and 14 labeled flows. The arch pack fails the build if any cross-zone flow is not marked encrypted or any HA node has 1 replica.",
+      "provenance": "scripts/specimens/05_arch_vpc.pipe compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (clean-dark). Passed the independent usvg/resvg SVG oracle (--pack arch, exit 0: 14 connectors, 0 crossings, required terms mTLS, WAL stream, CDC, and OTLP present)."
     },
     {
       "id": "sculta-2d-plan-apartment",
       "tag": "SPECIMEN 06 \u00b7 SCULTA-2D \u00b7 PLAN PACK",
-      "title": "Two-Bedroom Floor Plan",
-      "badge": "plan \u00b7 BFS egress PASS",
+      "title": "Research Lab & Fabrication Suite",
+      "badge": "plan \u00b7 egress BFS PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-plan-apartment.png",
-      "alt": "Blueprint-themed floor plan showing Primary Bedroom (3.80 m wide with Queen Bed and window), central Entry Hallway with exterior swinging door, Living Room (4.40 m wide with Sofa and window), Bathroom, and Second Bedroom, all with crisp hinged door swing arcs.",
-      "caption": "Compiled from Gate 2 fixture plan_01_two_bed_apartment.pipe in meters on the blueprint theme. Checks wall clearances, hinged door swings, and fail-closed swept-segment BFS egress to the exterior.",
-      "provenance": "Gate 2 plan_01_two_bed_apartment.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, blueprint theme). Passed independent usvg/resvg 0.51.0 plan egress BFS oracle (5/5 plan tasks)."
+      "alt": "Blueprint floor plan in meters: a central Safety Corridor with outward-swinging exterior exits at both ends serves seven rooms. On the west are Electronics Bench, Review Room, Server Closet, and Chemical Storage; on the east are Wet Chemistry Lab, Metrology Cleanroom, and CNC Fab Bay. Rooms contain fixtures such as a fume hood, wet bench, CMM table, 5-axis mill, lathe, ESD bench, and racks. Hinged doors show swing arcs, windows sit on the exterior walls, and 4.20 m and 5.20 m dimensions run along the north and south faces.",
+      "caption": "Deterministic showcase specimen: a Safety Corridor with two exterior egress exits serving 7 rooms, with 10 fixtures, 9 hinged doors with swing arcs, 5 windows, and dimension strings on the north and south faces. The build checks wall clearances, door swings, and swept-path egress to the exterior.",
+      "provenance": "scripts/specimens/06_plan_lab_suite.pipe compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (blueprint, meters). Passed the independent usvg/resvg SVG oracle (--pack plan, exit 0), including its grid BFS egress check across 8 spaces."
     },
     {
       "id": "sculta-2d-cad-bracket-3d",
       "tag": "SPECIMEN 07 \u00b7 SCULTA-2D \u00b7 CAD2D + 3D BRIDGE",
-      "title": "Bracket 3D Projection & Gasket",
-      "badge": "cad2d \u00b7 DXF AC1024",
+      "title": "Flange, 3D Bracket & Gasket Sheet",
+      "badge": "cad2d \u00b7 DXF AC1024 \u00b7 2 oracles",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-cad-bracket-3d.png",
-      "alt": "Blueprint CAD sheet titled Exploded Bracket Assembly 6061-T6 showing an imported orthographic 3D bracket projection with 50.0 bore spacing above a filleted, ANSI31-hatched gasket plate with two R5.0 holes, centerlines, and 100.0 overall width dimension.",
-      "caption": "Compiled from Gate 2 fixture cad_03_exploded_3d_proj.pipe in millimeters. Combines a sandboxed import_proj() projection from 3D sculta with a hatched gasket profile, hole centerlines, radial callout, and exact R2010 AC1024 DXF export.",
-      "provenance": "Gate 2 cad_03_exploded_3d_proj.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, blueprint theme). Passed both independent usvg/resvg 0.51.0 SVG oracle and ezdxf 1.4.4 R2010 DXF round-trip audit (4/4 cad2d tasks)."
+      "alt": "Blueprint A4 CAD sheet in millimeters. Left: an octagonal flange hatched with ANSI31 lines, a 40 mm central bore, and six bolt holes, all with centerlines, dimensioned 110.0 overall, 80.0 between bolt centers, R20.0, and R5.0. Upper right: a bracket elevation imported from a 3D sculta projection, showing two bores and a recess, with 50.0 bore spacing. Lower right: a filleted, cross-hatched gasket plate with two R6.0 holes and a 100.0 overall dimension. A title callout reads 6-Bolt Flange 6061-T6, Bracket from 3D, PTFE Gasket, \u00b10.05 mm.",
+      "caption": "Deterministic showcase specimen: a sandboxed import_proj() of an authentic 3D sculta bracket projection, plus an octagonal 6-bolt hatched flange with a \u00d840 bore, a filleted gasket plate, full centerlines, and linear and radial dimensions. The same source also exports an R2010 (AC1024) DXF.",
+      "provenance": "scripts/specimens/07_cad_bracket_3d.pipe compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (blueprint, mm). Passed both the independent usvg/resvg SVG oracle (--pack cad2d, exit 0) and the ezdxf DXF oracle (exit 0: AC1024, $INSUNITS 4, 12 closed contours, 7 DIMENSION entities matching 110, 80, 50, and 100 mm, clean round-trip audit)."
     },
     {
       "id": "sculta-2d-wire-console",
       "tag": "SPECIMEN 08 \u00b7 SCULTA-2D \u00b7 WIRE PACK",
-      "title": "Dark Incident Console Flow",
-      "badge": "wire \u00b7 dark theme",
+      "title": "3-Screen Incident Triage Flow",
+      "badge": "wire \u00b7 \u226544 px targets \u00b7 focus order",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-wire-console.png",
-      "alt": "Dark-themed desktop UI wireframe linking Incident Console (Telemetry Nav, Active Incident P1, PromQL Query input, Run Query and Acknowledge buttons) via an orthogonal inspect arrow to Alert Detail (Error Budget Impact, Escalate On-Call button).",
-      "caption": "Compiled from Gate 2 fixture wire_04_observability_dashboard.pipe on the clean-dark theme. Validates screen-frame clipping, interactive tap/button target floors, focus order, and WCAG AA contrast.",
-      "provenance": "Gate 2 wire_04_observability_dashboard.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, clean-dark theme). Passed independent usvg/resvg 0.51.0 SVG oracle (4/4 wire tasks)."
+      "alt": "Dark wireframe of three screens joined by labeled arrows. Incident Command Desktop has a vertical Console Nav (Incidents, Deploys, SLOs, Runbooks, On-Call), a SEV-1 checkout-api 5xx header, Log Query, Time Window, and Commander fields, and Run Query and Roll Back Deploy buttons. An open modal arrow leads to a CoW Rollback modal with a Reason field and Confirm Rollback and Cancel buttons. A commit + page arrow leads to an On-Call Pager mobile screen with Acknowledge Page and Escalate buttons and a Handoff Note field.",
+      "caption": "Deterministic showcase specimen: an incident triage workflow from desktop to modal to mobile. It has a vertical nav group, query and form inputs, interactive targets of at least 44 px, 12 focus stops in reading order (the nav is a single roving-tabindex stop), and labeled flow_link connectors.",
+      "provenance": "scripts/specimens/08_wire_console.pipe compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (clean-dark, px). Passed the independent usvg/resvg SVG oracle (--pack wire, exit 0), including a 44 px minimum target check on its key actions."
     }
   ],
   "stages": [
@@ -1275,42 +1275,42 @@
         "sculta_doc": {
           "oracle_passed": 20,
           "oracle_pass_rate_pct": 100.0,
-          "warm_p50_ms": 5.42,
-          "warm_p95_ms": 8.2,
-          "cold_p50_ms": 23.54,
-          "cold_p95_ms": 27.8,
-          "median_peak_rss_mb": 30.8,
-          "max_peak_rss_mb": 45.05,
-          "disk_mb": 44.26,
+          "warm_p50_ms": 6.91,
+          "warm_p95_ms": 9.79,
+          "cold_p50_ms": 29.19,
+          "cold_p95_ms": 34.64,
+          "median_peak_rss_mb": 34.97,
+          "max_peak_rss_mb": 51.22,
+          "disk_mb": 44.31,
           "mean_source_tokens": 495.6
         },
         "chrome_html_pdf": {
           "oracle_passed": 20,
           "oracle_pass_rate_pct": 100.0,
-          "pdf_p50_ms": 747.52,
-          "pdf_p95_ms": 790.52,
-          "pdf_plus_png_p50_ms": 894.22,
-          "pdf_plus_png_p95_ms": 1168.83,
-          "median_peak_rss_mb": 199.76,
-          "max_peak_rss_mb": 207.89,
-          "disk_mb": 1502.11,
+          "pdf_p50_ms": 747.99,
+          "pdf_p95_ms": 780.81,
+          "pdf_plus_png_p50_ms": 896.48,
+          "pdf_plus_png_p95_ms": 1117.68,
+          "median_peak_rss_mb": 199.75,
+          "max_peak_rss_mb": 206.31,
+          "disk_mb": 1502.83,
           "mean_source_tokens": 1636.8
         },
         "python_pptx": {
           "oracle_passed": 20,
           "oracle_pass_rate_pct": 100.0,
-          "p50_ms": 114.52,
-          "p95_ms": 141.22,
-          "median_peak_rss_mb": 41.03,
-          "max_peak_rss_mb": 43.66,
+          "p50_ms": 115.33,
+          "p95_ms": 129.23,
+          "median_peak_rss_mb": 41.02,
+          "max_peak_rss_mb": 43.45,
           "disk_mb": 35.97,
           "mean_source_tokens": 5151.2
         },
         "ratios": {
-          "warm_speedup_vs_chrome_pdf": 137.94,
-          "warm_speedup_vs_chrome_pdf_plus_png": 165.01,
-          "cold_speedup_vs_chrome_pdf_plus_png": 37.99,
-          "warm_speedup_vs_python_pptx": 21.13,
+          "warm_speedup_vs_chrome_pdf": 108.29,
+          "warm_speedup_vs_chrome_pdf_plus_png": 129.79,
+          "cold_speedup_vs_chrome_pdf_plus_png": 30.71,
+          "warm_speedup_vs_python_pptx": 16.7,
           "html_to_sculta_source_token_ratio": 3.3,
           "pptx_to_sculta_source_token_ratio": 10.39
         },
@@ -1342,8 +1342,8 @@
         }
       },
       "sculta_doc_bench": {
-        "warm_p50_ms": 5.0,
-        "warm_p95_ms": 6.99,
+        "warm_p50_ms": 6.42,
+        "warm_p95_ms": 9.18,
         "internal_passed": 20,
         "oracle_passed": 20,
         "tasks_total": 20
@@ -1352,8 +1352,8 @@
         {
           "category": "Executive / Pitch Slides (16:9)",
           "tasks": 6,
-          "sculta_warm_med_ms": 5.68,
-          "chrome_pdf_png_med_ms": 966.27,
+          "sculta_warm_med_ms": 7.3,
+          "chrome_pdf_png_med_ms": 988.14,
           "sculta_oracle_passed": 6,
           "chrome_oracle_passed": 6,
           "pptx_oracle_passed": 6
@@ -1361,8 +1361,8 @@
         {
           "category": "Data & Comparison Decks",
           "tasks": 5,
-          "sculta_warm_med_ms": 4.69,
-          "chrome_pdf_png_med_ms": 879.68,
+          "sculta_warm_med_ms": 5.97,
+          "chrome_pdf_png_med_ms": 872.33,
           "sculta_oracle_passed": 5,
           "chrome_oracle_passed": 5,
           "pptx_oracle_passed": 5
@@ -1370,8 +1370,8 @@
         {
           "category": "Technical Briefs & Specs (Letter/A4)",
           "tasks": 5,
-          "sculta_warm_med_ms": 6.42,
-          "chrome_pdf_png_med_ms": 903.2,
+          "sculta_warm_med_ms": 7.93,
+          "chrome_pdf_png_med_ms": 899.47,
           "sculta_oracle_passed": 5,
           "chrome_oracle_passed": 5,
           "pptx_oracle_passed": 5
@@ -1379,8 +1379,8 @@
         {
           "category": "Posters & One-Pagers",
           "tasks": 4,
-          "sculta_warm_med_ms": 6.65,
-          "chrome_pdf_png_med_ms": 847.7,
+          "sculta_warm_med_ms": 8.64,
+          "chrome_pdf_png_med_ms": 844.75,
           "sculta_oracle_passed": 4,
           "chrome_oracle_passed": 4,
           "pptx_oracle_passed": 4
