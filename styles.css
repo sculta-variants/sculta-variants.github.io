@@ -887,6 +887,10 @@ main, .shell, .opening-band, .sheet-section {
   vertical-align: middle;
 }
 
+.wave-mini-table td:first-child {
+  white-space: nowrap;
+}
+
 .wave-mini-table a {
   text-decoration: none;
   font-weight: 600;
@@ -1118,7 +1122,7 @@ main, .shell, .opening-band, .sheet-section {
   color: var(--ink);
   border: none;
   border-right: 1px solid var(--rule);
-  padding: 9px 16px;
+  padding: 9px 14px;
   font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 600;
@@ -1312,6 +1316,28 @@ main, .shell, .opening-band, .sheet-section {
   border-color: var(--iterate);
 }
 
+.bench-callout.pass {
+  background: var(--pass-bg);
+  border-color: var(--pass);
+}
+
+.bench-callout.active {
+  background: var(--active-bg);
+  border-color: var(--active);
+}
+
+.callout-stamps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.callout-stamps .stamp {
+  white-space: normal;
+  line-height: 1.35;
+}
+
 .bench-callout h3 {
   font-family: var(--font-display);
   font-size: 15.5px;
@@ -1343,6 +1369,12 @@ main, .shell, .opening-band, .sheet-section {
 
 #panel-live .data-table td:nth-child(1),
 #panel-live .data-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+#panel-gate2 .data-table td:first-child {
+  font-family: var(--font-mono);
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -2044,13 +2076,19 @@ main, .shell, .opening-band, .sheet-section {
 
 .quickstart-head {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 8px;
   margin-bottom: 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--rule);
+}
+
+.quickstart-head-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .quickstart-head h3 {
@@ -2069,6 +2107,10 @@ main, .shell, .opening-band, .sheet-section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+}
+
+.quickstart-grid[hidden] {
+  display: none;
 }
 
 .quickstart-pane {

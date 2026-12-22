@@ -21,7 +21,7 @@ const FALLBACK_FLOW = {
   },
   oracle: {
     title: "Independent Check · No Self-Grading",
-    body: "Benchmarks verify every deliverable with external tools (Poppler PDF checks, PowerPoint structure checks, and planned usvg/resvg + kicad-cli), never the tool's own checker."
+    body: "Benchmarks verify every deliverable with external tools (Poppler PDF checks, PowerPoint structure checks, usvg/resvg SVG checks, ezdxf DXF audits, and planned kicad-cli), never the tool's own checker."
   }
 };
 
@@ -368,7 +368,18 @@ function hydrateHeroAndOpening(data) {
   setKpi("live-pass", `${fmt(scLive.pass_rate_pct, scLive.pass_rate_pct === 100 ? 0 : 1)}% (${scLive.verified_passes}/${scLive.runs})`);
   setKpi("tok-ratio", tokRatio ? `${fmt(tokRatio, 1)}×` : "—");
   setKpi("doc-speedup", `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×`);
-  setKpi("mcp-tokens", `${sys.mcp_schema_tokens} tok`);
+  const g2 = data.benchmarks.gate2_systems;
+  const g2Status = g2 && g2.systems_gate_status;
+  const g2S2d = g2 && g2.summary && g2.summary.sculta_2d;
+  const g2Total = g2 && g2.summary && g2.summary.tasks_total;
+  const g2Lbl = document.querySelector(`[data-kpi-lbl="gate2-sys"]`);
+  if (g2Status === "PASS" && g2S2d && g2Total) {
+    setKpi("gate2-sys", `${g2S2d.oracle_passed}/${g2Total}`);
+    if (g2Lbl) g2Lbl.textContent = `Sculta-2D Gate 2 (${fmt(g2S2d.warm_p50_ms, 1)} ms p50)`;
+  } else {
+    setKpi("gate2-sys", `${sys.mcp_schema_tokens} tok`);
+    if (g2Lbl) g2Lbl.textContent = "Sculta-Doc prompt size";
+  }
 
   const passLbl = document.querySelector(`[data-kpi-lbl="live-pass"]`);
   if (passLbl) passLbl.textContent = `Verified pass (${livePick.label})`;
@@ -430,9 +441,23 @@ function hydrateHeroAndOpening(data) {
   }
 
   const tbOracle = document.getElementById("tb-oracle");
-  if (tbOracle) tbOracle.textContent = `${scDoc.oracle_passed} / ${sys.tasks_total}`;
+  if (tbOracle) tbOracle.textContent = `${scDoc.oracle_passed}/${sys.tasks_total} · ${sys.mcp_schema_tokens} TOK`;
   const tbMcp = document.getElementById("tb-mcp");
-  if (tbMcp) tbMcp.textContent = `${sys.mcp_schema_tokens} TOK`;
+  if (tbMcp) {
+    if (g2Status === "PASS" && g2S2d && g2Total) {
+      tbMcp.textContent = `${g2S2d.oracle_passed}/${g2Total} · ${g2S2d.dxf_passed}/${g2S2d.dxf_total} DXF`;
+      tbMcp.className = "tb-v pass";
+    } else if (g2Status === "FAIL") {
+      tbMcp.textContent = "SYSTEMS FAIL";
+      tbMcp.className = "tb-v iterate";
+    } else if (g2Status === "INCOMPLETE") {
+      tbMcp.textContent = "INCOMPLETE";
+      tbMcp.className = "tb-v active";
+    } else {
+      tbMcp.textContent = "REPORT UNAVAILABLE";
+      tbMcp.className = "tb-v";
+    }
+  }
   const tbUpdated = document.getElementById("tb-updated");
   if (tbUpdated) tbUpdated.textContent = `SHEET 01 · ${(data.generated_at || "").slice(0, 10)}`;
   const syncTs = document.getElementById("footer-sync-ts");
@@ -444,22 +469,29 @@ function hydrateHeroAndOpening(data) {
   const stage2 = Array.isArray(data.stages) ? data.stages.find((st) => st.id === "stage-2") : null;
   if (stage2 && stage2.maturity === "built") {
     const tbRev = document.getElementById("tb-rev");
-    if (tbRev) tbRev.textContent = "REV 2.2";
+    if (tbRev) tbRev.textContent = "REV 2.4";
     const tbGate = document.getElementById("tb-gate");
     if (tbGate) {
-      tbGate.textContent = "STAGE 2.2";
-      tbGate.className = "tb-v active";
+      tbGate.textContent = "STAGE 2.4";
+      tbGate.className = g2Status === "FAIL" ? "tb-v iterate" : "tb-v active";
     }
   }
 
   const openingWaves = document.getElementById("opening-waves-tbody");
   if (openingWaves && Array.isArray(data.stages)) {
     openingWaves.textContent = "";
+    const s2Focus = g2Status === "PASS" && g2S2d && g2Total
+      ? `5 packs, DXF, Gate 2 sys PASS (${g2S2d.oracle_passed}/${g2Total})`
+      : (g2Status === "FAIL"
+        ? "5 packs, DXF, Gate 2 sys FAIL"
+        : (g2Status === "INCOMPLETE"
+          ? "5 packs, DXF, Gate 2 incomplete"
+          : "5 packs, DXF, report unavailable"));
     const shortFocus = {
       "stage-0": "Shared core & checkers",
       "stage-1": `72-run baseline (${fmt(data.benchmarks.gate1_live_panel_v1_0.tools["sculta-doc"].pass_rate_pct, 1)}% pass)`,
       "stage-1-5": "Polish, Tufte micro-visuals & recipes",
-      "stage-2": "2D kernel & figure pack (Phase 2.2)",
+      "stage-2": s2Focus,
       "stage-3": "8 expansion briefs (unbuilt)"
     };
     for (const st of data.stages) {
@@ -1205,6 +1237,283 @@ function hydrateSystemsTab(data) {
   }
 }
 
+function initQuickstartSwitcher() {
+  const btns = Array.from(document.querySelectorAll(".filter-btn[data-qs-tool]"));
+  const paneDoc = document.getElementById("qs-pane-doc");
+  const pane2d = document.getElementById("qs-pane-2d");
+  const subtitle = document.getElementById("qs-subtitle");
+  if (!btns.length || !paneDoc || !pane2d) return;
+
+  function select(tool) {
+    const is2d = tool === "2d";
+    paneDoc.hidden = is2d;
+    pane2d.hidden = !is2d;
+    btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.qsTool === (is2d ? "2d" : "doc") ? "true" : "false"));
+    if (subtitle) {
+      subtitle.textContent = is2d
+        ? "Constraint-driven diagrams, floor plans, wireframes, and 2D CAD with DXF export (requires Rust 1.92+ or nix develop). Bundled OFL fonts and strict rollback built in."
+        : "Works from your terminal or attached to an AI agent (requires Rust 1.92+ or nix develop). Bundled open fonts and strict layout checks are built in.";
+    }
+  }
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => select(btn.dataset.qsTool));
+  });
+  select("doc");
+}
+
+function hydrateGate2Tab(data) {
+  const verdictSlot = document.getElementById("gate2-verdict-slot");
+  const plates = document.getElementById("gate2-plates");
+  const tbody = document.getElementById("gate2-pack-tbody");
+  const envNote = document.getElementById("gate2-env-note");
+  const b = (data && data.benchmarks) || {};
+  const g2 = b.gate2_systems;
+  const deferral = (g2 && g2.live_agent_panel_deferral) || b.gate2_live_panel_deferral || {};
+  const deferralStatus = deferral.status || "PENDING — Quota-Gated";
+  const deferralMeta = [deferral.decision_id, deferral.snapshot_utc].filter(Boolean).join(", ");
+
+  if (!g2 || !g2.summary || !g2.summary.sculta_2d) {
+    if (verdictSlot) {
+      verdictSlot.textContent = "";
+      verdictSlot.appendChild(
+        el("div", { class: "bench-callout active" }, [
+          el("div", {}, [
+            el("h3", { text: "Gate 2 Systems Benchmark: Report unavailable" }),
+            el("p", {
+              text: `No validated gate2_2d_25_report.json snapshot is bundled in this build. Live multi-provider agent panel is ${deferralStatus}${deferralMeta ? ` (${deferralMeta})` : ""}.`
+            })
+          ]),
+          el("div", { class: "callout-stamps" }, [
+            el("span", { class: "stamp stamp-queued", text: "Report unavailable" }),
+            el("span", { class: "stamp stamp-iterate", text: `Live Panel: ${deferralStatus}` })
+          ])
+        ])
+      );
+    }
+    if (plates) plates.textContent = "";
+    if (tbody) tbody.textContent = "";
+    if (envNote) envNote.textContent = "Run `make bench-gate2` and `make sync-site` to populate Gate 2 systems metrics.";
+    return;
+  }
+
+  const s = g2.summary;
+  const s2d = s.sculta_2d;
+  const raw = s.raw_svg || {};
+  const d2 = s.d2 || {};
+  const dot = s.dot || {};
+  const ez = s.python_ezdxf || {};
+  const ratios = s.ratios || {};
+  const status = String(g2.systems_gate_status || "INCOMPLETE");
+  const total = Number(s.tasks_total) || 25;
+  const oraclePassed = Number(s2d.oracle_passed) || 0;
+  const defectPct = total > 0 ? ((total - oraclePassed) / total) * 100 : 0;
+
+  if (verdictSlot) {
+    verdictSlot.textContent = "";
+    const calloutCls = status === "PASS" ? "bench-callout pass" : (status === "FAIL" ? "bench-callout iterate" : "bench-callout active");
+    const sysStampCls = status === "PASS" ? "stamp stamp-pass" : (status === "FAIL" ? "stamp stamp-iterate" : "stamp stamp-active");
+    const pNode = el("p", {}, [
+      `${oraclePassed}/${total} independent usvg/resvg SVG oracle (${fmt(defectPct, 1)}% defects), ${s2d.dxf_passed ?? "—"}/${s2d.dxf_total ?? "—"} ezdxf R2010 DXF audits, ${s2d.sidecar_passed ?? "—"}/${total} .sculta-meta.json sidecars, ${fmt(s2d.warm_p50_ms, 2)} ms warm p50. Live multi-provider agent panel is ${deferralStatus}${deferralMeta ? ` (${deferralMeta})` : ""}`,
+      deferral.runbook_url ? " — " : "",
+      deferral.runbook_url
+        ? el("a", { href: deferral.runbook_url, target: "_blank", rel: "noopener noreferrer", text: "GATE2_CERTIFICATION.md" })
+        : null,
+      "."
+    ]);
+    verdictSlot.appendChild(
+      el("div", { class: calloutCls }, [
+        el("div", {}, [
+          el("h3", { text: `Gate 2 Systems Benchmark (${total} tasks): ${status}` }),
+          pNode
+        ]),
+        el("div", { class: "callout-stamps" }, [
+          el("span", { class: sysStampCls, text: `Systems: ${status}` }),
+          el("span", { class: "stamp stamp-iterate", text: `Live Panel: ${deferralStatus}` })
+        ])
+      ])
+    );
+  }
+
+  if (plates) {
+    plates.textContent = "";
+    const latencyRows = [
+      {
+        label: "Sculta-2D (warm, n = 25)",
+        value: s2d.warm_p50_ms,
+        spread: { high: s2d.warm_p95_ms },
+        display: `${fmt(s2d.warm_p50_ms, 2)} ms (p95 ${fmt(s2d.warm_p95_ms, 2)})`,
+        tone: "pass"
+      },
+      {
+        label: "Sculta-2D (cold, n = 25)",
+        value: s2d.cold_p50_ms,
+        spread: { high: s2d.cold_p95_ms },
+        display: `${fmt(s2d.cold_p50_ms, 2)} ms (p95 ${fmt(s2d.cold_p95_ms, 2)})`,
+        tone: "active"
+      }
+    ];
+    if (raw.render_p50_ms !== undefined) {
+      latencyRows.push({
+        label: "Raw SVG (resvg, n = 25)",
+        value: raw.render_p50_ms,
+        spread: { high: raw.render_p95_ms },
+        display: `${fmt(raw.render_p50_ms, 2)} ms (p95 ${fmt(raw.render_p95_ms, 2)})`,
+        tone: "muted"
+      });
+    }
+    if (d2.svg_plus_png_p50_ms !== undefined) {
+      latencyRows.push({
+        label: "D2 (SVG+PNG, n = 16)",
+        value: d2.svg_plus_png_p50_ms,
+        spread: { high: d2.svg_plus_png_p95_ms },
+        display: `${fmt(d2.svg_plus_png_p50_ms, 2)} ms (p95 ${fmt(d2.svg_plus_png_p95_ms, 2)})`,
+        tone: "muted"
+      });
+    }
+    if (dot.svg_plus_png_p50_ms !== undefined) {
+      latencyRows.push({
+        label: "Graphviz dot (SVG+PNG, n = 12)",
+        value: dot.svg_plus_png_p50_ms,
+        spread: { high: dot.svg_plus_png_p95_ms },
+        display: `${fmt(dot.svg_plus_png_p50_ms, 2)} ms (p95 ${fmt(dot.svg_plus_png_p95_ms, 2)})`,
+        tone: "muted"
+      });
+    }
+    if (ez.p50_ms !== undefined) {
+      latencyRows.push({
+        label: "Python ezdxf (DXF-only, n = 4)",
+        value: ez.p50_ms,
+        spread: { high: ez.p95_ms },
+        display: `${fmt(ez.p50_ms, 2)} ms (p95 ${fmt(ez.p95_ms, 2)})`,
+        tone: "iterate"
+      });
+    }
+    const maxLat = Math.max(...latencyRows.map((r) => Math.max(Number(r.value) || 0, Number(r.spread && r.spread.high) || 0)), 1);
+    plates.appendChild(
+      buildBarPlate(
+        "Render & Lint Latency (ms)",
+        "matched task-ID pools · lower is faster",
+        latencyRows,
+        maxLat,
+        `Matched warm speedups: ${fmt(ratios.warm_speedup_vs_raw_svg_png, 2)}× vs raw SVG, ${fmt(ratios.warm_speedup_vs_d2_svg_plus_png, 2)}× vs D2, ${fmt(ratios.warm_speedup_vs_dot_svg_plus_png, 2)}× vs dot, ${fmt(ratios.warm_speedup_vs_python_ezdxf, 2)}× vs ezdxf. Sculta-2D CAD timings include SVG+PNG+DXF + 3 sidecars (ezdxf emits DXF only). Whiskers show p95.`,
+        `${fmt(maxLat, 2)} ms`
+      )
+    );
+
+    const tokRows = [];
+    if (d2.mean_source_tokens !== undefined) {
+      tokRows.push({ label: "D2 (n = 16 diagram tasks)", value: d2.mean_source_tokens, display: `${fmt(d2.mean_source_tokens, 1)} tok`, tone: "muted" });
+    }
+    tokRows.push({ label: "Sculta-2D (n = 25, all 5 packs)", value: s2d.mean_source_tokens, display: `${fmt(s2d.mean_source_tokens, 1)} tok`, tone: "pass" });
+    if (dot.mean_source_tokens !== undefined) {
+      tokRows.push({ label: "Graphviz dot (n = 12)", value: dot.mean_source_tokens, display: `${fmt(dot.mean_source_tokens, 1)} tok`, tone: "muted" });
+    }
+    if (ez.mean_source_tokens !== undefined) {
+      tokRows.push({ label: "Python ezdxf (n = 4 CAD)", value: ez.mean_source_tokens, display: `${fmt(ez.mean_source_tokens, 1)} tok`, tone: "iterate" });
+    }
+    if (raw.mean_source_tokens !== undefined) {
+      tokRows.push({ label: "Raw SVG (n = 25)", value: raw.mean_source_tokens, display: `${fmt(raw.mean_source_tokens, 1)} tok`, tone: "muted" });
+    }
+    const maxTok = Math.max(...tokRows.map((r) => Number(r.value) || 0), 1);
+    plates.appendChild(
+      buildBarPlate(
+        "Average Source Size (tokens)",
+        "fixture source · shorter is easier for agents",
+        tokRows,
+        maxTok,
+        `Matched ratios: ${fmt(ratios.raw_svg_to_sculta_source_token_ratio, 2)}× shorter than raw SVG, ${fmt(ratios.ezdxf_to_sculta_source_token_ratio, 2)}× shorter than ezdxf, ${fmt(ratios.dot_to_sculta_source_token_ratio, 2)}× shorter than dot; D2 is ${fmt(ratios.d2_to_sculta_source_token_ratio, 2)}× on its 16 diagram tasks (excludes plan & cad2d).`,
+        `${fmt(maxTok, 1)} tok`
+      )
+    );
+
+    const rssRows = [
+      { label: "Sculta-2D", value: s2d.median_peak_rss_mb, spread: { high: s2d.max_peak_rss_mb }, display: `${fmt(s2d.median_peak_rss_mb, 1)} MB (max ${fmt(s2d.max_peak_rss_mb, 1)})`, tone: "pass" }
+    ];
+    if (raw.median_peak_rss_mb !== undefined) {
+      rssRows.push({ label: "Raw SVG (resvg)", value: raw.median_peak_rss_mb, spread: { high: raw.max_peak_rss_mb }, display: `${fmt(raw.median_peak_rss_mb, 1)} MB (max ${fmt(raw.max_peak_rss_mb, 1)})`, tone: "muted" });
+    }
+    if (dot.median_peak_rss_mb !== undefined) {
+      rssRows.push({ label: "Graphviz dot", value: dot.median_peak_rss_mb, spread: { high: dot.max_peak_rss_mb }, display: `${fmt(dot.median_peak_rss_mb, 1)} MB (max ${fmt(dot.max_peak_rss_mb, 1)})`, tone: "muted" });
+    }
+    if (d2.median_peak_rss_mb !== undefined) {
+      rssRows.push({ label: "D2", value: d2.median_peak_rss_mb, spread: { high: d2.max_peak_rss_mb }, display: `${fmt(d2.median_peak_rss_mb, 1)} MB (max ${fmt(d2.max_peak_rss_mb, 1)})`, tone: "muted" });
+    }
+    if (ez.median_peak_rss_mb !== undefined) {
+      rssRows.push({ label: "Python ezdxf", value: ez.median_peak_rss_mb, spread: { high: ez.max_peak_rss_mb }, display: `${fmt(ez.median_peak_rss_mb, 1)} MB (max ${fmt(ez.max_peak_rss_mb, 1)})`, tone: "iterate" });
+    }
+    const maxRss = Math.max(...rssRows.map((r) => Math.max(Number(r.value) || 0, Number(r.spread && r.spread.high) || 0)), 1);
+    plates.appendChild(
+      buildBarPlate(
+        "Median Peak Memory (MB)",
+        "process RSS · lower is lighter",
+        rssRows,
+        maxRss,
+        `Peak memory across completed runs (whiskers show max observed). Source: gate2_2d_25_report.json.`,
+        `${fmt(maxRss, 1)} MB`
+      )
+    );
+
+    const diskRows = [
+      { label: "Sculta-2D single binary", value: s2d.disk_mb, display: `${fmt(s2d.disk_mb, 2)} MB`, tone: "pass" }
+    ];
+    if (raw.disk_mb !== undefined) {
+      diskRows.push({ label: "resvg binary", value: raw.disk_mb, display: `${fmt(raw.disk_mb, 2)} MB`, tone: "muted" });
+    }
+    if (dot.disk_mb !== undefined) {
+      diskRows.push({ label: "Graphviz dot binary*", value: dot.disk_mb, display: `${fmt(dot.disk_mb, 2)} MB`, tone: "muted" });
+    }
+    if (ez.disk_mb !== undefined) {
+      diskRows.push({ label: "Python + ezdxf pkg", value: ez.disk_mb, display: `${fmt(ez.disk_mb, 2)} MB`, tone: "iterate" });
+    }
+    if (d2.disk_mb !== undefined) {
+      diskRows.push({ label: "D2 binary", value: d2.disk_mb, display: `${fmt(d2.disk_mb, 2)} MB`, tone: "muted" });
+    }
+    const maxDisk = Math.max(...diskRows.map((r) => Number(r.value) || 0), 1);
+    plates.appendChild(
+      buildBarPlate(
+        "Binary / Package Footprint (MB)",
+        "executable + package dir",
+        diskRows,
+        maxDisk,
+        `*dot dynamically links external Pango/Cairo/Graphviz shared libraries. Sculta-2D prompt budget: ${s.mcp_schema_tokens ?? 515} MCP tokens, ${s.grammar_raw_tokens ?? 182} raw / ${s.grammar_json_tokens ?? 227} JSON grammar tokens.`,
+        `${fmt(maxDisk, 2)} MB`
+      )
+    );
+  }
+
+  if (tbody && Array.isArray(g2.per_pack)) {
+    tbody.textContent = "";
+    for (const p of g2.per_pack) {
+      const n = p.tasks;
+      const dxfText = p.sculta_2d_dxf_total > 0 ? `${p.sculta_2d_dxf_ok}/${p.sculta_2d_dxf_total}` : "—";
+      const d2Text = p.d2_applicable > 0 ? `${p.d2_oracle_ok}/${p.d2_applicable}` : "—";
+      const dotText = p.dot_applicable > 0 ? `${p.dot_oracle_ok}/${p.dot_applicable}` : "—";
+      const ezText = p.python_ezdxf_applicable > 0 ? `${p.python_ezdxf_oracle_ok}/${p.python_ezdxf_applicable}` : "—";
+      tbody.appendChild(
+        el("tr", {}, [
+          el("td", { text: p.pack }),
+          el("td", { class: "num", text: String(n) }),
+          el("td", { class: "num", text: p.sculta_warm_med_ms !== null && p.sculta_warm_med_ms !== undefined ? `${fmt(p.sculta_warm_med_ms, 2)} ms` : "—" }),
+          el("td", { class: "num", text: p.sculta_cold_med_ms !== null && p.sculta_cold_med_ms !== undefined ? `${fmt(p.sculta_cold_med_ms, 2)} ms` : "—" }),
+          el("td", { class: "num", text: p.sculta_mean_source_tokens !== null && p.sculta_mean_source_tokens !== undefined ? fmt(p.sculta_mean_source_tokens, 1) : "—" }),
+          el("td", { class: "num", text: `${p.sculta_2d_oracle_ok}/${n} · ${p.sculta_2d_sidecar_ok}/${n}` }),
+          el("td", { class: "num", text: dxfText }),
+          el("td", { class: "num", text: `${p.raw_svg_oracle_ok}/${n} / ${d2Text} / ${dotText} / ${ezText}` })
+        ])
+      );
+    }
+  }
+
+  if (envNote) {
+    const env = g2.environment || {};
+    const tv = g2.tool_versions || s.tool_versions || {};
+    const dotVer = tv.graphviz_dot ? String(tv.graphviz_dot).replace(/^dot\s*-\s*/i, "") : "graphviz";
+    envNote.textContent = `Measured on ${env.system || "Darwin"} ${env.machine || "arm64"} · ${env.warm_runs_per_task || 5} warm / ${env.baseline_runs_per_task || 3} baseline runs per task. Pinned tools: ${tv.sculta_2d || "sculta-2d"}, usvg/resvg ${tv.resvg || "0.51.0"}, ezdxf ${tv.ezdxf || "1.4.4"}, d2 ${tv.d2 || "v0.9.0"}, ${dotVer}. Single-task outlier: plan_03_server_room_aisles (53.16 ms warm p50); cad2d timings are bimodal (two projection-heavy tasks vs two pure-2D tasks). Source: sculta-bench/results/gate2_2d_25_report.json.`;
+  }
+  syncScrollableTables();
+}
+
 function hydrateAnchorTab(data) {
   const anc = data.benchmarks.original_sculta_vs_blender;
   const plates = document.getElementById("anchor-plates");
@@ -1659,7 +1968,7 @@ function renderSpecSheet(v, isExpanded = false) {
   } else if (v.in_progress_note) {
     nodes.push(
       el("p", { class: "in-progress-banner" }, [
-        el("strong", { text: "Active build:" }),
+        el("strong", { text: "Build status:" }),
         v.in_progress_note
       ])
     );
@@ -1999,6 +2308,7 @@ async function boot() {
   const activateTabById = initTabs();
   initScrollFadeListeners();
   initCopyButtons();
+  initQuickstartSwitcher();
   initFlowChart(null);
 
   document.querySelectorAll('a[href="#panel-protocol"]').forEach((link) => {
@@ -2020,6 +2330,7 @@ async function boot() {
     hydrateLivePanelTab(data);
     hydrateSlopegraph(data);
     hydrateSystemsTab(data);
+    hydrateGate2Tab(data);
     hydrateAnchorTab(data);
     hydrateProtocolTab(data);
     const applyHash = hydrateWavesAndVariants(data, activateTabById);

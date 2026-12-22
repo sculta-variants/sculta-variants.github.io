@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T07:11:18Z",
+  "generated_at": "2026-12-22T18:09:25Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -10,10 +10,10 @@
       "name": "sculta-variants",
       "url": "https://github.com/sculta-variants/sculta-variants",
       "role": "Umbrella repo with design charter, module briefs, and benchmark reports",
-      "sha": "4b41402a8ba55d566fa513c0e009f698ca8d5e55",
-      "short_sha": "4b41402",
-      "date": "2026-12-21",
-      "subject": "chore(umbrella): integrate Stage 1.6 Tufte polish and Stage 2 Phase 2.2 sculta-2d"
+      "sha": "ba47a30ba60e005bb31c73ed7a888e689b9f4c9f",
+      "short_sha": "ba47a30",
+      "date": "2026-12-22",
+      "subject": "fix(ci): resolve Rust 1.100 clippy, Linux SVG font fallback, and sculta-bench CI"
     },
     {
       "name": "sculta-core",
@@ -36,29 +36,29 @@
     {
       "name": "sculta-2d",
       "url": "https://github.com/sculta-variants/sculta-2d",
-      "role": "2D constraint layout, orthogonal router, and diagram builder (Phases 2.1\u20132.2; CLI and agent server)",
-      "sha": "368b8504f44feb3cda5deab7c44f7cd35c49a188",
-      "short_sha": "368b850",
-      "date": "2026-12-21",
-      "subject": "fix(solver): use exact dyadic strengths and upfront squeezed-span omission"
+      "role": "2D constraint layout, orthogonal router, and diagram builder (5 packs, DXF; CLI and agent server)",
+      "sha": "1d05e4020cd35d0e484cbde10ceae4347e2e3cef",
+      "short_sha": "1d05e40",
+      "date": "2026-12-22",
+      "subject": "docs(readme): update README for Stage 2 Phases 2.1-2.4 (5 packs, DXF, Gate 2 systems PASS)"
     },
     {
       "name": "sculta-bench",
       "url": "https://github.com/sculta-variants/sculta-bench",
-      "role": "Independent PDF and PowerPoint verification scripts and benchmarks",
-      "sha": "7f0cefee281c6882724b58e62b31fde3606890f6",
-      "short_sha": "7f0cefe",
-      "date": "2026-12-19",
-      "subject": "docs(bench): add fail-fast batched Gate 1 certification runbook"
+      "role": "Independent PDF, PPTX, SVG, and DXF verification oracles and Gate 1\u20132 benchmarks",
+      "sha": "00d5a8d451cef3fcaca15ec8b9026f5aa4cb3acd",
+      "short_sha": "00d5a8d",
+      "date": "2026-12-22",
+      "subject": "fix(svg-oracle,ci): map generic font families to bundled OFL fonts and provision Gate 2 CI tools"
     },
     {
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "3ca28a35ee45245a9c2aff1e50e9ba909827f7b2",
-      "short_sha": "3ca28a3",
-      "date": "2026-12-20",
-      "subject": "feat(site): add benchmark spread whiskers, v1.0-v1.5 slopegraph, and FIG 1 arrow labels"
+      "sha": "3d3acd105a6929899279c4c47014ec94b34d57b6",
+      "short_sha": "3d3acd1",
+      "date": "2026-12-21",
+      "subject": "feat(site): sync Stage 1.6 and Stage 2 Phase 2.2 status, add Sculta-2D proof, fix duplicate glossaries"
     }
   ],
   "specimens": [
@@ -97,14 +97,58 @@
     },
     {
       "id": "sculta-2d-layered-dag",
-      "tag": "SPECIMEN 04 \u00b7 SCULTA-2D \u00b7 PHASE 2.2",
+      "tag": "SPECIMEN 04 \u00b7 SCULTA-2D \u00b7 FIGURE PACK",
       "title": "Layered Bus-Bundled DAG",
-      "badge": "Phase 2.2 \u00b7 0 errors",
-      "badge_tone": "active",
+      "badge": "figure pack \u00b7 0 errors",
+      "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-layered-dag.png",
       "alt": "Clean-light left-to-right layered diagram produced by Sculta-2D linking Client (Web / CLI) via two parallel routed arrows (request, telemetry) to API Gateway (REST + gRPC), which routes to Job Worker (async) and Primary DB (pg17).",
       "caption": "Rendered directly by sculta-2d from the built-in layered-auto-arranged-dag recipe (zero manual coordinates). Demonstrates Sugiyama layered seeding, Hanan A* routing with parallel bus bundling, and rstar non-overlapping edge labels.",
-      "provenance": "Shipped recipe layered-auto-arranged-dag compiled by sculta-2d @ 368b850 (Phase 2.2 figure pack, clean-light theme). Exported with 0 lint errors and 0 warnings; independent Gate 2 external oracle benchmarks are planned for Phase 2.4."
+      "provenance": "Shipped recipe layered-auto-arranged-dag compiled cleanly with 0 lint errors and 0 warnings (clean-light theme, figure pack). Gate 2 independent usvg/resvg SVG oracle passes 6/6 figure tasks with 0% structural defects."
+    },
+    {
+      "id": "sculta-2d-arch-vpc",
+      "tag": "SPECIMEN 05 \u00b7 SCULTA-2D \u00b7 ARCH PACK",
+      "title": "Multi-Region HA VPC",
+      "badge": "arch \u00b7 Gate 2 verified",
+      "badge_tone": "done",
+      "src": "./assets/proofs/sculta-2d-arch-vpc.png",
+      "alt": "Clean-light multi-region architecture diagram showing External Client connecting over TLS 1.3 to Geo Failover DNS in Edge DNS (trust: dmz), routing active traffic to Primary Region VPC (trust: private: API Gateway, Order Service, Primary Postgres pg17) and failover traffic to Standby Region VPC (trust: private-dr: Standby API, Replica Postgres pg17) with WAL sync replication.",
+      "caption": "Compiled from Gate 2 fixture arch_01_multiregion_vpc.pipe with trust-zone boundaries, HA replica badges, cylinder storage nodes, mTLS links, and non-overlapping orthogonal routing.",
+      "provenance": "Gate 2 arch_01_multiregion_vpc.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, clean-light theme). Passed independent usvg/resvg 0.51.0 SVG oracle (6/6 arch tasks; identical verdict after stripping data-* attributes)."
+    },
+    {
+      "id": "sculta-2d-plan-apartment",
+      "tag": "SPECIMEN 06 \u00b7 SCULTA-2D \u00b7 PLAN PACK",
+      "title": "Two-Bedroom Floor Plan",
+      "badge": "plan \u00b7 BFS egress PASS",
+      "badge_tone": "done",
+      "src": "./assets/proofs/sculta-2d-plan-apartment.png",
+      "alt": "Blueprint-themed floor plan showing Primary Bedroom (3.80 m wide with Queen Bed and window), central Entry Hallway with exterior swinging door, Living Room (4.40 m wide with Sofa and window), Bathroom, and Second Bedroom, all with crisp hinged door swing arcs.",
+      "caption": "Compiled from Gate 2 fixture plan_01_two_bed_apartment.pipe in meters on the blueprint theme. Checks wall clearances, hinged door swings, and fail-closed swept-segment BFS egress to the exterior.",
+      "provenance": "Gate 2 plan_01_two_bed_apartment.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, blueprint theme). Passed independent usvg/resvg 0.51.0 plan egress BFS oracle (5/5 plan tasks)."
+    },
+    {
+      "id": "sculta-2d-cad-bracket-3d",
+      "tag": "SPECIMEN 07 \u00b7 SCULTA-2D \u00b7 CAD2D + 3D BRIDGE",
+      "title": "Bracket 3D Projection & Gasket",
+      "badge": "cad2d \u00b7 DXF AC1024",
+      "badge_tone": "done",
+      "src": "./assets/proofs/sculta-2d-cad-bracket-3d.png",
+      "alt": "Blueprint CAD sheet titled Exploded Bracket Assembly 6061-T6 showing an imported orthographic 3D bracket projection with 50.0 bore spacing above a filleted, ANSI31-hatched gasket plate with two R5.0 holes, centerlines, and 100.0 overall width dimension.",
+      "caption": "Compiled from Gate 2 fixture cad_03_exploded_3d_proj.pipe in millimeters. Combines a sandboxed import_proj() projection from 3D sculta with a hatched gasket profile, hole centerlines, radial callout, and exact R2010 AC1024 DXF export.",
+      "provenance": "Gate 2 cad_03_exploded_3d_proj.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, blueprint theme). Passed both independent usvg/resvg 0.51.0 SVG oracle and ezdxf 1.4.4 R2010 DXF round-trip audit (4/4 cad2d tasks)."
+    },
+    {
+      "id": "sculta-2d-wire-console",
+      "tag": "SPECIMEN 08 \u00b7 SCULTA-2D \u00b7 WIRE PACK",
+      "title": "Dark Incident Console Flow",
+      "badge": "wire \u00b7 dark theme",
+      "badge_tone": "done",
+      "src": "./assets/proofs/sculta-2d-wire-console.png",
+      "alt": "Dark-themed desktop UI wireframe linking Incident Console (Telemetry Nav, Active Incident P1, PromQL Query input, Run Query and Acknowledge buttons) via an orthogonal inspect arrow to Alert Detail (Error Budget Impact, Escalate On-Call button).",
+      "caption": "Compiled from Gate 2 fixture wire_04_observability_dashboard.pipe on the clean-dark theme. Validates screen-frame clipping, interactive tap/button target floors, focus order, and WCAG AA contrast.",
+      "provenance": "Gate 2 wire_04_observability_dashboard.pipe rendered with sculta-2d --strict (0 errors, 0 warnings, clean-dark theme). Passed independent usvg/resvg 0.51.0 SVG oracle (4/4 wire tasks)."
     }
   ],
   "stages": [
@@ -151,12 +195,13 @@
       "label": "Stage 2",
       "title": "Sculta-2D & Five Diagram Packs",
       "modules": [
-        "sculta-2d"
+        "sculta-2d",
+        "sculta-bench"
       ],
-      "status": "Built \u00b7 Phase 2.2",
+      "status": "Systems PASS \u00b7 Panel Pending",
       "state": "active",
       "maturity": "built",
-      "detail": "Phases 2.1\u20132.2 built and CI-tested (sculta-scene2d, sculta-route, sculta-2d): Sub-Turing Sculta-Pipe parser, QuickXplain conflict solver, Hanan A* obstacle-avoiding router with parallel bus bundling, Sugiyama layered seeder, rstar edge-label solver, figure pack, 516-token MCP server, and live Sculta-Doc handoff. Remaining 4 packs (arch, plan, cad2d, wire), DXF export, and independent Gate 2 benchmarks are next."
+      "detail": "Phases 2.1\u20132.4 built and verified: Sub-Turing Sculta-Pipe v0.2 parser, QuickXplain solver, Hanan A* router with bus bundling, Sugiyama seeder, rstar labeler, all 5 domain packs (figure, arch, plan, cad2d, wire), R2010 AC1024 DXF export, 515-token MCP server, and live Sculta-Doc handoff. Gate 2 Systems Benchmark PASS (25/25 SVG, 4/4 DXF, 25/25 sidecars, 0.0% structural defects, 6.10 ms warm p50, 8.52x\u201323.73x matched warm speedups). Live Multi-Provider Agent Panel is PENDING \u2014 Quota-Gated (D-012, 2026-12-22T04:46:41Z)."
     },
     {
       "id": "stage-3",
@@ -220,7 +265,7 @@
       },
       {
         "name": "export",
-        "role": "Write the verified final file (.pdf, .svg, .png) alongside a matching .sculta-meta.json record."
+        "role": "Write the verified final file (.pdf, .svg, .png, .dxf) alongside a matching .sculta-meta.json record."
       }
     ],
     "exit_codes": [
@@ -337,7 +382,7 @@
         "from_semantics": "turing_complete_contained",
         "from_exposure": "high",
         "from_containment": [
-          "root_jail_world (SCULTA_DOC_ROOT sandbox; network @preview packages disabled)",
+          "root_jail_world (SCULTA_DOC_ROOT sandbox; network @preview packages blocked)",
           "typst_iteration_fuel (deterministic Typst engine iteration/evaluation cap)",
           "post_eval_frame_ir (zero-ML lints run solely on concrete finite typst_frame_ir)",
           "semantic_scope_markers (sculta_container and sculta_id metadata attribution)"
@@ -359,18 +404,17 @@
         "to": [
           "svg",
           "dxf",
-          "pdf",
           "png"
         ],
         "tool": "sculta-2d",
         "tier": "tier_3",
-        "status": "planned",
-        "solver_value_add": "Glyph-first cosmic-text measurement, Cassowary linear constraint solving with provenance conflict attribution, Hanan/A* orthogonal routing, rstar label placement, and BFS egress/clearance checks.",
+        "status": "built",
+        "solver_value_add": "Glyph-first cosmic-text measurement, kasuari QuickXplain MUS solver + dyadic layered seeding, Hanan A* orthogonal router + parallel bus bundling, rstar multi-slot labeler, all 5 domain packs (figure/arch/plan/cad2d/wire), zero-dep R2010 AC1024 DXF writer, sandboxed usvg::roxmltree import_proj() 3D bridge, and BFS egress/clearance checks.",
         "lints_attached_at": "sculta_scene2d",
         "sidecar": "sculta_meta_v1",
         "external_oracle": {
           "target": "svg",
-          "verifier": "planned usvg/resvg raster overlap + exact node/edge ID inventory parity oracle"
+          "verifier": "sculta-bench/oracles/svg_oracle.py (usvg/resvg geometry, pixel contrast, crossings & plan BFS) + sculta-bench/oracles/dxf_oracle.py (ezdxf audit)"
         },
         "replaces_baselines": [
           "raw_llm_svg_baseline",
@@ -385,7 +429,6 @@
         "target_names": [
           "SVG Vector Markup",
           "AutoCAD ASCII DXF (R2010 subset)",
-          "PDF Document",
           "PNG Raster Image"
         ]
       },
@@ -1343,6 +1386,423 @@
           "pptx_oracle_passed": 4
         }
       ]
+    },
+    "gate2_systems": {
+      "suite": "gate2_2d_25",
+      "version": "1.0.0",
+      "systems_gate_status": "PASS",
+      "live_agent_panel_status": "PENDING \u2014 Quota-Gated",
+      "live_agent_panel_deferral": {
+        "status": "PENDING \u2014 Quota-Gated",
+        "decision_id": "D-012",
+        "snapshot_utc": "2026-12-22T04:46:41Z",
+        "reason": "antigravity Gemini pool YELLOW (34% weekly left, -10.9% pace); 3P pool RED [EXHAUSTED]",
+        "runbook_url": "https://github.com/sculta-variants/sculta-bench/blob/main/GATE2_CERTIFICATION.md"
+      },
+      "tool_versions": {
+        "sculta_2d": "sculta-2d 0.1.0",
+        "resvg": "0.51.0",
+        "usvg": "0.51.0",
+        "d2": "v0.9.0",
+        "graphviz_dot": "dot - graphviz version 15.1.1 (0)",
+        "graphviz_dot_resolved_font": "(PangoCairoFcFont) \"IBM Plex Sans, Regular\" sculta-bench/fonts/IBMPlexSans-Regular.otf",
+        "python": "3.13.18",
+        "ezdxf": "1.4.4",
+        "font_set_hash": "f27adbf9dcafaac985a5916bebe66daea1b7e58bfc634d194d004007f98715d4"
+      },
+      "environment": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python": "3.13.18",
+        "warm_runs_per_task": 5,
+        "baseline_runs_per_task": 3,
+        "timeout_sec": 60.0,
+        "disk_mb": {
+          "footprint_mode": "executable_plus_package_dir",
+          "sculta_2d_bin_mb": 6.57,
+          "resvg_bin_mb": 4.46,
+          "d2_bin_mb": 38.21,
+          "graphviz_dot_bin_mb": 0.03,
+          "python_bin_mb": 0.05,
+          "ezdxf_pkg_mb": 17.87,
+          "python_ezdxf_mb": 17.92
+        }
+      },
+      "summary": {
+        "tasks_total": 25,
+        "methodology_note": "Percentiles use nearest-rank (round-half-even). Speedup ratios are computed against task-ID-matched pooled p50 latencies (warm and cold separately). sculta_2d CAD timings include SVG+PNG+DXF exports plus 3 .sculta-meta.json sidecars, whereas python_ezdxf emits DXF only. Structural oracle failures whose renders succeeded remain in timing pools; execution/timeout failures are excluded.",
+        "tool_versions": {
+          "sculta_2d": "sculta-2d 0.1.0",
+          "resvg": "0.51.0",
+          "usvg": "0.51.0",
+          "d2": "v0.9.0",
+          "graphviz_dot": "dot - graphviz version 15.1.1 (0)",
+          "graphviz_dot_resolved_font": "(PangoCairoFcFont) \"IBM Plex Sans, Regular\" sculta-bench/fonts/IBMPlexSans-Regular.otf",
+          "python": "3.13.18",
+          "ezdxf": "1.4.4",
+          "font_set_hash": "f27adbf9dcafaac985a5916bebe66daea1b7e58bfc634d194d004007f98715d4"
+        },
+        "mcp_schema_tokens": 515,
+        "mcp_schema_lexical_tokens": 515,
+        "grammar_raw_tokens": 182,
+        "grammar_json_tokens": 227,
+        "sculta_2d_dxf_passed": 4,
+        "sculta_2d_dxf_total": 4,
+        "sculta_2d_sidecar_passed": 25,
+        "sculta_2d": {
+          "tasks_applicable": 25,
+          "internal_passed": 25,
+          "warm_failed_runs": 0,
+          "cold_failed_runs": 0,
+          "oracle_passed": 25,
+          "oracle_pass_rate_pct": 100.0,
+          "dxf_passed": 4,
+          "dxf_total": 4,
+          "sidecar_passed": 25,
+          "warm_p50_ms": 6.1,
+          "warm_p95_ms": 25.34,
+          "cold_p50_ms": 15.32,
+          "cold_p95_ms": 34.96,
+          "median_peak_rss_mb": 17.02,
+          "max_peak_rss_mb": 25.45,
+          "disk_mb": 6.57,
+          "mean_source_tokens": 375.8
+        },
+        "raw_svg": {
+          "tasks_applicable": 25,
+          "oracle_passed": 25,
+          "oracle_pass_rate_pct": 100.0,
+          "render_p50_ms": 51.98,
+          "render_p95_ms": 68.11,
+          "median_peak_rss_mb": 11.47,
+          "max_peak_rss_mb": 14.67,
+          "disk_mb": 4.46,
+          "mean_source_tokens": 1988.3
+        },
+        "d2": {
+          "tasks_applicable": 16,
+          "oracle_passed": 16,
+          "oracle_pass_rate_pct": 100.0,
+          "svg_p50_ms": 27.58,
+          "svg_plus_png_p50_ms": 88.36,
+          "svg_plus_png_p95_ms": 103.64,
+          "median_peak_rss_mb": 36.98,
+          "max_peak_rss_mb": 37.86,
+          "disk_mb": 38.21,
+          "mean_source_tokens": 192.9
+        },
+        "dot": {
+          "tasks_applicable": 12,
+          "oracle_passed": 12,
+          "oracle_pass_rate_pct": 100.0,
+          "svg_p50_ms": 41.3,
+          "svg_plus_png_p50_ms": 89.0,
+          "svg_plus_png_p95_ms": 107.76,
+          "median_peak_rss_mb": 19.15,
+          "max_peak_rss_mb": 19.33,
+          "disk_mb": 0.03,
+          "mean_source_tokens": 563.9
+        },
+        "python_ezdxf": {
+          "tasks_applicable": 4,
+          "oracle_passed": 4,
+          "oracle_pass_rate_pct": 100.0,
+          "p50_ms": 436.03,
+          "p95_ms": 444.63,
+          "median_peak_rss_mb": 219.09,
+          "max_peak_rss_mb": 220.27,
+          "disk_mb": 17.92,
+          "mean_source_tokens": 1702.0
+        },
+        "matched_timing": {
+          "raw_svg": {
+            "matched_task_count": 25,
+            "matched_task_ids": [
+              "fig_01_memory_hierarchy",
+              "fig_02_fsm_protocol",
+              "fig_03_optical_ray_path",
+              "fig_04_neural_transformer_block",
+              "fig_05_free_body_diagram",
+              "fig_06_signal_dsp_chain",
+              "arch_01_multiregion_vpc",
+              "arch_02_event_ingestion_pipeline",
+              "arch_03_zero_trust_auth",
+              "arch_04_microservice_mesh",
+              "arch_05_cicd_supply_chain",
+              "arch_06_multi_tenant_saas",
+              "plan_01_two_bed_apartment",
+              "plan_02_maker_workshop_egress",
+              "plan_03_server_room_aisles",
+              "plan_04_conference_booth",
+              "plan_05_wet_lab_suite",
+              "cad_01_mounting_bracket",
+              "cad_02_enclosure_panel_cutouts",
+              "cad_03_exploded_3d_proj",
+              "cad_04_flange_bolt_circle",
+              "wire_01_saas_onboarding_modal",
+              "wire_02_settings_split_pane",
+              "wire_03_mobile_checkout",
+              "wire_04_observability_dashboard"
+            ],
+            "excluded_task_ids": [],
+            "sculta_matched_warm_p50_ms": 6.1,
+            "sculta_matched_cold_p50_ms": 15.32,
+            "baseline_p50_ms": 51.98,
+            "warm_speedup": 8.52,
+            "cold_speedup": 3.39
+          },
+          "d2": {
+            "matched_task_count": 16,
+            "matched_task_ids": [
+              "fig_01_memory_hierarchy",
+              "fig_02_fsm_protocol",
+              "fig_03_optical_ray_path",
+              "fig_04_neural_transformer_block",
+              "fig_05_free_body_diagram",
+              "fig_06_signal_dsp_chain",
+              "arch_01_multiregion_vpc",
+              "arch_02_event_ingestion_pipeline",
+              "arch_03_zero_trust_auth",
+              "arch_04_microservice_mesh",
+              "arch_05_cicd_supply_chain",
+              "arch_06_multi_tenant_saas",
+              "wire_01_saas_onboarding_modal",
+              "wire_02_settings_split_pane",
+              "wire_03_mobile_checkout",
+              "wire_04_observability_dashboard"
+            ],
+            "excluded_task_ids": [],
+            "sculta_matched_warm_p50_ms": 5.87,
+            "sculta_matched_cold_p50_ms": 14.56,
+            "baseline_p50_ms": 88.36,
+            "warm_speedup": 15.05,
+            "cold_speedup": 6.07
+          },
+          "dot": {
+            "matched_task_count": 12,
+            "matched_task_ids": [
+              "fig_01_memory_hierarchy",
+              "fig_02_fsm_protocol",
+              "fig_03_optical_ray_path",
+              "fig_04_neural_transformer_block",
+              "fig_05_free_body_diagram",
+              "fig_06_signal_dsp_chain",
+              "arch_01_multiregion_vpc",
+              "arch_02_event_ingestion_pipeline",
+              "arch_03_zero_trust_auth",
+              "arch_04_microservice_mesh",
+              "arch_05_cicd_supply_chain",
+              "arch_06_multi_tenant_saas"
+            ],
+            "excluded_task_ids": [],
+            "sculta_matched_warm_p50_ms": 5.79,
+            "sculta_matched_cold_p50_ms": 14.06,
+            "baseline_p50_ms": 89.0,
+            "warm_speedup": 15.37,
+            "cold_speedup": 6.33
+          },
+          "python_ezdxf": {
+            "matched_task_count": 4,
+            "matched_task_ids": [
+              "cad_01_mounting_bracket",
+              "cad_02_enclosure_panel_cutouts",
+              "cad_03_exploded_3d_proj",
+              "cad_04_flange_bolt_circle"
+            ],
+            "excluded_task_ids": [],
+            "sculta_matched_warm_p50_ms": 18.37,
+            "sculta_matched_cold_p50_ms": 26.72,
+            "baseline_p50_ms": 436.03,
+            "warm_speedup": 23.73,
+            "cold_speedup": 16.32
+          }
+        },
+        "ratios": {
+          "warm_speedup_vs_d2_svg_plus_png": 15.05,
+          "warm_speedup_vs_dot_svg_plus_png": 15.37,
+          "warm_speedup_vs_raw_svg_png": 8.52,
+          "warm_speedup_vs_python_ezdxf": 23.73,
+          "cold_speedup_vs_d2_svg_plus_png": 6.07,
+          "cold_speedup_vs_dot_svg_plus_png": 6.33,
+          "cold_speedup_vs_raw_svg_png": 3.39,
+          "cold_speedup_vs_python_ezdxf": 16.32,
+          "raw_svg_to_sculta_source_token_ratio": 5.29,
+          "d2_to_sculta_source_token_ratio": 0.53,
+          "dot_to_sculta_source_token_ratio": 1.55,
+          "ezdxf_to_sculta_source_token_ratio": 5.81
+        },
+        "by_pack": {
+          "figure": {
+            "tasks": 6,
+            "sculta_2d_oracle_ok": 6,
+            "sculta_2d_dxf_ok": 0,
+            "sculta_2d_dxf_total": 0,
+            "sculta_2d_sidecar_ok": 6,
+            "raw_svg_oracle_ok": 6,
+            "d2_applicable": 6,
+            "d2_oracle_ok": 6,
+            "dot_applicable": 6,
+            "dot_oracle_ok": 6,
+            "python_ezdxf_applicable": 0,
+            "python_ezdxf_oracle_ok": 0
+          },
+          "arch": {
+            "tasks": 6,
+            "sculta_2d_oracle_ok": 6,
+            "sculta_2d_dxf_ok": 0,
+            "sculta_2d_dxf_total": 0,
+            "sculta_2d_sidecar_ok": 6,
+            "raw_svg_oracle_ok": 6,
+            "d2_applicable": 6,
+            "d2_oracle_ok": 6,
+            "dot_applicable": 6,
+            "dot_oracle_ok": 6,
+            "python_ezdxf_applicable": 0,
+            "python_ezdxf_oracle_ok": 0
+          },
+          "plan": {
+            "tasks": 5,
+            "sculta_2d_oracle_ok": 5,
+            "sculta_2d_dxf_ok": 0,
+            "sculta_2d_dxf_total": 0,
+            "sculta_2d_sidecar_ok": 5,
+            "raw_svg_oracle_ok": 5,
+            "d2_applicable": 0,
+            "d2_oracle_ok": 0,
+            "dot_applicable": 0,
+            "dot_oracle_ok": 0,
+            "python_ezdxf_applicable": 0,
+            "python_ezdxf_oracle_ok": 0
+          },
+          "cad2d": {
+            "tasks": 4,
+            "sculta_2d_oracle_ok": 4,
+            "sculta_2d_dxf_ok": 4,
+            "sculta_2d_dxf_total": 4,
+            "sculta_2d_sidecar_ok": 4,
+            "raw_svg_oracle_ok": 4,
+            "d2_applicable": 0,
+            "d2_oracle_ok": 0,
+            "dot_applicable": 0,
+            "dot_oracle_ok": 0,
+            "python_ezdxf_applicable": 4,
+            "python_ezdxf_oracle_ok": 4
+          },
+          "wire": {
+            "tasks": 4,
+            "sculta_2d_oracle_ok": 4,
+            "sculta_2d_dxf_ok": 0,
+            "sculta_2d_dxf_total": 0,
+            "sculta_2d_sidecar_ok": 4,
+            "raw_svg_oracle_ok": 4,
+            "d2_applicable": 4,
+            "d2_oracle_ok": 4,
+            "dot_applicable": 0,
+            "dot_oracle_ok": 0,
+            "python_ezdxf_applicable": 0,
+            "python_ezdxf_oracle_ok": 0
+          }
+        }
+      },
+      "per_pack": [
+        {
+          "pack": "figure",
+          "tasks": 6,
+          "sculta_2d_oracle_ok": 6,
+          "sculta_2d_dxf_ok": 0,
+          "sculta_2d_dxf_total": 0,
+          "sculta_2d_sidecar_ok": 6,
+          "sculta_warm_med_ms": 5.74,
+          "sculta_cold_med_ms": 13.49,
+          "sculta_mean_source_tokens": 329.5,
+          "raw_svg_oracle_ok": 6,
+          "d2_oracle_ok": 6,
+          "d2_applicable": 6,
+          "dot_oracle_ok": 6,
+          "dot_applicable": 6,
+          "python_ezdxf_oracle_ok": 0,
+          "python_ezdxf_applicable": 0
+        },
+        {
+          "pack": "arch",
+          "tasks": 6,
+          "sculta_2d_oracle_ok": 6,
+          "sculta_2d_dxf_ok": 0,
+          "sculta_2d_dxf_total": 0,
+          "sculta_2d_sidecar_ok": 6,
+          "sculta_warm_med_ms": 5.79,
+          "sculta_cold_med_ms": 14.06,
+          "sculta_mean_source_tokens": 396.8,
+          "raw_svg_oracle_ok": 6,
+          "d2_oracle_ok": 6,
+          "d2_applicable": 6,
+          "dot_oracle_ok": 6,
+          "dot_applicable": 6,
+          "python_ezdxf_oracle_ok": 0,
+          "python_ezdxf_applicable": 0
+        },
+        {
+          "pack": "plan",
+          "tasks": 5,
+          "sculta_2d_oracle_ok": 5,
+          "sculta_2d_dxf_ok": 0,
+          "sculta_2d_dxf_total": 0,
+          "sculta_2d_sidecar_ok": 5,
+          "sculta_warm_med_ms": 23.13,
+          "sculta_cold_med_ms": 32.56,
+          "sculta_mean_source_tokens": 477.2,
+          "raw_svg_oracle_ok": 5,
+          "d2_oracle_ok": 0,
+          "d2_applicable": 0,
+          "dot_oracle_ok": 0,
+          "dot_applicable": 0,
+          "python_ezdxf_oracle_ok": 0,
+          "python_ezdxf_applicable": 0
+        },
+        {
+          "pack": "cad2d",
+          "tasks": 4,
+          "sculta_2d_oracle_ok": 4,
+          "sculta_2d_dxf_ok": 4,
+          "sculta_2d_dxf_total": 4,
+          "sculta_2d_sidecar_ok": 4,
+          "sculta_warm_med_ms": 18.37,
+          "sculta_cold_med_ms": 26.72,
+          "sculta_mean_source_tokens": 292.8,
+          "raw_svg_oracle_ok": 4,
+          "d2_oracle_ok": 0,
+          "d2_applicable": 0,
+          "dot_oracle_ok": 0,
+          "dot_applicable": 0,
+          "python_ezdxf_oracle_ok": 4,
+          "python_ezdxf_applicable": 4
+        },
+        {
+          "pack": "wire",
+          "tasks": 4,
+          "sculta_2d_oracle_ok": 4,
+          "sculta_2d_dxf_ok": 0,
+          "sculta_2d_dxf_total": 0,
+          "sculta_2d_sidecar_ok": 4,
+          "sculta_warm_med_ms": 6.11,
+          "sculta_cold_med_ms": 15.87,
+          "sculta_mean_source_tokens": 369.8,
+          "raw_svg_oracle_ok": 4,
+          "d2_oracle_ok": 4,
+          "d2_applicable": 4,
+          "dot_oracle_ok": 0,
+          "dot_applicable": 0,
+          "python_ezdxf_oracle_ok": 0,
+          "python_ezdxf_applicable": 0
+        }
+      ]
+    },
+    "gate2_live_panel_deferral": {
+      "status": "PENDING \u2014 Quota-Gated",
+      "decision_id": "D-012",
+      "snapshot_utc": "2026-12-22T04:46:41Z",
+      "reason": "antigravity Gemini pool YELLOW (34% weekly left, -10.9% pace); 3P pool RED [EXHAUSTED]",
+      "runbook_url": "https://github.com/sculta-variants/sculta-bench/blob/main/GATE2_CERTIFICATION.md"
     },
     "gate1_live_panel_v1_0": {
       "suite": "gate1_doc_20",
@@ -2542,22 +3002,22 @@
     {
       "id": "sculta-2d",
       "name": "Sculta-2D",
-      "stage": "Stage 2 (Phases 2.1\u20132.2)",
-      "status": "Built \u00b7 Phase 2.2",
+      "stage": "Stage 2 (Phases 2.1\u20132.4)",
+      "status": "Built \u00b7 Systems PASS",
       "state": "active",
       "maturity": "built",
-      "in_progress_note": "Phases 2.1\u20132.2 are built and CI-tested today (figure pack, Hanan A* router, parallel bus bundling, Sugiyama layered seeder, rstar labeler; 205 tests). The remaining four domain packs (arch, plan, cad2d, wire) and DXF export follow in Phase 2.3, and independent Gate 2 external oracle benchmarks are planned for Phase 2.4.",
+      "in_progress_note": "Phases 2.1\u20132.4 systems gate PASS across all 5 packs (figure, arch, plan, cad2d, wire): 25/25 independent usvg/resvg SVG oracle, 4/4 ezdxf DXF oracle, 25/25 sidecars, 0.0% structural defects, and 6.10 ms warm p50. Live multi-provider Gate 2 agent panel is PENDING \u2014 Quota-Gated (D-012, 2026-12-22T04:46:41Z).",
       "role": "Clean technical diagrams, system maps, floor plans, 2D CAD, and wireframes",
       "replaces": "Guessing raw SVG coordinates, cramped Mermaid graphs, and fragile drawing scripts",
       "tier": "Tier 3 \u00b7 Short directional layout language",
-      "language_stack": "Pure-Rust 3-crate WASM-clean workspace (sculta-scene2d, sculta-route, sculta-2d): cosmic-text glyph sizing, kasuari QuickXplain solver, Hanan A* router, rstar labeler (figure pack shipped; 4 packs in Phase 2.3)",
-      "summary": "Lets an agent describe relationships (or opt into layout(\"layered\", dir=\"lr\") auto-arrangement) instead of guessing x/y numbers, then computes sized boxes, obstacle-avoiding bus-bundled arrows, and non-overlapping labels (205/205 default, 189/189 no-default, 15/15 release tests; 516 MCP tokens; 195 EBNF / 240 JSON grammar tokens; WASM_TREE_CLEAN).",
-      "how_it_works": "Models struggle with exact 2D coordinates because they cannot see text widths while writing code. The tool measures every label first with cosmic-text, seeds optional hierarchical ranks via Sugiyama, solves relative placement constraints with deterministic dyadic strengths and QuickXplain conflict reporting, routes orthogonal connectors around obstacles with parallel bus bundling (Hanan A*), places labels through an rstar multi-slot solver, and verifies collisions and contrast before export. Phase 2.2 ships the figure pack today; arch, plan, cad2d, and wire follow in Phase 2.3.",
+      "language_stack": "Pure-Rust 3-crate WASM-clean workspace (sculta-scene2d, sculta-route, sculta-2d): cosmic-text glyph sizing, kasuari QuickXplain solver, Hanan A* router, rstar labeler, 5 domain packs, R2010 AC1024 DXF writer",
+      "summary": "Lets an agent describe relationships (or opt into layout(\"layered\", dir=\"lr\") auto-arrangement) instead of guessing x/y numbers, then computes sized boxes, obstacle-avoiding bus-bundled arrows, and non-overlapping labels (339/339 default, 316/316 no-default, 9/9 release tests; 515 MCP tokens; 182 raw / 227 JSON grammar tokens; Gate 2 systems 25/25 SVG & 4/4 DXF at 6.10 ms warm p50; WASM_TREE_CLEAN).",
+      "how_it_works": "Models struggle with exact 2D coordinates because they cannot see text widths while writing code. The tool measures every label first with cosmic-text, seeds optional hierarchical ranks via Sugiyama, solves relative placement constraints with deterministic dyadic strengths and QuickXplain conflict reporting, routes orthogonal connectors around obstacles with parallel bus bundling (Hanan A*), places labels through an rstar multi-slot solver, and verifies collisions and contrast before export across all 5 packs.",
       "use_cases": [
-        "Technical diagrams (built \u2014 figure pack): state machines, layered DAGs, grouped signal paths, and callouts with clean labels.",
-        "System maps (Phase 2.3 \u2014 arch): cloud networks, trust zones, and queues checked for unencrypted crossings or single points of failure.",
-        "Floor plans (Phase 2.3 \u2014 plan): rooms, workshops, and server racks checked for door swings, walkway widths, and BFS egress.",
-        "2D CAD & wireframes (Phase 2.3 \u2014 cad2d/wire): flat machined brackets (R2010 ASCII DXF) and simple UI wireframes with large tap targets."
+        "Technical diagrams (figure pack): state machines, layered DAGs, grouped signal paths, and callouts with clean labels.",
+        "System maps (arch pack): cloud networks, trust zones, and queues checked for unencrypted crossings or single points of failure.",
+        "Floor plans (plan pack): rooms, workshops, and server racks checked for door swings, walkway widths, and BFS egress.",
+        "2D CAD & wireframes (cad2d/wire packs): flat machined brackets (R2010 ASCII DXF + import_proj() 3D bridge) and UI wireframes with large tap targets."
       ],
       "example_snippet": "pack(\"figure\")\nunits(\"px\")\ntheme(\"clean-light\")\nlayout(\"layered\", dir=\"lr\")\n\nclient = node(\"Client\", sublabel=\"Web / CLI\")\napi = box(\"API Gateway\", sublabel=\"REST + gRPC\")\nworker = box(\"Job Worker\", sublabel=\"async\")\ndb = box(\"Primary DB\", sublabel=\"pg17\")\n\narrow(client -> api, role=\"flow\", label=\"request\")\narrow(client -> api, role=\"flow\", label=\"telemetry\")\narrow(api -> worker, role=\"flow\", label=\"enqueue\")\narrow(api -> db, role=\"flow\", label=\"read\")\narrow(worker -> db, role=\"flow\", label=\"write\")",
       "killer_lints": [
@@ -2566,25 +3026,29 @@
         "Unconnected ports",
         "Line crossings",
         "WCAG contrast & parity",
-        "Blocked exits & open DXF (Phase 2.3)"
+        "Blocked exits & open DXF"
       ],
-      "handoffs": "Live Sculta-2D -> Sculta-Doc .sculta-meta.json handoff verified (0 errors, 0 warnings); exports SVG, PNG, and sidecars today. 3D sculta import_proj() and R2010 ASCII DXF export are planned for Phase 2.3.",
+      "handoffs": "Live Sculta-2D -> Sculta-Doc .sculta-meta.json handoff verified (6 assets + 2 negative controls in check-handoff CI); exports SVG, PNG, R2010 ASCII DXF, and sidecars, plus sandboxed import_proj() 3D bridge.",
       "amputations": [
         "No artistic or character illustration",
         "No .dwg, .ai, or .fig round-tripping",
         "No interactive drawing window"
       ],
-      "gate_threshold": "Under 5% layout defects across 25 test drawings, 3\u00d7 fewer retries than raw SVG, and under 50 ms per edit.",
+      "gate_threshold": "Systems gate PASS (0.0% defects across 25 tasks, 6.10 ms warm p50). Live agent panel (\u22653\u00d7 fewer retries vs raw SVG, beats d2 blind rubric) PENDING \u2014 Quota-Gated (D-012, 2026-12-22T04:46:41Z).",
       "repo_url": "https://github.com/sculta-variants/sculta-2d",
       "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/02-sculta-2d-brief.md",
       "extra_links": [
         {
-          "label": "Phase 2.1 Spec",
-          "url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/13-sculta-2d-phase21-spec.md"
+          "label": "Phase 2.3 Spec",
+          "url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/15-sculta-2d-phase23-spec.md"
         },
         {
-          "label": "Phase 2.2 Spec",
-          "url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/14-sculta-2d-phase22-spec.md"
+          "label": "Phase 2.4 Spec",
+          "url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/16-sculta-2d-phase24-spec.md"
+        },
+        {
+          "label": "Gate 2 Report",
+          "url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/17-gate2-benchmark-report.md"
         }
       ]
     },

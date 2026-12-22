@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>sculta-variants — Verified Decks, Briefs &amp; Drawings for AI Agents</title>
-  <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams (Phase 2.2), and planned media workflows. Sculta-Doc outputs are verified by independent external checks in Gate 1 benchmarks; Stage 2 Sculta-2D external oracle benchmarks are planned.">
+  <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams across 5 packs plus R2010 DXF, and planned media workflows. Gate 1 (Sculta-Doc) and Gate 2 systems (Sculta-2D: 25/25 SVG, 4/4 DXF, 6.10 ms p50) are verified by independent external oracles.">
   <meta property="og:title" content="sculta-variants — Decks, Briefs &amp; Drawings Checked Before Delivery">
-  <meta property="og:description" content="100% verified pass rate in the v1.5.4 27-run flagship canary (vs 67% Chrome), 2.5× fewer tokens per valid document, and 165× faster warm renders than headless Chrome.">
+  <meta property="og:description" content="Sculta-Doc: 100% pass in v1.5.4 flagship canary (165× faster warm render vs Chrome). Sculta-2D Gate 2 systems PASS: 25/25 SVG, 4/4 DXF, 0% defects, 6.10 ms warm p50.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sculta-variants.github.io/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -60,10 +60,10 @@
         <div class="hero-thesis">
           <h1>Decks, briefs &amp; drawings<br>checked before delivery.</h1>
           <p class="hero-lede">
-            Pure-Rust tools extending <code>sculta</code> beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams (Phase 2.2), and planned media workflows. AI agents use one compact 4-command loop that catches broken layouts in milliseconds and rolls back bad edits automatically; Sculta-Doc outputs are verified by independent external checkers in Gate 1 benchmarks (Stage 2 Sculta-2D external oracle benchmarks are planned).
+            Pure-Rust tools extending <code>sculta</code> beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams (5 domain packs + R2010 DXF), and planned media workflows. AI agents use one compact 4-command loop that catches broken layouts in milliseconds and rolls back bad edits automatically; outputs are verified by independent external checkers (Gate 1 Poppler/PPTX + Gate 2 <code>usvg</code>/<code>resvg</code> &amp; <code>ezdxf</code> systems PASS; live Stage 2 agent panel pending quota).
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#try-sculta">Try Sculta-Doc</a>
+            <a class="btn btn-primary" href="#try-sculta">Try Sculta-Doc / 2D</a>
             <a id="cta-benchmarks" class="btn btn-ghost" href="#benchmarks">See Real-World Results</a>
             <a class="btn btn-ghost" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Read White Paper</a>
           </div>
@@ -81,8 +81,8 @@
               <div class="hkpi-lbl">Faster warm render vs Chrome</div>
             </div>
             <div>
-              <div class="hkpi-val" data-kpi="mcp-tokens">595 tok</div>
-              <div class="hkpi-lbl">Sculta-Doc prompt size</div>
+              <div class="hkpi-val" data-kpi="gate2-sys">25/25</div>
+              <div class="hkpi-lbl" data-kpi-lbl="gate2-sys">Sculta-2D Gate 2 (6.1 ms p50)</div>
             </div>
           </div>
         </div>
@@ -95,7 +95,7 @@
 
           <svg class="tx-svg tx-svg-desktop" viewBox="0 0 600 252" role="img" aria-labelledby="tx-svg-title tx-svg-desc">
             <title id="tx-svg-title">4-command workflow with automatic rollback and independent verification</title>
-            <desc id="tx-svg-desc">Flow chart linking eval (compile + lint) to inspect (verify), tx (strict save) with automatic rollback on exit codes 1 or 3, and export (write + sidecar) producing the deliverable plus .sculta-meta.json. Independent external checkers verify Gate 1 Sculta-Doc benchmarks (Gate 2 Sculta-2D external oracle planned).</desc>
+            <desc id="tx-svg-desc">Flow chart linking eval (compile + lint) to inspect (verify), tx (strict save) with automatic rollback on exit codes 1 or 3, and export (write + sidecar) producing the deliverable plus .sculta-meta.json. Independent external checkers verify Gate 1 Sculta-Doc and Gate 2 Sculta-2D systems benchmarks (live Gate 2 agent panel pending quota).</desc>
             <defs>
               <marker id="arr-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.3"/>
@@ -168,7 +168,7 @@
 
           <svg class="tx-svg tx-svg-mobile" viewBox="0 0 360 302" role="img" aria-labelledby="tx-svg-m-title tx-svg-m-desc">
             <title id="tx-svg-m-title">4-command workflow (compact view)</title>
-            <desc id="tx-svg-m-desc">Two-row flow linking eval (compile + lint) to inspect (verify), then tx (strict save) with automatic rollback on exit 1 or 3, and export (write + sidecar) producing the deliverable plus .sculta-meta.json. Independent external checkers verify Gate 1 Sculta-Doc benchmarks (Gate 2 Sculta-2D external oracle planned).</desc>
+            <desc id="tx-svg-m-desc">Two-row flow linking eval (compile + lint) to inspect (verify), then tx (strict save) with automatic rollback on exit 1 or 3, and export (write + sidecar) producing the deliverable plus .sculta-meta.json. Independent external checkers verify Gate 1 Sculta-Doc and Gate 2 Sculta-2D systems benchmarks (live Gate 2 agent panel pending quota).</desc>
             <defs>
               <marker id="arr-m-cyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                 <path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#7dd3fc" stroke-width="1.4"/>
@@ -332,8 +332,8 @@
               </tr>
               <tr>
                 <td><a href="#waves">Stage 2</a></td>
-                <td><span class="stamp stamp-active">Built · Phase 2.2</span></td>
-                <td>2D kernel &amp; figure pack (Phase 2.2)</td>
+                <td><span class="stamp stamp-active">Systems PASS · Panel Pending</span></td>
+                <td>5 packs, DXF, Gate 2 sys PASS (25/25)</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 3</a></td>
@@ -351,7 +351,7 @@
         <aside class="title-block" aria-label="Suite engineering title block">
           <div class="tb-top">
             <span>Drawing Title Block</span>
-            <span id="tb-rev">REV 2.2</span>
+            <span id="tb-rev">REV 2.4</span>
           </div>
           <div class="tb-row">
             <div class="tb-cell">
@@ -360,17 +360,17 @@
             </div>
             <div class="tb-cell">
               <div class="tb-k">Active Stage</div>
-              <div class="tb-v active" id="tb-gate">STAGE 2.2</div>
+              <div class="tb-v active" id="tb-gate">STAGE 2.4</div>
             </div>
           </div>
           <div class="tb-row">
             <div class="tb-cell">
-              <div class="tb-k">Sculta-Doc PDF</div>
-              <div class="tb-v pass" id="tb-oracle">20 / 20</div>
+              <div class="tb-k">Gate 1 (Doc)</div>
+              <div class="tb-v pass" id="tb-oracle">20/20 · 595 TOK</div>
             </div>
             <div class="tb-cell">
-              <div class="tb-k">Sculta-Doc Prompt</div>
-              <div class="tb-v" id="tb-mcp">595 TOK</div>
+              <div class="tb-k">Gate 2 (2D Sys)</div>
+              <div class="tb-v pass" id="tb-mcp">25/25 · 4/4 DXF</div>
             </div>
           </div>
           <div class="tb-bottom">
@@ -379,7 +379,7 @@
             </p>
             <div class="tb-foot">
               <span>AGPL-3.0-ONLY</span>
-              <span id="tb-updated">SHEET 01 · 2026-12-21</span>
+              <span id="tb-updated">SHEET 01 · 2026-12-22</span>
             </div>
           </div>
         </aside>
@@ -403,10 +403,16 @@
 
         <div class="quickstart-band" id="try-sculta" aria-labelledby="try-heading">
           <div class="quickstart-head">
-            <h3 id="try-heading">Try Sculta-Doc Today</h3>
-            <p>Works from your terminal or attached to an AI agent (requires Rust 1.92+ or <code>nix develop</code>). Bundled open fonts and strict layout checks are built in.</p>
+            <div class="quickstart-head-top">
+              <h3 id="try-heading">Try Sculta-Doc &amp; Sculta-2D Today</h3>
+              <div class="filter-group quickstart-toggle" role="group" aria-label="Select quickstart tool">
+                <button class="filter-btn" type="button" data-qs-tool="doc" aria-pressed="true">Sculta-Doc</button>
+                <button class="filter-btn" type="button" data-qs-tool="2d" aria-pressed="false">Sculta-2D</button>
+              </div>
+            </div>
+            <p id="qs-subtitle">Works from your terminal or attached to an AI agent (requires Rust 1.92+ or <code>nix develop</code>). Bundled open fonts and strict layout checks are built in.</p>
           </div>
-          <div class="quickstart-grid">
+          <div class="quickstart-grid" id="qs-pane-doc">
             <div class="quickstart-pane">
               <div class="quickstart-pane-head">
                 <span>Run from the terminal</span>
@@ -436,6 +442,35 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
               <p class="quickstart-note">Adds <code>595</code> prompt tokens upfront; agents call <code>inspect(topic="recipes")</code> for starter examples on demand. Add <code>"--root", "/path/to/project"</code> (or <code>SCULTA_DOC_ROOT</code>) to allow local <code>#figure-ref</code> assets and <code>.typ</code> includes.</p>
             </div>
           </div>
+          <div class="quickstart-grid" id="qs-pane-2d" hidden>
+            <div class="quickstart-pane">
+              <div class="quickstart-pane-head">
+                <span>Run from the terminal</span>
+                <button class="copy-btn" type="button" data-copy-target="qs-2d-cli">Copy</button>
+              </div>
+              <pre class="code-inset quickstart-code"><code id="qs-2d-cli">git clone https://github.com/sculta-variants/sculta-2d.git
+cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features cli
+./target/release/sculta-2d inspect --topic pack:arch
+./target/release/sculta-2d eval ./diagram.pipe --root . --strict \
+  --out ./diagram.svg --out ./diagram.png</code></pre>
+              <p class="quickstart-note">Five built-in packs: <code>figure</code>, <code>arch</code>, <code>plan</code>, <code>cad2d</code> (add <code>--out ./part.dxf</code> for R2010 <code>AC1024</code>), and <code>wire</code>. Exit <code>0</code> writes the deliverable plus <code>.sculta-meta.json</code>; exit <code>3</code> rolls back strict lint failures.</p>
+            </div>
+            <div class="quickstart-pane">
+              <div class="quickstart-pane-head">
+                <span>Connect to an AI agent (MCP)</span>
+                <button class="copy-btn" type="button" data-copy-target="qs-2d-mcp">Copy</button>
+              </div>
+              <pre class="code-inset quickstart-code"><code id="qs-2d-mcp">{
+  "mcpServers": {
+    "sculta-2d": {
+      "command": "/path/to/sculta-2d/target/release/sculta-2d",
+      "args": ["mcp", "--stdio", "--root", "/path/to/project"]
+    }
+  }
+}</code></pre>
+              <p class="quickstart-note">Adds <code>515</code> prompt tokens upfront; agents pull the <code>182</code>-token raw grammar (<code>227</code> JSON tokens) or any of 11 pack-scoped guides lazily via <code>inspect(topic="pack:cad2d")</code>. Exports embed cleanly into <code>Sculta-Doc</code> via <code>.sculta-meta.json</code>.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -446,16 +481,17 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <div class="section-head">
           <div class="section-title-group">
             <h2 id="bench-heading">Real-World Speed, Accuracy &amp; Quality</h2>
-            <span class="sheet-tag">SHEET 02 · REV 1.6</span>
+            <span class="sheet-tag">SHEET 02 · REV 2.4</span>
           </div>
           <p class="section-note">
-            Every bar starts at zero with clear units and run counts. External PDF and PowerPoint checkers score every deliverable; tools never grade themselves. Full report: <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/BATCHED_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Batched Certification Runbook</a> · <a href="./data/status.json">Snapshot JSON</a>.
+            Every bar starts at zero with clear units and run counts. External PDF, PowerPoint, SVG, and DXF checkers score every deliverable; tools never grade themselves. Reports: <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a> · <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/17-gate2-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 2 Report</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/GATE2_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Gate 2 Runbook</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/BATCHED_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Gate 1 Runbook</a> · <a href="./data/status.json">Snapshot JSON</a>.
           </p>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Benchmark comparison views">
-          <button class="tab-btn" type="button" role="tab" id="tab-panel" aria-selected="true" aria-controls="panel-live">Real-World Agent Runs</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-systems" aria-selected="false" aria-controls="panel-systems">Render Speed &amp; Memory (n = 20)</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-panel" aria-selected="true" aria-controls="panel-live">Sculta-Doc Live Runs</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-systems" aria-selected="false" aria-controls="panel-systems">Sculta-Doc Systems (n = 20)</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-gate2" aria-selected="false" aria-controls="panel-gate2">Sculta-2D Gate 2 (n = 25)</button>
           <button class="tab-btn" type="button" role="tab" id="tab-anchor" aria-selected="false" aria-controls="panel-anchor">Original 3D Anchor</button>
           <button class="tab-btn" type="button" role="tab" id="tab-protocol" aria-selected="false" aria-controls="panel-protocol">Architecture &amp; Exit Codes</button>
         </div>
@@ -515,6 +551,33 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
           </div>
           <p class="axis-note" id="systems-env-note" style="margin-top:12px;border-top:none;padding-top:0;">
             Measured on macOS arm64 · 5 warm runs and 3 baseline runs per task. Source: <code>sculta-bench/results/gate1_doc_20_report.json</code>.
+          </p>
+        </div>
+
+        <div id="panel-gate2" class="tab-panel" role="tabpanel" aria-labelledby="tab-gate2" hidden>
+          <div id="gate2-verdict-slot"></div>
+          <div class="plates-2col" id="gate2-plates"></div>
+          <h3 class="spec-block-title">Per-Pack Independent Oracle Breakdown (n = 25)</h3>
+          <div class="table-scroll-hint" aria-hidden="true">Scroll table horizontally for all columns →</div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pack</th>
+                  <th class="num">Tasks</th>
+                  <th class="num">Sculta-2D Warm p50</th>
+                  <th class="num">Sculta-2D Cold p50</th>
+                  <th class="num">Mean Source Tok</th>
+                  <th class="num">SVG / Sidecar</th>
+                  <th class="num">DXF (ezdxf)</th>
+                  <th class="num">Baselines (Raw / D2 / DOT / ezdxf)</th>
+                </tr>
+              </thead>
+              <tbody id="gate2-pack-tbody"></tbody>
+            </table>
+          </div>
+          <p class="axis-note" id="gate2-env-note" style="margin-top:12px;border-top:none;padding-top:0;">
+            Loading Gate 2 benchmark environment details…
           </p>
         </div>
 
@@ -603,7 +666,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <div class="section-head">
           <div class="section-title-group">
             <h2 id="waves-heading">Roadmap &amp; Build Status</h2>
-            <span class="sheet-tag">SHEET 03 · REV 2.2</span>
+            <span class="sheet-tag">SHEET 03 · REV 2.4</span>
           </div>
           <p class="section-note">
             New stages start only after the current stage clears its independent test gate. Select any module chip to jump to its details and plain-language explanation.
@@ -622,7 +685,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
             <span class="sheet-tag">SHEET 04 · 3 BUILT (1 ACTIVE) · 8 NOTIONAL</span>
           </div>
           <p class="section-note">
-            Every module shares the same 4-command blueprint. Three have working Rust code today (<code>sculta-core</code>, <code>Sculta-Doc</code>, and Stage 2 Phase 2.2 <code>Sculta-2D</code>); eight are notional designs written up before committing engineering time. Open any entry to read how it works, or how we expect it to work.
+            Every module shares the same 4-command blueprint. Three have working Rust code today (<code>sculta-core</code>, <code>Sculta-Doc</code>, and Stage 2 <code>Sculta-2D</code> with 5 packs, DXF, and Gate 2 systems PASS); eight are notional designs written up before committing engineering time. Open any entry to read how it works, or how we expect it to work.
           </p>
         </div>
 
@@ -797,9 +860,10 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/00-suite-charter.md" target="_blank" rel="noopener noreferrer">Suite Charter</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/04-benchmark-methodology.md" target="_blank" rel="noopener noreferrer">Test Methodology</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a>
+        <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/17-gate2-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 2 Report</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Research White Paper</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">Language Map</a>
-        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-21</span>
+        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-22</span>
       </div>
     </div>
   </footer>
