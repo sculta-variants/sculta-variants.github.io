@@ -20,7 +20,7 @@ const FALLBACK_FLOW = {
     body: "Syntax errors (exit 1) and failed layout checks (exit 3) restore the last working draft automatically so broken edits never persist."
   },
   oracle: {
-    title: "Independent Check · No Self-Grading",
+    title: "External Verification · No Self-Grading",
     body: "Benchmarks verify every deliverable with external tools (Poppler PDF checks, PowerPoint structure checks, usvg/resvg SVG checks, ezdxf DXF audits, and planned kicad-cli), never the tool's own checker."
   }
 };
@@ -247,19 +247,33 @@ function initFlowChart(protocol) {
 }
 
 function initCopyButtons() {
+  const statusEl = document.getElementById("copy-status");
   document.querySelectorAll(".copy-btn[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const target = document.getElementById(btn.dataset.copyTarget);
       if (!target) return;
       try {
         await navigator.clipboard.writeText(target.textContent || "");
-        const prev = btn.textContent;
         btn.textContent = "Copied";
+        if (statusEl) statusEl.textContent = "Copied snippet to clipboard.";
         window.setTimeout(() => {
-          btn.textContent = prev;
+          btn.textContent = "Copy";
         }, 1600);
       } catch {
-        btn.textContent = "Select text";
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const sel = window.getSelection();
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        btn.textContent = "Press Ctrl/Cmd+C";
+        if (statusEl) {
+          statusEl.textContent = "Clipboard blocked — snippet selected; press Ctrl+C or Cmd+C to copy.";
+        }
+        window.setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 2400);
       }
     });
   });
@@ -329,21 +343,26 @@ function activeLivePanel(data) {
   if (b.gate1_live_panel_v1_5 && b.gate1_live_panel_v1_5.tools) {
     return {
       panel: b.gate1_live_panel_v1_5,
-      label: "v1.5 full panel",
-      sourceFile: "gate1_panel_v1_5_summary.json"
+      label: b.gate1_live_panel_v1_5_label || "v1.5 full panel",
+      sourceFile: b.gate1_live_panel_v1_5_source || "gate1_panel_v1_5_summary.json",
+      reuseNote: b.gate1_live_panel_v1_5_reuse_note || ""
     };
   }
   if (b.gate1_live_panel_v1_5_canary && b.gate1_live_panel_v1_5_canary.tools) {
     return {
       panel: b.gate1_live_panel_v1_5_canary,
       label: b.gate1_live_panel_v1_5_canary_label || "v1.5.0 canary",
-      sourceFile: b.gate1_live_panel_v1_5_canary_source || "gate1_panel_v1_5_canary_summary.json"
+      sourceFile: b.gate1_live_panel_v1_5_canary_source || "gate1_panel_v1_5_canary_summary.json",
+      reuseNote:
+        b.gate1_live_panel_v1_5_canary_reuse_note ||
+        "18 Headless Chrome and python-pptx runs reused from locked v1.5.1 flagship baselines"
     };
   }
   return {
     panel: b.gate1_live_panel_v1_0,
     label: "v1.0 baseline",
-    sourceFile: "gate1_panel_summary.json"
+    sourceFile: "gate1_panel_summary.json",
+    reuseNote: ""
   };
 }
 
@@ -402,7 +421,7 @@ function hydrateHeroAndOpening(data) {
         tone: "pass"
       },
       {
-        label: "Headless Chrome HTML (pass)",
+        label: "Headless Chrome (pass)",
         value: chLive.pass_rate_pct,
         display: `${fmt(chLive.pass_rate_pct, 1)}% · ${chLive.verified_passes}/${chLive.runs}`,
         tone: "muted"
@@ -435,16 +454,15 @@ function hydrateHeroAndOpening(data) {
 
   const agentNote = document.getElementById("opening-agent-note");
   if (agentNote) {
-    const isCanary = livePick.sourceFile !== "gate1_panel_summary.json" && livePick.sourceFile.includes("canary");
-    const reuseNote = isCanary ? " (18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines)" : "";
+    const reuseNote = livePick.reuseNote ? ` ${livePick.reuseNote}.` : "";
     const isOgLive =
       live.blind_gate_basis === "mean_oracle_gated_blind_score" &&
       Number.isFinite(scLive.mean_oracle_gated_blind_score) &&
       Number.isFinite(chLive.mean_oracle_gated_blind_score);
     const visualNote = isOgLive
-      ? `${fmt(scLive.mean_oracle_gated_blind_score, 2)}/5 oracle-gated visual (vs ${fmt(chLive.mean_oracle_gated_blind_score, 2)} Chrome; raw ${fmt(scLive.mean_blind_score, 2)} vs ${fmt(chLive.mean_blind_score, 2)})`
-      : `${fmt(scLive.mean_blind_score, 2)}/5 visual score (vs ${fmt(chLive.mean_blind_score, 2)} Chrome)`;
-    agentNote.textContent = `Across Claude, Codex, and Antigravity: ${fmtInt(scLive.tokens_per_passing_artifact)} tokens per valid doc (vs ${fmtInt(chLive.tokens_per_passing_artifact)} Chrome) and ${visualNote}. Render speed: ${fmt(scDoc.warm_p50_ms, 2)} ms vs ${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms (${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×).${reuseNote} Source: ${livePick.sourceFile}.`;
+      ? `${fmt(scLive.mean_oracle_gated_blind_score, 2)}/5 visual with failure penalty (vs ${fmt(chLive.mean_oracle_gated_blind_score, 2)} Headless Chrome; raw ${fmt(scLive.mean_blind_score, 2)} vs ${fmt(chLive.mean_blind_score, 2)})`
+      : `${fmt(scLive.mean_blind_score, 2)}/5 visual score (vs ${fmt(chLive.mean_blind_score, 2)} Headless Chrome)`;
+    agentNote.textContent = `Across Claude, Codex, and Antigravity: ${fmtInt(scLive.tokens_per_passing_artifact)} tokens per valid doc (vs ${fmtInt(chLive.tokens_per_passing_artifact)} Headless Chrome) and ${visualNote}. Render speed: ${fmt(scDoc.warm_p50_ms, 2)} ms vs ${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms (${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×).${reuseNote} Source: ${livePick.sourceFile}.`;
   }
 
   const tbOracle = document.getElementById("tb-oracle");
@@ -561,7 +579,7 @@ function hydrateSpecimens(data) {
     const inspectBtn = el("button", {
       class: "specimen-action",
       type: "button",
-      text: "Inspect full proof ↗"
+      text: "View full size"
     });
     inspectBtn.addEventListener("click", () => openModal(item));
 
@@ -630,11 +648,10 @@ function hydrateLivePanelTab(data) {
         totalRuns: fastTotal,
         isV1: false,
         isFast: true,
-        reuseNote: " (18 Chrome/PPTX runs reused from locked v1.5.2 fast baselines)",
+        reuseNote: ` (${data.benchmarks.gate1_live_panel_v1_5_fast_canary_reuse_note || "18 Headless Chrome and python-pptx runs reused from locked v1.5.2 fast baselines"})`,
         judgeNote: "1 fast judge/run — compare visual scores within tier."
       };
     } else {
-      const isLatestCanary = latestPick.sourceFile !== "gate1_panel_summary.json" && latestPick.sourceFile.includes("canary");
       pick = {
         panel: latestPick.panel,
         label: latestPick.label,
@@ -642,7 +659,7 @@ function hydrateLivePanelTab(data) {
         totalRuns: latestTotal,
         isV1: latestPick.sourceFile === "gate1_panel_summary.json",
         isFast: false,
-        reuseNote: isLatestCanary ? " (18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines)" : "",
+        reuseNote: latestPick.reuseNote ? ` (${latestPick.reuseNote})` : "",
         judgeNote: "2 flagship judges/run."
       };
     }
@@ -667,15 +684,15 @@ function hydrateLivePanelTab(data) {
         ? px.tokens_per_passing_artifact / sc.tokens_per_passing_artifact
         : null;
       const headline = hasOracleGated
-        ? `${pick.label} (${pick.totalRuns} runs): ${fmt(sc.pass_rate_pct, 1)}% verified pass · ${fmt(sc.mean_oracle_gated_blind_score, 2)}/5 oracle-gated visual`
+        ? `${pick.label} (${pick.totalRuns} runs): ${fmt(sc.pass_rate_pct, 1)}% verified pass · ${fmt(sc.mean_oracle_gated_blind_score, 2)}/5 visual (checked runs)`
         : `${pick.label} (${pick.totalRuns} runs): ${fmt(sc.pass_rate_pct, 1)}% verified pass · ${fmt(sc.mean_blind_score, 2)}/5 visual`;
       const bodyText = pick.isV1
-        ? `Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% of independent PDF checks (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) and used ${fmt(ratioTok, 1)}× fewer tokens per valid document than Chrome (${fmt(ratioPptx, 1)}× vs python-pptx). Fix retries (${fmt(sc.mean_repair_turns, 2)}) and visual score (${fmt(sc.mean_blind_score, 2)} vs Chrome ${fmt(ch.mean_blind_score, 2)}) kept the gate at ${status}.`
+        ? `Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% of independent PDF checks (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) and used ${fmt(ratioTok, 1)}× fewer tokens per valid document than Headless Chrome (${fmt(ratioPptx, 1)}× vs python-pptx). Fix retries (${fmt(sc.mean_repair_turns, 2)}) and visual score (${fmt(sc.mean_blind_score, 2)} vs Headless Chrome ${fmt(ch.mean_blind_score, 2)}) kept the gate at ${status}.`
         : pick.isFast
-          ? `Fast-tier models matched flagship reliability (${fmt(sc.pass_rate_pct, 1)}% pass, ${timeoutText(sc.timed_out_runs)}) at $${fmt(sc.cost_per_passing_artifact_usd, 4)} per valid doc. Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`
+          ? `Fast-tier models matched flagship reliability (${fmt(sc.pass_rate_pct, 1)}% pass, ${timeoutText(sc.timed_out_runs)}) at $${fmt(sc.cost_per_passing_artifact_usd, 4)} per valid doc. Compared to Headless Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`
           : hasOracleGated
-            ? `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 raw in v1.0. ` : ""}Oracle-gated visual (v2 Gate 1 scoring: 0 credit on oracle fail/timeout) scored ${fmt(sc.mean_oracle_gated_blind_score, 2)}/5 vs ${fmt(ch.mean_oracle_gated_blind_score, 2)}/5 Chrome (raw unconditional ${fmt(sc.mean_blind_score, 2)}/5 vs ${fmt(ch.mean_blind_score, 2)}/5). Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) vs Chrome ${fmt(ch.pass_rate_pct, 1)}%, used ${fmt(ratioTok, 2)}× fewer tokens per valid document, and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`
-            : `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 in v1.0. ` : ""}Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`;
+            ? `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 raw in v1.0. ` : ""}Visual quality with failure penalty (v2 Gate 1: failed or timed-out runs score 0) reached ${fmt(sc.mean_oracle_gated_blind_score, 2)}/5 vs ${fmt(ch.mean_oracle_gated_blind_score, 2)}/5 Headless Chrome (raw across all runs: ${fmt(sc.mean_blind_score, 2)}/5 vs ${fmt(ch.mean_blind_score, 2)}/5). Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) vs Headless Chrome ${fmt(ch.pass_rate_pct, 1)}%, used ${fmt(ratioTok, 2)}× fewer tokens per valid document, and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`
+            : `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 in v1.0. ` : ""}Compared to Headless Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`;
       verdictSlot.appendChild(
         el("div", { class: status === "GO" ? "bench-callout" : "bench-callout iterate" }, [
           el("div", {}, [
@@ -696,11 +713,11 @@ function hydrateLivePanelTab(data) {
           `${pick.label} · ${sc.runs} runs per tool · higher is better`,
           [
             { label: `Sculta-Doc (${timeoutText(sc.timed_out_runs)})`, value: sc.pass_rate_pct, display: `${fmt(sc.pass_rate_pct, 1)}% (${sc.verified_passes}/${sc.runs})`, tone: "pass" },
-            { label: `Chrome HTML (${timeoutText(ch.timed_out_runs)})`, value: ch.pass_rate_pct, display: `${fmt(ch.pass_rate_pct, 1)}% (${ch.verified_passes}/${ch.runs})`, tone: "muted" },
+            { label: `Headless Chrome (${timeoutText(ch.timed_out_runs)})`, value: ch.pass_rate_pct, display: `${fmt(ch.pass_rate_pct, 1)}% (${ch.verified_passes}/${ch.runs})`, tone: "muted" },
             { label: `python-pptx (${timeoutText(px.timed_out_runs)})`, value: px.pass_rate_pct, display: `${fmt(px.pass_rate_pct, 1)}% (${px.verified_passes}/${px.runs})`, tone: "iterate" }
           ],
           100,
-          `Independent PDF and PowerPoint checks across Claude, Codex, and Antigravity. Source: ${pick.sourceFile} (committed snapshot in data/status.json).`,
+          `Independent PDF and PowerPoint checks across Claude, Codex, and Antigravity. Source: ${pick.sourceFile} (bundled in data/status.json).`,
           "100%"
         )
       );
@@ -712,11 +729,11 @@ function hydrateLivePanelTab(data) {
           "includes failed attempts · lower is cheaper",
           [
             { label: "Sculta-Doc", value: sc.tokens_per_passing_artifact, display: `${fmtInt(sc.tokens_per_passing_artifact)} tok`, tone: "pass" },
-            { label: "Chrome HTML", value: ch.tokens_per_passing_artifact, display: `${fmtInt(ch.tokens_per_passing_artifact)} tok`, tone: "muted" },
+            { label: "Headless Chrome", value: ch.tokens_per_passing_artifact, display: `${fmtInt(ch.tokens_per_passing_artifact)} tok`, tone: "muted" },
             { label: "python-pptx", value: px.tokens_per_passing_artifact, display: `${fmtInt(px.tokens_per_passing_artifact)} tok`, tone: "iterate" }
           ],
           maxTok,
-          `Counts tokens wasted on failed and timed-out runs too. Source: ${pick.sourceFile} (committed snapshot in data/status.json).`,
+          `Counts tokens wasted on failed and timed-out runs too. Source: ${pick.sourceFile} (bundled in data/status.json).`,
           `${fmtInt(maxTok)} tok`
         )
       );
@@ -728,11 +745,11 @@ function hydrateLivePanelTab(data) {
           "API-equivalent · lower is cheaper",
           [
             { label: "Sculta-Doc", value: sc.cost_per_passing_artifact_usd, display: `$${fmt(sc.cost_per_passing_artifact_usd, 2)}`, tone: "pass" },
-            { label: "Chrome HTML", value: ch.cost_per_passing_artifact_usd, display: `$${fmt(ch.cost_per_passing_artifact_usd, 2)}`, tone: "muted" },
+            { label: "Headless Chrome", value: ch.cost_per_passing_artifact_usd, display: `$${fmt(ch.cost_per_passing_artifact_usd, 2)}`, tone: "muted" },
             { label: "python-pptx", value: px.cost_per_passing_artifact_usd, display: `$${fmt(px.cost_per_passing_artifact_usd, 2)}`, tone: "iterate" }
           ],
           maxCost,
-          `Real cost to finish one deliverable that passes independent checks. Source: ${pick.sourceFile} (committed snapshot in data/status.json).`,
+          `Real cost to finish one deliverable that passes independent checks. Source: ${pick.sourceFile} (bundled in data/status.json).`,
           `$${fmt(maxCost, 2)}`
         )
       );
@@ -740,15 +757,15 @@ function hydrateLivePanelTab(data) {
       plates.appendChild(
         hasOracleGated
           ? buildBarPlate(
-              "Oracle-Gated Visual Quality (0–5)",
-              "v2 Gate 1 scoring · 0 credit on oracle fail/timeout",
+              "Visual Quality — Checked Runs (0–5)",
+              "failed or timed-out runs score 0 (v2 oracle-gated)",
               [
                 { label: `Sculta-Doc (${pick.label})`, value: sc.mean_oracle_gated_blind_score, display: `${fmt(sc.mean_oracle_gated_blind_score, 2)} / 5.00`, tone: "pass" },
-                { label: "Chrome HTML", value: ch.mean_oracle_gated_blind_score, display: `${fmt(ch.mean_oracle_gated_blind_score, 2)} / 5.00`, tone: "muted" },
+                { label: "Headless Chrome", value: ch.mean_oracle_gated_blind_score, display: `${fmt(ch.mean_oracle_gated_blind_score, 2)} / 5.00`, tone: "muted" },
                 { label: "python-pptx", value: px.mean_oracle_gated_blind_score, display: `${fmt(px.mean_oracle_gated_blind_score, 2)} / 5.00`, tone: "iterate" }
               ],
               5,
-              `0 credit on oracle fail/timeout; raw unconditional means: Sculta-Doc ${fmt(sc.mean_blind_score, 2)}, Chrome ${fmt(ch.mean_blind_score, 2)}, python-pptx ${fmt(px.mean_blind_score, 2)}. ${pick.judgeNote} Source: ${pick.sourceFile}.`,
+              `Failed or timed-out runs score 0. Raw averages across all runs: Sculta-Doc ${fmt(sc.mean_blind_score, 2)}, Headless Chrome ${fmt(ch.mean_blind_score, 2)}, python-pptx ${fmt(px.mean_blind_score, 2)}. ${pick.judgeNote} Source: ${pick.sourceFile}.`,
               "5.00"
             )
           : buildBarPlate(
@@ -756,7 +773,7 @@ function hydrateLivePanelTab(data) {
               `${pick.isFast ? "1 fast judge/run · within-tier only" : "2 flagship judges/run · higher is better"}`,
               [
                 { label: `Sculta-Doc (${pick.label})`, value: sc.mean_blind_score, display: `${fmt(sc.mean_blind_score, 2)} / 5.00`, tone: "pass" },
-                { label: "Chrome HTML", value: ch.mean_blind_score, display: `${fmt(ch.mean_blind_score, 2)} / 5.00`, tone: "muted" },
+                { label: "Headless Chrome", value: ch.mean_blind_score, display: `${fmt(ch.mean_blind_score, 2)} / 5.00`, tone: "muted" },
                 { label: "python-pptx", value: px.mean_blind_score, display: `${fmt(px.mean_blind_score, 2)} / 5.00`, tone: "iterate" }
               ],
               5,
@@ -772,9 +789,9 @@ function hydrateLivePanelTab(data) {
     const tableNote = document.getElementById("live-table-note");
     if (tableNote) {
       const ogTableNote = hasOracleGated
-        ? " Visual Score shows v2 oracle-gated mean (raw unconditional mean in parentheses)."
+        ? " Visual Score shows checked-run average where failed/timed-out runs score 0 (raw average in parentheses)."
         : "";
-      tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity.${pick.reuseNote} ${pick.judgeNote}${ogTableNote} Source: local gitignored sculta-bench/results/${pick.sourceFile}, committed here in data/status.json.`;
+      tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity.${pick.reuseNote} ${pick.judgeNote}${ogTableNote} Source: ${pick.sourceFile} (bundled in data/status.json).`;
     }
 
     const tbody = document.getElementById("live-provider-tbody");
@@ -787,7 +804,7 @@ function hydrateLivePanelTab(data) {
       ];
       const tools = [
         ["sculta-doc", "Sculta-Doc"],
-        ["chrome-html", "Chrome HTML"],
+        ["chrome-html", "Headless Chrome"],
         ["python-pptx", "python-pptx"]
       ];
       for (const [pk, pLabel] of providers) {
@@ -917,7 +934,7 @@ function hydrateSlopegraph(data) {
   const verMatch = String(latestPick.label || "").match(/v\d+(?:\.\d+)*/i);
   const endTag = verMatch ? verMatch[0] : "latest";
   const headingLabel = latestPick.label
-    ? latestPick.label.replace(/\b\w/g, (m) => m.toUpperCase()).replace(/^V(\d)/, "v$1")
+    ? latestPick.label.replace(/\b[a-z]/g, (m) => m.toUpperCase()).replace(/\bV(\d)/g, "v$1")
     : "Latest";
 
   const metrics = [
@@ -965,7 +982,7 @@ function hydrateSlopegraph(data) {
     {
       key: "mean_blind_score",
       title: "Raw Visual (/5)",
-      direction: "higher is better",
+      direction: "all runs, no failure penalty · higher is better",
       higherBetter: true,
       fmtVal: (v) => fmt(v, 2),
       deltaStr: formatSignedDelta(Number(ltSc.mean_blind_score) - Number(v1Sc.mean_blind_score), 2, "", false),
@@ -989,7 +1006,7 @@ function hydrateSlopegraph(data) {
         ]),
         el("span", { class: "slope-leg-item" }, [
           el("span", { class: "slope-swatch ref", "aria-hidden": "true" }),
-          "Chrome HTML (muted reference)"
+          "Headless Chrome (muted reference)"
         ])
       ])
     ])
@@ -1105,10 +1122,14 @@ function hydrateSlopegraph(data) {
   }
 
   section.appendChild(grid);
+  const ogSlopeNote =
+    latest.blind_gate_basis === "mean_oracle_gated_blind_score"
+      ? " Visual panel compares raw blind scores across all runs (including failed Headless Chrome runs) because v1.0 predated failure-penalized v2 scoring."
+      : "";
   section.appendChild(
     el("p", {
       class: "axis-note slopegraph-note",
-      text: `Sculta-Doc delta shown beside each title. Each metric shares one vertical axis across v1.0 and ${endTag} (scales differ across panels; Chrome HTML is plotted as a muted dashed reference). Source: gate1_panel_summary.json → ${latestPick.sourceFile}.`
+      text: `Sculta-Doc delta shown beside each title. Each metric shares one vertical axis across v1.0 and ${endTag} (scales differ across panels; Headless Chrome is plotted as a muted dashed reference).${ogSlopeNote} Source: gate1_panel_summary.json → ${latestPick.sourceFile}.`
     })
   );
   slot.appendChild(section);
@@ -1138,7 +1159,7 @@ function hydrateSystemsTab(data) {
         `n = ${sys.tasks_total} · lower is faster`,
         [
           {
-            label: "Sculta-Doc (staying open)",
+            label: "Sculta-Doc (warm server)",
             value: s.warm_p50_ms,
             spread: { high: s.warm_p95_ms },
             display: `${fmt(s.warm_p50_ms, 2)} ms (p95 ${fmt(s.warm_p95_ms, 2)})`,
@@ -1159,14 +1180,14 @@ function hydrateSystemsTab(data) {
             tone: "iterate"
           },
           {
-            label: "Chrome (PDF only)",
+            label: "Headless Chrome (PDF only)",
             value: c.pdf_p50_ms,
             spread: { high: c.pdf_p95_ms },
             display: `${fmt(c.pdf_p50_ms, 2)} ms (p95 ${fmt(c.pdf_p95_ms, 2)})`,
             tone: "muted"
           },
           {
-            label: "Chrome (PDF + preview)",
+            label: "Headless Chrome (PDF + preview)",
             value: c.pdf_plus_png_p50_ms,
             spread: { high: c.pdf_plus_png_p95_ms },
             display: `${fmt(c.pdf_plus_png_p50_ms, 2)} ms (p95 ${fmt(c.pdf_plus_png_p95_ms, 2)})`,
@@ -1174,7 +1195,7 @@ function hydrateSystemsTab(data) {
           }
         ],
         maxRenderMs,
-        `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 1)}× faster than Chrome PDF+PNG; ${fmt(sys.ratios.warm_speedup_vs_python_pptx, 1)}× faster than python-pptx. Whiskers show p95. Source: gate1_doc_20_report.json.`,
+        `${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 1)}× faster than Headless Chrome PDF+PNG; ${fmt(sys.ratios.warm_speedup_vs_python_pptx, 1)}× faster than python-pptx. Whiskers show p95. Source: gate1_doc_20_report.json.`,
         `${fmt(maxRenderMs, 2)} ms`
       )
     );
@@ -1185,7 +1206,7 @@ function hydrateSystemsTab(data) {
         `n = ${sys.tasks_total} · shorter is easier for agents`,
         [
           { label: "Sculta-Doc (@sculta/doc)", value: s.mean_source_tokens, display: `${fmt(s.mean_source_tokens, 1)} tok`, tone: "pass" },
-          { label: "Chrome HTML + CSS", value: c.mean_source_tokens, display: `${fmt(c.mean_source_tokens, 1)} tok`, tone: "muted" },
+          { label: "Headless Chrome (HTML + CSS)", value: c.mean_source_tokens, display: `${fmt(c.mean_source_tokens, 1)} tok`, tone: "muted" },
           { label: "python-pptx script", value: p.mean_source_tokens, display: `${fmt(p.mean_source_tokens, 1)} tok`, tone: "iterate" }
         ],
         p.mean_source_tokens,
@@ -1213,7 +1234,7 @@ function hydrateSystemsTab(data) {
             tone: "pass"
           },
           {
-            label: "Chrome headless",
+            label: "Headless Chrome",
             value: c.median_peak_rss_mb,
             spread: { high: c.max_peak_rss_mb },
             display: `${fmt(c.median_peak_rss_mb, 1)} MB (max ${fmt(c.max_peak_rss_mb, 1)})`,
@@ -1228,7 +1249,7 @@ function hydrateSystemsTab(data) {
           }
         ],
         maxRssMb,
-        `Highest memory seen: Sculta-Doc ${fmt(s.max_peak_rss_mb, 1)} MB vs Chrome ${fmt(c.max_peak_rss_mb, 1)} MB. Whiskers show peak max. Source: gate1_doc_20_report.json.`,
+        `Highest memory seen: Sculta-Doc ${fmt(s.max_peak_rss_mb, 1)} MB vs Headless Chrome ${fmt(c.max_peak_rss_mb, 1)} MB. Whiskers show peak max. Source: gate1_doc_20_report.json.`,
         `${fmt(maxRssMb, 1)} MB`
       )
     );
@@ -1308,7 +1329,7 @@ function hydrateGate2Tab(data) {
   const g2 = b.gate2_systems;
   const deferral = (g2 && g2.live_agent_panel_deferral) || b.gate2_live_panel_deferral || {};
   const deferralStatus = deferral.status || "PENDING — Quota-Gated";
-  const deferralMeta = [deferral.decision_id, deferral.snapshot_utc].filter(Boolean).join(", ");
+  const deferralDisplay = deferral.display_note || deferralStatus;
 
   if (!g2 || !g2.summary || !g2.summary.sculta_2d) {
     if (verdictSlot) {
@@ -1318,7 +1339,7 @@ function hydrateGate2Tab(data) {
           el("div", {}, [
             el("h3", { text: "Gate 2 Systems Benchmark: Report unavailable" }),
             el("p", {
-              text: `No validated gate2_2d_25_report.json snapshot is bundled in this build. Live multi-provider agent panel is ${deferralStatus}${deferralMeta ? ` (${deferralMeta})` : ""}.`
+              text: `No validated gate2_2d_25_report.json snapshot is bundled in this build. Live multi-provider agent panel is pending (${deferralDisplay}).`
             })
           ]),
           el("div", { class: "callout-stamps" }, [
@@ -1351,7 +1372,7 @@ function hydrateGate2Tab(data) {
     const calloutCls = status === "PASS" ? "bench-callout pass" : (status === "FAIL" ? "bench-callout iterate" : "bench-callout active");
     const sysStampCls = status === "PASS" ? "stamp stamp-pass" : (status === "FAIL" ? "stamp stamp-iterate" : "stamp stamp-active");
     const pNode = el("p", {}, [
-      `${oraclePassed}/${total} independent usvg/resvg SVG oracle (${fmt(defectPct, 1)}% defects), ${s2d.dxf_passed ?? "—"}/${s2d.dxf_total ?? "—"} ezdxf R2010 DXF audits, ${s2d.sidecar_passed ?? "—"}/${total} .sculta-meta.json sidecars, ${fmt(s2d.warm_p50_ms, 2)} ms warm p50. Live multi-provider agent panel is ${deferralStatus}${deferralMeta ? ` (${deferralMeta})` : ""}`,
+      `${oraclePassed}/${total} independent usvg/resvg SVG checks (${fmt(defectPct, 1)}% defects), ${s2d.dxf_passed ?? "—"}/${s2d.dxf_total ?? "—"} ezdxf R2010 DXF audits, ${s2d.sidecar_passed ?? "—"}/${total} .sculta-meta.json sidecars, ${fmt(s2d.warm_p50_ms, 2)} ms warm p50. Live multi-provider agent panel is pending (${deferralDisplay})`,
       deferral.runbook_url ? " — " : "",
       deferral.runbook_url
         ? el("a", { href: deferral.runbook_url, target: "_blank", rel: "noopener noreferrer", text: "GATE2_CERTIFICATION.md" })
@@ -1376,14 +1397,14 @@ function hydrateGate2Tab(data) {
     plates.textContent = "";
     const latencyRows = [
       {
-        label: "Sculta-2D (warm, n = 25)",
+        label: "Sculta-2D (warm server, n = 25)",
         value: s2d.warm_p50_ms,
         spread: { high: s2d.warm_p95_ms },
         display: `${fmt(s2d.warm_p50_ms, 2)} ms (p95 ${fmt(s2d.warm_p95_ms, 2)})`,
         tone: "pass"
       },
       {
-        label: "Sculta-2D (cold, n = 25)",
+        label: "Sculta-2D (cold start, n = 25)",
         value: s2d.cold_p50_ms,
         spread: { high: s2d.cold_p95_ms },
         display: `${fmt(s2d.cold_p50_ms, 2)} ms (p95 ${fmt(s2d.cold_p95_ms, 2)})`,
@@ -1430,10 +1451,10 @@ function hydrateGate2Tab(data) {
     plates.appendChild(
       buildBarPlate(
         "Render & Lint Latency (ms)",
-        "matched task-ID pools · lower is faster",
+        "same task subsets per tool · lower is faster",
         latencyRows,
         maxLat,
-        `Matched warm speedups: ${fmt(ratios.warm_speedup_vs_raw_svg_png, 2)}× vs raw SVG, ${fmt(ratios.warm_speedup_vs_d2_svg_plus_png, 2)}× vs D2, ${fmt(ratios.warm_speedup_vs_dot_svg_plus_png, 2)}× vs dot, ${fmt(ratios.warm_speedup_vs_python_ezdxf, 2)}× vs ezdxf. Sculta-2D CAD timings include SVG+PNG+DXF + 3 sidecars (ezdxf emits DXF only). Whiskers show p95.`,
+        `Matched warm speedups: ${fmt(ratios.warm_speedup_vs_raw_svg_png, 2)}× vs Raw SVG, ${fmt(ratios.warm_speedup_vs_d2_svg_plus_png, 2)}× vs D2, ${fmt(ratios.warm_speedup_vs_dot_svg_plus_png, 2)}× vs Graphviz dot, ${fmt(ratios.warm_speedup_vs_python_ezdxf, 2)}× vs ezdxf. Sculta-2D CAD timings include SVG+PNG+DXF + 3 sidecars (ezdxf emits DXF only). Whiskers show p95.`,
         `${fmt(maxLat, 2)} ms`
       )
     );
@@ -1483,7 +1504,7 @@ function hydrateGate2Tab(data) {
     plates.appendChild(
       buildBarPlate(
         "Median Peak Memory (MB)",
-        "process RSS · lower is lighter",
+        "lower is lighter",
         rssRows,
         maxRss,
         `Peak memory across completed runs (whiskers show max observed). Source: gate2_2d_25_report.json.`,
@@ -1546,7 +1567,12 @@ function hydrateGate2Tab(data) {
     const env = g2.environment || {};
     const tv = g2.tool_versions || s.tool_versions || {};
     const dotVer = tv.graphviz_dot ? String(tv.graphviz_dot).replace(/^dot\s*-\s*/i, "") : "graphviz";
-    envNote.textContent = `Measured on ${env.system || "Darwin"} ${env.machine || "arm64"} · ${env.warm_runs_per_task || 5} warm / ${env.baseline_runs_per_task || 3} baseline runs per task. Pinned tools: ${tv.sculta_2d || "sculta-2d"}, usvg/resvg ${tv.resvg || "0.51.0"}, ezdxf ${tv.ezdxf || "1.4.4"}, d2 ${tv.d2 || "v0.9.0"}, ${dotVer}. Single-task outlier: plan_03_server_room_aisles (53.16 ms warm p50); cad2d timings are bimodal (two projection-heavy tasks vs two pure-2D tasks). Source: sculta-bench/results/gate2_2d_25_report.json.`;
+    const slowest = g2.slowest_task;
+    const slowestNote =
+      slowest && slowest.id && Number.isFinite(Number(slowest.warm_p50_ms))
+        ? ` Slowest single task: ${slowest.id} (${fmt(slowest.warm_p50_ms, 2)} ms warm p50)${slowest.theme === "blueprint" ? "; blueprint-themed tasks render roughly 2× slower than clean-light" : ""}.`
+        : "";
+    envNote.textContent = `Measured on ${env.system || "Darwin"} ${env.machine || "arm64"} · ${env.warm_runs_per_task || 5} warm / ${env.baseline_runs_per_task || 3} baseline runs per task. Pinned tools: ${tv.sculta_2d || "sculta-2d"}, usvg/resvg ${tv.resvg || "0.51.0"}, ezdxf ${tv.ezdxf || "1.4.4"}, D2 ${tv.d2 || "v0.9.0"}, ${dotVer}.${slowestNote} Source: gate2_2d_25_report.json (bundled in data/status.json).`;
   }
   syncScrollableTables();
 }
@@ -1732,13 +1758,72 @@ function hydrateLoweringMap(data) {
   const labels = {
     all: `All Paths (${counts.all})`,
     built: `Built (${counts.built})`,
-    planned: `Planned (${counts.planned})`,
+    planned: `Notional (${counts.planned})`,
     baseline: `Baselines (${counts.baseline})`
   };
   filterBtns.forEach((btn) => {
     const k = btn.dataset.mapFilter;
     if (labels[k]) btn.textContent = labels[k];
   });
+
+  const SYNTAX_LABELS = {
+    regular: "Regular",
+    cfg: "CFG",
+    cfg_extended: "CFG (extended)",
+    turing_complete_syntax: "Macro / Turing-complete syntax"
+  };
+  const SEMANTICS_LABELS = {
+    ground_data: "Static data",
+    total_bounded: "Bounded (always halts)",
+    declarative_relational: "Declarative",
+    turing_complete_contained: "Contained Turing",
+    turing_complete: "Unbounded Turing"
+  };
+  const EXPOSURE_LABELS = {
+    high: "High",
+    medium: "Medium",
+    low: "Low",
+    none: "None"
+  };
+  const IR_LABELS = {
+    typst_frame_ir: "Typst Frame IR",
+    sculta_scene2d: "Scene2D IR",
+    sculta_route_graph: "Route Graph IR",
+    polyhedral_brep_ir: "Polyhedral B-Rep IR",
+    canonical_3d_scene_ir: "3D Scene IR",
+    sculta_eda_netlist_ir: "EDA Netlist IR",
+    sculta_eda_board_ir: "EDA Board IR",
+    sculta_img_dag_ir: "Image DAG IR",
+    sculta_dsp_graph_ir: "DSP Graph IR",
+    sculta_relational_slice_ir: "Relational Slice IR",
+    blitz_taffy_layout_ir: "HTML/CSS Layout IR",
+    raw_html_css: "HTML / CSS"
+  };
+  const TARGET_LABELS = {
+    pdf: "PDF",
+    svg: "SVG",
+    png: "PNG",
+    dxf: "DXF (R2010)",
+    pptx: "PPTX",
+    glb: "GLB",
+    step_stl_3mf: "STEP / STL / 3MF",
+    kicad_sexpr: "KiCad",
+    gerber_excellon: "Gerber / Excellon",
+    spice_netlist: "SPICE",
+    mp4_webm_gif: "MP4 / WebM / GIF",
+    lottie_json: "Lottie JSON",
+    interactive_chart_bundle: "Interactive Chart",
+    webp_exr_ktx2: "WebP / EXR / KTX2",
+    wav_flac_ogg: "WAV / FLAC / OGG",
+    solved_camera_json: "Camera JSON",
+    csv_parquet: "CSV / Parquet",
+    static_web_bundle: "Static Web Bundle"
+  };
+  const formatSyntax = (v) => SYNTAX_LABELS[v] || v || "—";
+  const formatSemantics = (v) => SEMANTICS_LABELS[v] || v || "—";
+  const formatExposure = (v) => EXPOSURE_LABELS[v] || v || "—";
+  const formatIr = (v) => IR_LABELS[v] || v || "—";
+  const formatTarget = (v) => TARGET_LABELS[v] || v || "—";
 
   const tbody = document.getElementById("lowering-tbody");
   const detailEl = document.getElementById("lowering-detail");
@@ -1747,7 +1832,7 @@ function hydrateLoweringMap(data) {
 
   function statusMeta(st) {
     if (st === "built") return { text: "Built", cls: "stamp stamp-done" };
-    if (st === "planned") return { text: "Planned", cls: "stamp stamp-notional" };
+    if (st === "planned") return { text: "Notional", cls: "stamp stamp-notional" };
     return { text: "Baseline", cls: "stamp stamp-queued" };
   }
 
@@ -1777,22 +1862,20 @@ function hydrateLoweringMap(data) {
         el("dd", { class: "mono", text: `${item.tool} · ${formatTier(item.tier)}` })
       ]),
       el("div", {}, [
-        el("dt", { text: "Exposure & Class" }),
+        el("dt", { text: "Model Familiarity & Class" }),
         el("dd", {
-          class: "mono",
-          text: `${item.from_exposure || "—"} exposure · ${item.from_syntax || "—"} × ${item.from_semantics || "—"}`
+          text: `${formatExposure(item.from_exposure)} familiarity · ${formatSyntax(item.from_syntax)} × ${formatSemantics(item.from_semantics)}`
         })
       ]),
       el("div", {}, [
         el("dt", { text: "Through IRs / Sidecar" }),
         el("dd", {
-          class: "mono",
-          text: `${(item.through_irs && item.through_irs.length) ? item.through_irs.join(" → ") : "direct (no IR)"}${item.sidecar ? ` + ${item.sidecar}` : ""}`
+          text: `${(item.through_irs && item.through_irs.length) ? item.through_irs.map(formatIr).join(" → ") : "direct (no IR)"}${item.sidecar ? " + .sculta-meta.json" : ""}`
         })
       ]),
       el("div", {}, [
         el("dt", { text: "Target Formats" }),
-        el("dd", { text: (item.target_names && item.target_names.length) ? item.target_names.join(" · ") : (item.to || []).join(", ") })
+        el("dd", { text: (item.target_names && item.target_names.length) ? item.target_names.join(" · ") : (item.to || []).map(formatTarget).join(", ") })
       ])
     ];
 
@@ -1806,7 +1889,7 @@ function hydrateLoweringMap(data) {
       ]),
       el("dl", { class: "lowering-detail-grid" }, metaItems),
       el("p", { class: "lowering-detail-body" }, [
-        el("strong", { text: "Solver value-add: " }),
+        el("strong", { text: "What the solver adds: " }),
         item.solver_value_add || "—"
       ])
     ];
@@ -1814,8 +1897,8 @@ function hydrateLoweringMap(data) {
     if (item.external_oracle && item.external_oracle.verifier) {
       blocks.push(
         el("p", { class: "lowering-detail-body" }, [
-          el("strong", { text: "External oracle (" }),
-          el("code", { text: item.external_oracle.target }),
+          el("strong", { text: "External verifier (" }),
+          el("code", { text: formatTarget(item.external_oracle.target) }),
           el("strong", { text: "): " }),
           item.external_oracle.verifier
         ])
@@ -1857,11 +1940,11 @@ function hydrateLoweringMap(data) {
       const selected = item.id === selectedId;
       const sm = statusMeta(item.status);
       const irText = item.lints_attached_at
-        ? item.lints_attached_at
-        : ((item.through_irs && item.through_irs.length) ? item.through_irs.join(" → ") : "—");
-      const targetsText = Array.isArray(item.to) ? item.to.join(", ") : "—";
+        ? formatIr(item.lints_attached_at)
+        : ((item.through_irs && item.through_irs.length) ? item.through_irs.map(formatIr).join(" → ") : "—");
+      const targetsText = Array.isArray(item.to) ? item.to.map(formatTarget).join(", ") : "—";
       const oracleText = item.external_oracle
-        ? item.external_oracle.target
+        ? formatTarget(item.external_oracle.target)
         : "none (baseline)";
 
       const pickBtn = el(
@@ -1889,12 +1972,12 @@ function hydrateLoweringMap(data) {
           el("td", {}, [pickBtn]),
           el("td", {}, [
             el("div", { text: item.from_name || item.from }),
-            el("div", { class: "lowering-cell-sub mono", text: `exposure: ${item.from_exposure || "—"}` })
+            el("div", { class: "lowering-cell-sub", text: `${formatExposure(item.from_exposure)} familiarity` })
           ]),
-          el("td", { class: "mono lowering-cell-class", text: `${item.from_syntax || "—"} × ${item.from_semantics || "—"}` }),
-          el("td", { class: "mono", text: irText }),
-          el("td", { class: "mono", text: targetsText }),
-          el("td", { class: "mono", text: oracleText }),
+          el("td", { class: "lowering-cell-class", text: `${formatSyntax(item.from_syntax)} × ${formatSemantics(item.from_semantics)}` }),
+          el("td", { text: irText }),
+          el("td", { text: targetsText }),
+          el("td", { text: oracleText }),
           el("td", {}, [el("span", { class: sm.cls, text: sm.text })])
         ]
       );
@@ -1938,7 +2021,7 @@ function hydrateLoweringMap(data) {
     if (waistsSub) waistsSub.textContent = `${lm.narrow_waists.length} convergence IRs`;
     waistsList.textContent = "";
     lm.narrow_waists.forEach((nw) => {
-      const fanOutText = nw.fan_out === 0 ? "0 direct (out-of-band)" : `${nw.fan_out} out`;
+      const fanOutText = nw.fan_out === 0 ? "sidecar handoff (out-of-band)" : `${nw.fan_out} out`;
       const lintCount = Array.isArray(nw.lint_layers) ? nw.lint_layers.length : 0;
       waistsList.appendChild(
         el("div", { class: "registry-item" }, [
@@ -2067,10 +2150,12 @@ function renderSpecSheet(v, isExpanded = false) {
   const specLinkNodes = [
     el("a", { class: "btn btn-vellum", href: v.repo_url, target: "_blank", rel: "noopener noreferrer" }, [
       isUmbrella ? "View Umbrella Repo" : "Open Repository",
+      el("span", { class: "sr-only", text: " (opens in new tab)" }),
       externalArrowSvg()
     ]),
     el("a", { class: "btn btn-vellum-ghost", href: v.doc_url, target: "_blank", rel: "noopener noreferrer" }, [
       isNotional ? "Read Design Brief" : "Read Module Brief",
+      el("span", { class: "sr-only", text: " (opens in new tab)" }),
       externalArrowSvg()
     ])
   ];
@@ -2080,6 +2165,7 @@ function renderSpecSheet(v, isExpanded = false) {
       specLinkNodes.push(
         el("a", { class: "btn btn-vellum-ghost", href: lnk.url, target: "_blank", rel: "noopener noreferrer" }, [
           lnk.label,
+          el("span", { class: "sr-only", text: " (opens in new tab)" }),
           externalArrowSvg()
         ])
       );
@@ -2137,7 +2223,7 @@ function hydrateWavesAndVariants(data, activateTabById) {
 
     if (singleWrap) singleWrap.hidden = expandedMode;
     if (expandedWrap) expandedWrap.hidden = !expandedMode;
-    if (toggleBtn) toggleBtn.textContent = expandedMode ? "Single-Sheet Binder" : "Expand All Specs";
+    if (toggleBtn) toggleBtn.textContent = expandedMode ? "Show One at a Time" : "Show All Specs";
 
     if (expandedMode && expandedWrap) {
       expandedWrap.textContent = "";

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T10:16:55Z",
+  "generated_at": "2026-12-23T13:23:44Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -10,10 +10,10 @@
       "name": "sculta-variants",
       "url": "https://github.com/sculta-variants/sculta-variants",
       "role": "Umbrella repo with design charter, module briefs, and benchmark reports",
-      "sha": "e7db09bd16a0cecd0102db6f902f10529ad2845c",
-      "short_sha": "e7db09b",
+      "sha": "ec3d5d18a1b056abba332844ce9ffd429dce2fdb",
+      "short_sha": "ec3d5d1",
       "date": "2026-12-23",
-      "subject": "ci: run umbrella macOS Rust checks on CircleCI Smarter Testing (#1)"
+      "subject": "docs(gate1): adopt v2 oracle-gated scoring, close Stage 1/1.5 GO, and sync site"
     },
     {
       "name": "sculta-core",
@@ -55,10 +55,10 @@
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "e8df59ba6fac709c3a263a30f3af011be97ad177",
-      "short_sha": "e8df59b",
+      "sha": "512d20e9c64ed21b3bf846a7288704c48ad43f05",
+      "short_sha": "512d20e",
       "date": "2026-12-23",
-      "subject": "chore(site): sync 72-run Gate 1 v1.7.1 results and updated sculta-doc proofs"
+      "subject": "feat(site): display v2 oracle-gated Gate 1 GO results transparently"
     }
   ],
   "specimens": [
@@ -66,12 +66,12 @@
       "id": "agent-chart-slide",
       "tag": "SPECIMEN 01 \u00b7 SCULTA-DOC \u00b7 16:9 TUFTE ANALYTICS",
       "title": "Tufte Analytics Slide",
-      "badge": "1 page \u00b7 0 lint \u00b7 PDF oracle PASS",
+      "badge": "1 page \u00b7 0 lint \u00b7 PDF verifier PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/agent-chart-slide.png",
       "alt": "16:9 light slide for a fictional freight company titled On-time delivery up 4.1 pts as hub dwell narrows. Left: a dark hero KPI card (96.4% on-time, 48.2k of 50.0k loads) and three Tufte KPI cards with sparklines (3.2 h median hub dwell, 0.42% damage claims, $1.84 cost per mile) above a warning callout. Middle: a dot-interval chart of hub dwell with 95% confidence intervals and a 4-hour reference rule, above a bar chart of late loads by cause. Right: a slopegraph of on-time percentage by lane from routing model v1.0 to v1.6, above 2-by-2 small multiples of Q2 versus Q3 loads on a shared scale.",
-      "caption": "Deterministic showcase specimen with synthetic sample data, rendered from a checked-in source. Four KPI cards (1 hero, 3 Tufte with sparklines, deltas, and a denominator), a dot-interval with 95% CIs and a reference rule, a Tufte bar chart, a v1.0 \u2192 v1.6 slopegraph, and 2\u00d72 small multiples on one 16:9 page.",
-      "provenance": "scripts/specimens/01_chart_slide.typ compiled by sculta-doc eval --strict --expected-pages 1 (slate-light) with 0 lint errors and 0 warnings, including WCAG AA contrast lints. Passed the independent Poppler PDF oracle (exit 0: exact page count, required terms, pixel contrast). Showcase specimen, not a live agent canary output."
+      "caption": "Four KPI cards, a 95% CI dot-interval chart, a zero-based bar chart, a slopegraph, and 2\u00d72 small multiples packed onto one 16:9 slide using synthetic freight data.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). Compiled from scripts/specimens/01_chart_slide.typ with sculta-doc eval --strict --expected-pages 1 (slate-light theme): 0 errors, 0 warnings, all text passes WCAG AA contrast. Verified by the external Poppler PDF checker (exit 0: exact page count, required text, pixel contrast)."
     },
     {
       "id": "agent-rfc-brief",
@@ -81,8 +81,8 @@
       "badge_tone": "done",
       "src": "./assets/proofs/agent-rfc-brief.png",
       "alt": "Two Letter pages side by side. Page 1: an RFC header titled Sculta-2D to Sculta-Doc sidecar handoff, a Decision callout, an embedded Sculta-2D diagram of Producer, Handoff, and Consumer zones (Pipe Source, Strict Export, SVG, Sidecar, figure-ref, Letter PDF), and a pack-verification table listing figure (OoO CPU), arch (Fleet + HSM), plan (Courtyard Loft), cad2d (Valve Manifold), and wire (Approval Flow) specimens with anchor counts, oracle exit codes, median CLI times, run sparklines, and PASS badges. Page 2: an embedded Sculta-2D CAD drawing of the bracket elevation imported from 3D with 50.0 and 100.0 dimensions, an Option B versus Option A comparison, a four-step timeline, and a dark sign-off callout.",
-      "caption": "A live cross-tool sidecar handoff brief. Two Sculta-2D SVGs exported in the same build are embedded with #figure-ref, which re-verifies each .sculta-meta.json sidecar at compile time. The verification table is generated from that build's real oracle verdicts, sidecar anchor counts, and CLI wall-clock timings.",
-      "provenance": "Built by scripts/specimens/render_specimens.py: 02a_handoff_flow.pipe (figure pack) and 02b_bracket_detail.pipe (cad2d, imported 3D sculta projection) exported with sidecars and passed the independent SVG oracle (exit 0); 02_rfc_brief.typ then compiled strictly to exactly 2 Letter pages (editorial-light, 0 errors, 0 warnings) and passed the Poppler PDF oracle (exit 0). Deterministic showcase specimen, not a live agent canary output."
+      "caption": "Two Sculta-2D SVGs exported in the same build are embedded with #figure-ref, re-checking each .sculta-meta.json sidecar at compile time alongside live build timings.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). scripts/specimens/render_specimens.py exported 02a_handoff_flow.pipe (figure pack) and 02b_bracket_detail.pipe (cad2d pack with imported 3D sculta projection) plus sidecars; both passed the external SVG verifier (exit 0). 02_rfc_brief.typ compiled strictly to 2 Letter pages (editorial-light, 0 errors, 0 warnings) and passed the external Poppler PDF checker (exit 0)."
     },
     {
       "id": "dark-kpi-dashboard",
@@ -92,63 +92,63 @@
       "badge_tone": "done",
       "src": "./assets/proofs/dark-kpi-dashboard.png",
       "alt": "Dark 16:9 command sheet for a fictional platform titled v4.2 rollout holds: 5 of 6 services inside SLO. Four KPI cards with sparklines (99.94% availability, 212 ms p99 latency, 71% error budget left, 14 deploys) above a Gate: PROCEED to 50% callout; 2-by-2 small multiples of requests per second by region on a shared scale above a p99 latency dot-interval chart against a 250 ms SLA reference; a six-service SLO table with trend sparklines and PASS, HOLD, and WATCH badges above an error-budget bar chart.",
-      "caption": "Deterministic showcase specimen with synthetic data for a fictional platform: four dark KPI cards with sparklines, a release-gate callout, 2\u00d72 small multiples, a p99 dot-interval against a 250 ms SLA line, a 6-service SLO table with sparklines and status badges, and an error-budget chart.",
-      "provenance": "scripts/specimens/03_dark_kpi_dashboard.typ compiled by sculta-doc eval --strict --expected-pages 1 (midnight-dark) with 0 lint errors and 0 warnings; every text span passed the WCAG 2.1 AA contrast lint. Passed the independent Poppler PDF oracle with pixel contrast checks (exit 0). Showcase specimen, not a live agent canary output."
+      "caption": "A midnight-dark status sheet pairing four KPI sparkline cards, regional small multiples, a p99 SLA dot-interval chart, and a six-service SLO table with zero contrast violations.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). Compiled from scripts/specimens/03_dark_kpi_dashboard.typ with sculta-doc eval --strict --expected-pages 1 (midnight-dark theme): 0 errors, 0 warnings, all text spans pass WCAG 2.1 AA contrast. Verified by the external Poppler PDF checker with pixel contrast checks (exit 0)."
     },
     {
       "id": "sculta-2d-layered-dag",
       "tag": "SPECIMEN 04 \u00b7 SCULTA-2D \u00b7 FIGURE PACK",
       "title": "Out-of-Order Superscalar CPU Microarchitecture",
-      "badge": "16 anchors \u00b7 20 edges \u00b7 SVG oracle PASS",
+      "badge": "16 anchors \u00b7 20 edges \u00b7 SVG verifier PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-layered-dag.png",
       "alt": "Light Sculta-2D microarchitecture diagram with four dashed stage zones: Front-End (Fetch, Decode, Rename), OoO Core (Issue Queue, Reorder Buffer, Arch Reg File), Execution Lanes (ALU, FPU, Load/Store), and Memory / Commit (Commit / Retire, L1D Cache), plus a Speculative window callout on the right. Twenty labeled arrows connect the stages, including parallel multi-lane buses, 1-to-3 fan-out, 3-to-1 reconvergence, and dashed forwarding and branch-flush feedback loops.",
-      "caption": "Stress-test figure specimen compiled from a checked-in .pipe source using only relative constraints. Exercises distributed multi-lane port terminals, header-ink-aware Hanan A* routing, frame-border label avoidance, and feedback loops across four nested zones.",
-      "provenance": "scripts/specimens/04_layered_dag.pipe compiled by sculta-2d eval --strict with 0 errors and 11 CROSSING warnings (clean-light, 14.0 ms median CLI across 6 runs, 16 sidecar anchors). Passed the independent usvg/resvg SVG oracle (--pack figure, exit 0, data-*-stripped parity verified: 20 connectors, 17 crossings, minimum contrast 6.92:1)."
+      "caption": "Four nested CPU pipeline zones connected by 20 labeled arrows, multi-lane buses, and feedback loops. Placed purely from relative constraints with automatic obstacle-avoiding routes.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). Compiled from scripts/specimens/04_layered_dag.pipe with sculta-2d eval --strict (clean-light, 14.0 ms median CLI across 6 runs, 16 sidecar anchors): 0 errors and 11 crossing warnings. Passed the external usvg/resvg SVG verifier even after stripping Sculta metadata (20 connectors, 17 crossings, minimum contrast 6.92:1)."
     },
     {
       "id": "sculta-2d-arch-vpc",
       "tag": "SPECIMEN 05 \u00b7 SCULTA-2D \u00b7 ARCH PACK",
       "title": "Multi-Plane Fleet Control, Data & HSM Security",
-      "badge": "26 anchors \u00b7 22 encrypted flows \u00b7 SVG PASS",
+      "badge": "26 anchors \u00b7 22 flows \u00b7 SVG verifier PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-arch-vpc.png",
       "alt": "Dark Sculta-2D architecture diagram with three external actors (Edge Fleet, Ops Console, Partner API) connecting into five trust zones: Control Plane (Fleet API, Cert Authority, OTA Controller, Signed Bundle Registry), Regional Data Plane with two nested groups (Ingest & Scoring: MQTT/gRPC Gateway, Kafka Broker, Anomaly Scorer; State & Ledger: Command Queue, Timeseries DB, Primary Postgres), HSM Security Enclave (HSM Signing Service, WORM Audit Log), Observability (OTel Collector, Metrics TSDB), and DR Standby VPC (Replica Postgres, Standby API). Twenty-two labeled encrypted flows cross the zones, including TLS 1.3, mTLS, CSR sign, CDC, HSM sign, WORM audit, OTLP, WAL, and failover.",
-      "caption": "Stress-test architecture specimen spanning 3 external actors, 5 trust zones, 2 nested service groups, HA replicas, encrypted stores, and 22 labeled flows. Validates encrypted cross-zone policy, cycle detection, distributed port terminals, and frame-safe edge-label placement.",
-      "provenance": "scripts/specimens/05_arch_vpc.pipe compiled by sculta-2d eval --strict with 0 errors, 15 CROSSING warnings, and 1 expected EVIDENCE_COMPLETENESS cycle warning (clean-dark, 17.4 ms median CLI, 26 sidecar anchors). Passed the independent usvg/resvg SVG oracle (--pack arch, exit 0, data-*-stripped parity verified: 22 connectors, 22 crossings, minimum contrast 9.85:1)."
+      "caption": "Three external actors, five trust zones, two nested service groups, and 22 encrypted flows. Exercises cross-zone encryption checks, cycle detection, and frame-safe edge labels.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). Compiled from scripts/specimens/05_arch_vpc.pipe with sculta-2d eval --strict (clean-dark, 17.4 ms median CLI, 26 sidecar anchors): 0 errors, 15 crossing warnings, and 1 expected cycle warning. Passed the external usvg/resvg SVG verifier even after stripping Sculta metadata (22 connectors, 22 crossings, minimum contrast 9.85:1)."
     },
     {
       "id": "sculta-2d-plan-apartment",
       "tag": "SPECIMEN 06 \u00b7 SCULTA-2D \u00b7 PLAN PACK",
       "title": "Asymmetric L-Shaped Courtyard Maker Loft",
-      "badge": "9 spaces \u00b7 0 lint \u00b7 egress BFS PASS",
+      "badge": "9 spaces \u00b7 0 lint \u00b7 egress PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-plan-apartment.png",
       "alt": "Blueprint floor plan in meters wrapping around an empty recessed southwest courtyard. Nine spaces connect through two flush L-shaped corridors (Entry Foyer and Gallery Hall) with outward-swinging exterior exits: Tool / Darkroom Alcove, Maker Studio, Primary Bedroom, Walk-In Closet, En-Suite Bath, Living Room, and Open Kitchen / Dining. Fourteen fixtures, nine doors (including sliding, hinged in, in_right, and out), six windows, and twelve outward horizontal and vertical dimension strings are drawn cleanly around the perimeter.",
-      "caption": "Stress-test floor-plan specimen featuring an asymmetric L-shaped footprint, recessed courtyard, 9 spaces, 14 fixtures, mixed sliding and hinged doors, 6 windows, and 12 outward horizontal and vertical dimension strings. Passes strict wall clearance, room-title occlusion, door-swing, and swept-path egress checks with zero warnings.",
-      "provenance": "scripts/specimens/06_plan_lab_suite.pipe compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (blueprint, meters, 13.0 ms median CLI, 23 sidecar anchors). Passed the independent usvg/resvg SVG oracle (--pack plan, exit 0, data-*-stripped parity verified: 9 rooms, 9 doors, minimum contrast 10.46:1)."
+      "caption": "An L-shaped floor plan with a recessed courtyard, 9 rooms, 14 fixtures, 9 mixed doors, and 12 dimension strings. Clears wall-clearance, door-swing, and exit-path checks with zero warnings.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). Compiled from scripts/specimens/06_plan_lab_suite.pipe with sculta-2d eval --strict (blueprint theme, meters, 13.0 ms median CLI, 23 sidecar anchors): 0 errors and 0 warnings. Passed the external usvg/resvg SVG verifier even after stripping Sculta metadata (9 rooms, 9 doors, minimum contrast 10.46:1)."
     },
     {
       "id": "sculta-2d-cad-bracket-3d",
       "tag": "SPECIMEN 07 \u00b7 SCULTA-2D \u00b7 CAD2D + 3D BRIDGE",
       "title": "Non-Convex Valve Manifold & Dual 3D Views",
-      "badge": "14 dims \u00b7 DXF AC1024 \u00b7 2 oracles PASS",
+      "badge": "14 dims \u00b7 DXF R2010 \u00b7 2 verifiers PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-cad-bracket-3d.png",
       "alt": "Blueprint A3 CAD sheet in millimeters. Upper left: a 10-vertex non-convex machined manifold profile with five convex and re-entrant fillets, ANSI31 hatching, four circular bores with centerlines, and a composite obround SLOT cutout clear of hatch lines, dimensioned 148, 92, 94, 37, 33, 94.6 diagonal, R9, R6.5, R6, and R5 mm. Lower left: a cross-hatched stepped insert section with a bore dimensioned R7 mm. Right: imported plan (148 mm) and elevation (41 mm) orthographic projections generated from a 3D sculta manifold model.",
-      "caption": "Stress-test mechanical CAD sheet combining a filleted non-convex profile, degree-2 composite cutout subtraction, exact analytic arc/line scanline hatching, a cross-hatched stepped insert, 14 oriented dimensions, and two sandboxed import_proj() views from a real 3D sculta manifold.",
-      "provenance": "scripts/specimens/07_cad_bracket_3d.pipe (with assets/manifold.sculta, manifold_plan.svg, and manifold_elevation.svg) compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (blueprint, A3 1:1 mm, 8.9 ms median CLI). Passed both the independent usvg/resvg SVG oracle (--pack cad2d, exit 0, data-*-stripped parity verified, contrast 12.63:1) and ezdxf DXF oracle (exit 0: AC1024, $INSUNITS 4, 8 closed contours, 0 dangling endpoints, 14 DIMENSION entities incl. 148, 94, 94.641429, and 41 mm, 0/0 audit and round-trip audit)."
+      "caption": "A filleted non-convex manifold profile with bore cutouts, cross-hatching, 14 dimensions, and two imported orthographic projections from a 3D sculta model.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). Compiled from scripts/specimens/07_cad_bracket_3d.pipe (plus manifold 3D projection SVGs) with sculta-2d eval --strict (blueprint, A3 1:1 mm, 8.9 ms median CLI): 0 errors and 0 warnings. Passed both the external usvg/resvg SVG verifier (even after stripping Sculta metadata; contrast 12.63:1) and the ezdxf DXF verifier (R2010 AC1024, millimeters, 8 closed contours, 0 open endpoints, 14 dimensions, clean reload audit)."
     },
     {
       "id": "sculta-2d-wire-console",
       "tag": "SPECIMEN 08 \u00b7 SCULTA-2D \u00b7 WIRE PACK",
       "title": "Branching Multi-Device Incident Approval Flow",
-      "badge": "31 anchors \u00b7 \u226544 px \u00b7 0 lint \u00b7 SVG PASS",
+      "badge": "31 anchors \u00b7 \u226544 px \u00b7 SVG verifier PASS",
       "badge_tone": "done",
       "src": "./assets/proofs/sculta-2d-wire-console.png",
       "alt": "Dark wireframe of a branching multi-device incident approval workflow. Left: Desktop / Incident workspace with a horizontal nav bar (Queue, Incidents, Approvals, Audit) and three panes (Queues, Search and filters, Incident inspector) showing primary, secondary, danger, and disabled button treatments, required-field asterisks, and form fields. Center: a dismissible Approval / Escalate INC-418 modal with a close X button, note field, Cancel approval, and Approve action. Right: branching arrows (Approval accepted, Conflicting update) lead to a Mobile / Pager confirmation screen and a Tablet / Conflict recovery screen with Reload decision and danger Discard draft buttons.",
-      "caption": "Stress-test wireframe specimen spanning desktop, dismissible modal, mobile, and tablet frames with semantic button variants, disabled states, horizontal nav items, required markers, pane-grouped focus ordering, \u226544 px targets, and frame-clear branching flow_link labels.",
-      "provenance": "scripts/specimens/08_wire_console.pipe compiled by sculta-2d eval --strict with 0 lint errors and 0 warnings (clean-dark, px, 11.5 ms median CLI, 31 sidecar anchors). Passed the independent usvg/resvg SVG oracle (--pack wire --min-target-px 44, exit 0, unscoped with data-*-stripped parity verified, minimum contrast 6.97:1)."
+      "caption": "Desktop, modal, mobile, and tablet wireframes linked by branching flow arrows. Checks button variants, required-field markers, pane focus order, and \u226544 px touch targets.",
+      "provenance": "Checked-in showcase fixture (not an unedited AI agent run). Compiled from scripts/specimens/08_wire_console.pipe with sculta-2d eval --strict (clean-dark, px, 11.5 ms median CLI, 31 sidecar anchors): 0 errors and 0 warnings. Passed the external usvg/resvg SVG verifier at \u226544 px targets even after stripping Sculta metadata (minimum contrast 6.97:1)."
     }
   ],
   "stages": [
@@ -163,7 +163,7 @@
       "status": "Built",
       "state": "done",
       "maturity": "built",
-      "detail": "Six Rust crates shared by every tool: safe undo history, layout checks, metadata sidecars, PNG contact sheets, and a compact 4-command agent server. Independent PDF and PowerPoint checkers verify every benchmark output."
+      "detail": "Six Rust crates shared by every tool: safe undo history, layout checks, metadata sidecars, PNG contact sheets, and a compact 4-command agent server. Independent PDF, PowerPoint, SVG, and DXF checkers verify every benchmark output."
     },
     {
       "id": "stage-1",
@@ -175,7 +175,7 @@
       "status": "Built \u00b7 Closed via 1.7.1",
       "state": "done",
       "maturity": "built",
-      "detail": "Passed 20/20 independent PDF checks in milliseconds and hit 95.8% pass rate with zero timeouts in a 72-run live agent trial (using 2.1\u00d7\u20134.4\u00d7 fewer tokens per valid document than Chrome and python-pptx). Visual polish (3.74 vs Chrome 4.39) and fix retries closed with Gate 1 GO in v1.7.1."
+      "detail": "Passed 20/20 independent PDF checks in milliseconds and hit 95.8% pass rate with zero timeouts in a 72-run live agent trial (using 2.1\u00d7\u20134.4\u00d7 fewer tokens per valid document than Headless Chrome and python-pptx). Visual polish (3.74 vs Headless Chrome 4.39) and fix retries closed with Gate 1 GO in v1.7.1."
     },
     {
       "id": "stage-1-5",
@@ -188,7 +188,7 @@
       "status": "Built \u00b7 GO",
       "state": "done",
       "maturity": "built",
-      "detail": "Full 72-run v1.7.1 flagship stratified-8 test finished (GO; 48/48 non-author blind judgements, 0 errors): 24/24 verified pass (0 timeouts) vs 16/24 Chrome and 6/24 PPTX, 2.69\u00d7 fewer tokens/pass than Chrome (6.51\u00d7 vs PPTX), oracle-gated visual 4.29/5 vs 3.06/5 Chrome (v2 Gate 1 scoring; raw unconditional 4.29/5 vs 4.39/5). Stage 1.6 Tufte visuals and Stage 1.7.1 executive craft polish are shipped (87/87 tests, 595 MCP tokens)."
+      "detail": "72-run v1.7.1 flagship test finished (GO; 48/48 non-author blind judgements, 0 errors) (48 Headless Chrome and python-pptx runs reused from locked v1.6.2 flagship baselines): 24/24 verified pass (0 timeouts) vs 16/24 Headless Chrome and 6/24 python-pptx, 2.69\u00d7 fewer tokens/pass than Headless Chrome (6.51\u00d7 vs python-pptx), visual quality (failed/timed-out runs score 0, v2 Gate 1) 4.29/5 vs 3.06/5 Headless Chrome (raw 4.29/5 vs 4.39/5). Tufte micro-visuals and executive craft helpers shipped (87/87 tests, 595 MCP tokens)."
     },
     {
       "id": "stage-2",
@@ -201,7 +201,7 @@
       "status": "Systems PASS \u00b7 Panel Pending",
       "state": "active",
       "maturity": "built",
-      "detail": "Phases 2.1\u20132.4 built and verified: Sub-Turing Sculta-Pipe v0.2 parser, QuickXplain solver, Hanan A* router with bus bundling, Sugiyama seeder, rstar labeler, all 5 domain packs (figure, arch, plan, cad2d, wire), R2010 AC1024 DXF export, 515-token MCP server, and live Sculta-Doc handoff. Gate 2 Systems Benchmark PASS (25/25 SVG, 4/4 DXF, 25/25 sidecars, 0.0% structural defects, 8.10 ms warm p50, 6.95x\u201342.41x matched warm speedups). Live Multi-Provider Agent Panel is PENDING \u2014 Quota-Gated (D-012, 2026-12-22T04:46:41Z)."
+      "detail": "All 5 domain packs (figure, arch, plan, cad2d, wire), R2010 DXF export, automatic layout/routing, compact 515-token MCP server, and live Sculta-Doc handoff are built and verified. Gate 2 systems benchmark PASS (25/25 SVG, 4/4 DXF, 25/25 sidecars, 0.0% structural defects, 8.10 ms warm p50, 6.95\u00d7\u201342.41\u00d7 matched warm speedups). Live multi-provider agent panel is pending (deferred Dec 22, 2026 pending provider quota reset)."
     },
     {
       "id": "stage-3",
@@ -316,7 +316,7 @@
       {
         "layer": "Layer 1",
         "role": "Hard structural invariants",
-        "enforcement": "error \u00b7 exit 3 \u00b7 CoW rollback",
+        "enforcement": "error \u00b7 exit 3 \u00b7 automatic rollback",
         "examples": "OVERFLOW, COLLISION, WCAG CONTRAST, ERC/DRC, SCALE_INTEGRITY"
       },
       {
@@ -334,7 +334,7 @@
       {
         "layer": "Layer 4",
         "role": "Holistic visual & communication quality",
-        "enforcement": "Out-of-loop blind rubric + inline PNG proof (Goodhart guardrail -> Layer 3)",
+        "enforcement": "Out-of-loop blind rubric + inline PNG proof (tune defaults in Layer 3, not brittle lints)",
         "examples": "Non-author cross-provider review, delivery-size proof inspection"
       }
     ]
@@ -365,7 +365,7 @@
         "tool": "sculta-doc",
         "tier": "tier_2",
         "status": "built",
-        "solver_value_add": "5.42 ms warm compile + Frame-tree OVERFLOW/COLLISION/CONTRAST/TYPOGRAPHY/ASSET_INTEGRITY/REPRODUCIBILITY lints + inline PNG grid proof.",
+        "solver_value_add": "7.59 ms warm compile + Frame-tree OVERFLOW/COLLISION/CONTRAST/TYPOGRAPHY/ASSET_INTEGRITY/REPRODUCIBILITY lints + inline PNG grid proof.",
         "lints_attached_at": "typst_frame_ir",
         "sidecar": "sculta_meta_v1",
         "external_oracle": {
@@ -839,7 +839,7 @@
         "tool": "chromium",
         "tier": "baseline_legacy",
         "status": "baseline",
-        "solver_value_add": "Strong pretrained CSS layout engine, but ~894 ms PDF+PNG latency and no built-in closed-world semantic Frame lint or atomic CoW rollback.",
+        "solver_value_add": "Strong pretrained CSS layout engine, but ~919 ms PDF+PNG latency and no built-in closed-world semantic Frame lint or automatic rollback.",
         "lints_attached_at": null,
         "sidecar": null,
         "external_oracle": null,
@@ -1194,7 +1194,7 @@
       {
         "domain": "Open-world live browsers, OS desktops, auth sessions, and mutable SaaS APIs",
         "hand_off_to": "betterwright",
-        "reason": "External side effects break pure-state closed-world CoW rollback and deterministic replay."
+        "reason": "External side effects break pure-state closed-world automatic rollback and deterministic replay."
       },
       {
         "domain": "Purely subjective art direction, portrait retouching, and generative illustration",
@@ -1396,6 +1396,7 @@
         "status": "PENDING \u2014 Quota-Gated",
         "decision_id": "D-012",
         "snapshot_utc": "2026-12-22T04:46:41Z",
+        "display_note": "deferred Dec 22, 2026 pending provider quota reset",
         "reason": "antigravity Gemini pool YELLOW (34% weekly left, -10.9% pace); 3P pool RED [EXHAUSTED]",
         "runbook_url": "https://github.com/sculta-variants/sculta-bench/blob/main/GATE2_CERTIFICATION.md"
       },
@@ -1427,6 +1428,12 @@
           "ezdxf_pkg_mb": 17.87,
           "python_ezdxf_mb": 17.92
         }
+      },
+      "slowest_task": {
+        "id": "plan_01_two_bed_apartment",
+        "pack": "plan",
+        "theme": "blueprint",
+        "warm_p50_ms": 14.1
       },
       "summary": {
         "tasks_total": 25,
@@ -1801,6 +1808,7 @@
       "status": "PENDING \u2014 Quota-Gated",
       "decision_id": "D-012",
       "snapshot_utc": "2026-12-22T04:46:41Z",
+      "display_note": "deferred Dec 22, 2026 pending provider quota reset",
       "reason": "antigravity Gemini pool YELLOW (34% weekly left, -10.9% pace); 3P pool RED [EXHAUSTED]",
       "runbook_url": "https://github.com/sculta-variants/sculta-bench/blob/main/GATE2_CERTIFICATION.md"
     },
@@ -2558,6 +2566,7 @@
     },
     "gate1_live_panel_v1_5_canary_label": "v1.6.2 flagship canary",
     "gate1_live_panel_v1_5_canary_source": "gate1_panel_v1_6_2_canary_summary.json",
+    "gate1_live_panel_v1_5_canary_reuse_note": "18 Headless Chrome and python-pptx runs reused from locked v1.5.1 flagship baselines",
     "gate1_live_panel_v1_5_fast_canary": {
       "suite": "gate1_doc_20",
       "gate_status": "ITERATE",
@@ -2916,6 +2925,7 @@
     },
     "gate1_live_panel_v1_5_fast_canary_label": "v1.5.4 fast canary",
     "gate1_live_panel_v1_5_fast_canary_source": "gate1_panel_v1_5_4_fast_canary_summary.json",
+    "gate1_live_panel_v1_5_fast_canary_reuse_note": "18 Headless Chrome and python-pptx runs reused from locked v1.5.2 fast baselines",
     "gate1_live_panel_v1_5": {
       "suite": "gate1_doc_20",
       "gate_status": "GO",
@@ -3347,6 +3357,7 @@
     },
     "gate1_live_panel_v1_5_source": "gate1_panel_v1_7_1_s8_flagship_summary.json",
     "gate1_live_panel_v1_5_label": "v1.7.1 flagship",
+    "gate1_live_panel_v1_5_reuse_note": "48 Headless Chrome and python-pptx runs reused from locked v1.6.2 flagship baselines",
     "gate1_live_panel_v1_5_status": "complete"
   },
   "variants": [
@@ -3361,7 +3372,7 @@
       "replaces": "Custom one-off agent servers, inconsistent errors, and unverified outputs",
       "tier": "Foundation",
       "language_stack": "Rust workspace (6 WASM-clean crates: history, checks, metadata, proofs, server, core)",
-      "summary": "Gives every tool in this organization the same four commands (eval, inspect, tx, export), automatic rollback when an edit breaks checks, fast PNG preview grids, Day-1 WASM host seams (AssetStore, Clock), 25 canonical diagnostic codes (including Tufte scale/encoding checks), and companion .sculta-meta.json files that share bounds and colors across tools.",
+      "summary": "Gives every tool in this suite the same four commands (eval, inspect, tx, export), automatic rollback, and fast PNG preview grids. It also provides 25 canonical diagnostic codes (including chart scale checks) and companion .sculta-meta.json sidecars that share bounds and colors across tools.",
       "how_it_works": "Every tool plugs into the same small engine instead of inventing its own interface. Upfront instructions sent to an AI agent stay under 1,000 tokens, and extra docs load only when asked. When a build fails a rule, the engine restores the last working snapshot in milliseconds, so bad edits never stick.",
       "use_cases": [
         "Give any new sculta tool automatic undo and rollback on broken edits with minimal extra code.",
@@ -3395,8 +3406,8 @@
       "replaces": "Fragile python-pptx pixel math, verbose LaTeX, and slow headless Chrome PDF runs",
       "tier": "Tier 2 \u00b7 Typst + built-in @sculta/doc helpers",
       "language_stack": "Pure-Rust Typst 0.15.1 + bundled open fonts (IBM Plex, JetBrains Mono) + layout checker + Stage 1.6 Tufte & Stage 1.7 craft",
-      "summary": "Turns concise text files into polished PDF, SVG, and PNG documents in a few milliseconds (87/87 tests, 595 MCP tokens). Stage 1.6 adds exact-zero #bar-chart, #dot-interval, #sparkline, #slopegraph, #small-multiples, and SCALE_INTEGRITY guards; Stage 1.7.1 adds executive cover KPI strips, connected milestone tracks, borderless numbered rule cards, hero poster headers, and refined dark-theme contrast. Before returning a file, it measures the exact position, size, and contrast of every text line, image, and box so broken slides are caught immediately.",
-      "how_it_works": "AI models already know how to write Typst, so Sculta-Doc layers simple helpers (#cover-slide, #metric, #bar-chart, #card) on top and runs Typst right inside Rust without launching Chrome. After layout, it walks the finished page geometry directly to flag text spillover, overlaps, unreadable contrast, and tiny fonts, then sends back a compact PNG grid so the agent can verify the result at a glance.",
+      "summary": "Turns concise text files into polished slide decks, technical briefs, and A1 posters in milliseconds (595 MCP prompt tokens). Built-in helpers cover exact-zero bar charts, confidence-interval dot plots, sparklines, slopegraphs, small multiples, cover KPI strips, milestone tracks, and WCAG AA dark themes. Before saving a file, it measures every text line, image, and box so broken layouts are rejected immediately.",
+      "how_it_works": "AI models already know how to write Typst, so Sculta-Doc layers concise helpers (#cover-slide, #metric, #bar-chart, #card) on top and runs Typst right inside Rust without launching Chrome. After layout, it walks the finished page geometry to flag spillover, overlaps, low contrast, and tiny fonts. It then returns a compact PNG grid so the agent can check the result at a glance.",
       "use_cases": [
         "Create 16:9 or 4:3 pitch, launch, and status decks with clean cover cards, bar charts, timelines, and page footers.",
         "Write 2-page technical briefs, incident reports, and hardware lists on Letter or A4 paper with crisp tables and code labels.",
@@ -3419,7 +3430,7 @@
         "No internet package downloads",
         "No slide animations (planned for Sculta-Motion)"
       ],
-      "gate_threshold": "At least 50\u00d7 faster than Chrome PDF+PNG, half the tokens, 95%+ independent PDF pass, and oracle-gated blind visual quality matching Chrome (v2 Gate 1: 0 credit on oracle fail/timeout).",
+      "gate_threshold": "At least 50\u00d7 faster than Headless Chrome PDF+PNG, half the tokens, 95%+ independent PDF pass, and visual quality matching Headless Chrome when failed or timed-out runs score 0 (v2 Gate 1).",
       "repo_url": "https://github.com/sculta-variants/sculta-doc",
       "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/01-sculta-doc-brief.md",
       "extra_links": [
@@ -3436,13 +3447,13 @@
       "status": "Built \u00b7 Systems PASS",
       "state": "active",
       "maturity": "built",
-      "in_progress_note": "Phases 2.1\u20132.4 systems gate PASS across all 5 packs (figure, arch, plan, cad2d, wire): 25/25 independent usvg/resvg SVG oracle, 4/4 ezdxf DXF oracle, 25/25 sidecars, 0.0% structural defects, and 8.10 ms warm p50. Live multi-provider Gate 2 agent panel is PENDING \u2014 Quota-Gated (D-012, 2026-12-22T04:46:41Z).",
+      "in_progress_note": "Phases 2.1\u20132.4 systems gate PASS across all 5 packs (figure, arch, plan, cad2d, wire): 25/25 independent usvg/resvg SVG oracle, 4/4 ezdxf DXF oracle, 25/25 sidecars, 0.0% structural defects, and 8.10 ms warm p50. Live multi-provider Gate 2 agent panel is PENDING \u2014 Quota-Gated (deferred Dec 22, 2026 pending provider quota reset).",
       "role": "Clean technical diagrams, system maps, floor plans, 2D CAD, and wireframes",
       "replaces": "Guessing raw SVG coordinates, cramped Mermaid graphs, and fragile drawing scripts",
       "tier": "Tier 3 \u00b7 Short directional layout language",
       "language_stack": "Pure-Rust 3-crate WASM-clean workspace (sculta-scene2d, sculta-route, sculta-2d): cosmic-text glyph sizing, kasuari QuickXplain solver, Hanan A* router, rstar labeler, 5 domain packs, R2010 AC1024 DXF writer",
-      "summary": "Lets an agent describe relationships (or opt into layout(\"layered\", dir=\"lr\") auto-arrangement) instead of guessing x/y numbers, then computes sized boxes, obstacle-avoiding bus-bundled arrows, and non-overlapping labels (339/339 default, 316/316 no-default, 9/9 release tests; 515 MCP tokens; 182 raw / 227 JSON grammar tokens; Gate 2 systems 25/25 SVG & 4/4 DXF at 8.10 ms warm p50; WASM_TREE_CLEAN).",
-      "how_it_works": "Models struggle with exact 2D coordinates because they cannot see text widths while writing code. The tool measures every label first with cosmic-text, seeds optional hierarchical ranks via Sugiyama, solves relative placement constraints with deterministic dyadic strengths and QuickXplain conflict reporting, routes orthogonal connectors around obstacles with parallel bus bundling (Hanan A*), places labels through an rstar multi-slot solver, and verifies collisions and contrast before export across all 5 packs.",
+      "summary": "Lets an agent describe relationships (or opt into layout(\"layered\", dir=\"lr\") auto-arrangement) instead of guessing x/y numbers. It computes sized boxes, obstacle-avoiding bundled arrows, and non-overlapping labels across 5 packs plus R2010 DXF export (515 MCP tokens; 182 raw / 227 JSON grammar tokens; Gate 2 systems 25/25 SVG & 4/4 DXF at 8.10 ms warm p50).",
+      "how_it_works": "Models struggle with exact 2D coordinates because they cannot see rendered text widths while writing code. Sculta-2D measures every label first, solves relative placement constraints (and pinpoints the exact rule causing any conflict), and routes orthogonal arrows around boxes with clean parallel bundling. Before exporting, it places labels out of the way and checks collisions, contrast, and pack-specific rules.",
       "use_cases": [
         "Technical diagrams (figure pack): state machines, layered DAGs, grouped signal paths, and callouts with clean labels.",
         "System maps (arch pack): cloud networks, trust zones, and queues checked for unencrypted crossings or single points of failure.",
@@ -3464,7 +3475,7 @@
         "No .dwg, .ai, or .fig round-tripping",
         "No interactive drawing window"
       ],
-      "gate_threshold": "Systems gate PASS (0.0% defects across 25 tasks, 8.10 ms warm p50). Live agent panel (\u22653\u00d7 fewer retries vs raw SVG, beats d2 blind rubric) PENDING \u2014 Quota-Gated (D-012, 2026-12-22T04:46:41Z).",
+      "gate_threshold": "Systems gate PASS (0.0% defects across 25 tasks, 8.10 ms warm p50). Live agent panel (\u22653\u00d7 fewer retries vs raw SVG, beats D2 blind rubric) is PENDING \u2014 Quota-Gated (deferred Dec 22, 2026 pending provider quota reset).",
       "repo_url": "https://github.com/sculta-variants/sculta-2d",
       "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/02-sculta-2d-brief.md",
       "extra_links": [
@@ -3494,7 +3505,7 @@
       "tier": "Tier 3 \u00b7 Symbolic pin-to-net language",
       "language_stack": "Planned single-package 4-stage compiler: typed part catalog, Semantic Netlist IR, sculta-route (schematics only), pluggable Pathfinder/Specctra PCB routing, Board IR physics-proxy lints",
       "summary": "One package organized into four compiler stages over two internal IRs (Semantic Netlist IR and 2.5D Placed/Routed Board IR). Lets an agent wire electronic parts by pin name, validate electrical rules and physics-proxy hazards, and export deterministic-UUID KiCad and factory board files.",
-      "how_it_works": "Stage 1 resolves a closed-world typed part catalog into Semantic Netlist IR for ERC and projects readable schematics via sculta-route + sculta-scene2d. Stage 2 runs 2.5D placement with bidirectional 3D keepouts exchanged with 3D sculta. Stage 3 pairs physics-critical pre-routing with pluggable general routing (pure-Rust Pathfinder or Specctra DSN/SES) and 2.5D copper pours. Stage 4 audits DRC and physics-proxy rules identically on internal or externally routed .kicad_pcb files paired with .sculta-meta.json.",
+      "how_it_works": "The planned compiler validates a typed part catalog into a semantic netlist for electrical checks and draws readable schematics with Sculta-2D's router. Next, it places parts in 2.5D around 3D sculta keepouts, routes critical traces first, and adds copper pours. A final audit stage runs the same clearance and physics-proxy checks on both generated and manually routed .kicad_pcb files.",
       "use_cases": [
         "Wire microcontrollers, USB-C ports, and power regulators against a typed part catalog with automatic voltage-domain checks.",
         "State decoupling, differential-pair, hot-loop, and Kelvin sense rules directly in the DSL.",
@@ -3537,7 +3548,7 @@
       "tier": "Tier 3 \u00b7 Timeline animation language",
       "language_stack": "Planned reuse of sculta-core + Sculta-2D shapes + fast parallel CPU frame rendering",
       "summary": "Designed to animate shapes from Sculta-2D, charts, or images on a clean timeline, catching unreadable flashing captions and overlapping objects before rendering video.",
-      "how_it_works": "Video tools usually force you to wait seconds or minutes just to spot a label flashing too fast. By checking every frame mathematically in Rust, we expect to flag collisions, sudden jumps, and text that stays on screen too briefly for humans to read, returning a quick storyboard strip before encoding MP4.",
+      "how_it_works": "Video tools usually force you to wait seconds or minutes just to spot a label flashing too fast. By checking every frame mathematically in Rust, we expect to flag collisions, sudden jumps, and brief text. Agents receive a quick storyboard strip before committing to MP4 encoding.",
       "use_cases": [
         "Turn a system diagram from Sculta-2D into a short narrated walkthrough highlighting each data step.",
         "Line up visual cuts and caption timings directly to beat cues from Sculta-Audio.",
@@ -3673,7 +3684,7 @@
       "tier": "Tier 2 \u00b7 JSON manifest + simple adapter hook",
       "language_stack": "Planned manifest reader + fast CPU depth renderer + Sculta-2D label routing",
       "summary": "Picks clear camera angles, cutaways, and clean 2D callout labels for static 3D mechanical assemblies or educational anatomy atlases without forcing apps to rewrite in Rust.",
-      "how_it_works": "Choosing a clear camera angle by guessing x/y/z coordinates is slow in headless browsers. By checking which parts hide behind others on the CPU, the tool could pick angles where key parts stay visible, keep labels from overlapping or clipping on both wide and phone screens, and send simple camera JSON back to any existing viewer.",
+      "how_it_works": "Choosing a clear camera angle by guessing x/y/z coordinates is slow in headless browsers. By checking part occlusion on the CPU, Sculta-Stage could pick angles where key pieces stay visible and keep labels from clipping on wide or phone screens. It then sends compact camera JSON presets back to any existing viewer.",
       "use_cases": [
         "Mechanical assemblies: frame exploded 3D sculta product models cleanly for both desktop and mobile viewports.",
         "Educational atlases: compose non-clinical anatomy views with cutaways and tidy pointer labels.",
@@ -3708,7 +3719,7 @@
       "tier": "Tier 1 \u00b7 Wraps DuckDB and SQLite SQL",
       "language_stack": "Planned read-only SQL runner + empty/null/row-cap checks + metadata export",
       "summary": "Lets an agent explore frozen local data files (.duckdb, .sqlite, .parquet) using small schema summaries and safe SQL queries, outputting tidy slices ready for charts and tables.",
-      "how_it_works": "Passing giant tables into an AI prompt wastes tokens and causes mistakes. By keeping queries strictly read-only against local snapshot files and checking for empty results, missing keys, and runaway row counts, it would hand clean, labeled summaries straight to Sculta-Viz and Sculta-Doc.",
+      "how_it_works": "Passing giant tables into an AI prompt wastes tokens and causes mistakes. Read-only queries against local snapshot files guard against empty results, missing keys, and runaway row counts. Tidy, labeled slices feed straight into Sculta-Viz and Sculta-Doc.",
       "use_cases": [
         "Inspect large local benchmark or log files without overloading an agent's context window.",
         "Save named intermediate query steps with clear history across multi-step analyses.",
@@ -3740,7 +3751,7 @@
       "tier": "Tier 1.5 \u2192 Tier 2 \u00b7 HTML/CSS + policy",
       "language_stack": "Planned pure-Rust blitz-dom/stylo + taffy + parley wrapper; optional compile-away <sc-*>",
       "summary": "Low-priority Stage 3E appendix parked behind Stage 3D. Wraps an off-the-shelf Rust HTML/CSS layout subset with a policy manifest to verify multi-viewport layout, accessibility, design tokens, broken refs, and two-plane contrast before serving zero-build static bundles.",
-      "how_it_works": "Models already write strong HTML/CSS, so Step 1 (Tier 1.5) adds zero new authoring syntax \u2014 just a compact sculta-web.json / DESIGN.md policy manifest declaring breakpoints, planes, and finite UI states. Step 2 (optional Tier 2 <sc-*> compile-away elements) unlocks only if Step 1 reveals recurring ARIA or token drift.",
+      "how_it_works": "Models already write strong HTML/CSS, so Step 1 (Tier 1.5) adds zero new authoring syntax. It pairs standard files with a compact sculta-web.json / DESIGN.md manifest declaring breakpoints, color planes, and finite UI states. Step 2 (optional <sc-*> compile-away elements) unlocks only if Step 1 reveals recurring ARIA or token drift.",
       "use_cases": [
         "Verify responsive breakpoints (1440 / 960 / 390 px) and horizontal overflow in milliseconds without launching Chrome.",
         "Catch off-palette colors, broken #fragment anchors, missing assets/fonts, and bundle weight bloat deterministically.",

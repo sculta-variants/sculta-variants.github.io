@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sculta-variants — Verified Decks, Briefs &amp; Drawings for AI Agents</title>
-  <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams across 5 packs plus R2010 DXF, and planned media workflows. Gate 1 (Sculta-Doc) and Gate 2 systems (Sculta-2D: 25/25 SVG, 4/4 DXF, 6.10 ms p50) are verified by independent external oracles.">
-  <meta property="og:title" content="sculta-variants — Decks, Briefs &amp; Drawings Checked Before Delivery">
-  <meta property="og:description" content="Sculta-Doc: 100% pass in v1.5.4 flagship canary (165× faster warm render vs Chrome). Sculta-2D Gate 2 systems PASS: 25/25 SVG, 4/4 DXF, 0% defects, 6.10 ms warm p50.">
+  <title>sculta-variants: Verified Decks, Briefs &amp; Drawings for AI Agents</title>
+  <meta name="description" content="Pure-Rust tools extending sculta beyond 3D into verified slide decks, technical briefs, posters, and 2D diagrams (SVG + DXF). Compact 4-command loop with automatic rollback and external verification.">
+  <meta property="og:title" content="sculta-variants: Decks, Briefs &amp; Drawings Checked Before Delivery">
+  <meta property="og:description" content="Sculta-Doc passes Gate 1 GO (24/24 verified, 2.7× fewer tokens/doc vs Headless Chrome, 121× faster warm render). Sculta-2D Gate 2 systems PASS (25/25 SVG, 4/4 DXF, 8.10 ms warm p50).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sculta-variants.github.io/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div id="sync-notice" class="sync-notice" hidden>Showing embedded baseline snapshot because <code>data/status.json</code> could not be loaded. Serve over HTTP to load live updates.</div>
+  <div id="sync-notice" class="sync-notice" hidden>Live benchmark data couldn't load — showing a saved snapshot. Reload to retry (if previewing local files from disk, serve over HTTP).</div>
 
   <section class="hero-field" aria-label="Suite overview and interactive 4-command workflow">
     <div class="shell">
@@ -47,7 +47,7 @@
           <div class="nav-meta">
             <span class="license-stamp">AGPL-3.0-ONLY</span>
             <a class="nav-github" href="https://github.com/sculta-variants" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
+              <span>GitHub</span><span class="sr-only"> (opens in new tab)</span>
               <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M5 11L11 5M6.5 5H11V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
               </svg>
@@ -60,29 +60,29 @@
         <div class="hero-thesis">
           <h1>Decks, briefs &amp; drawings<br>checked before delivery.</h1>
           <p class="hero-lede">
-            Pure-Rust tools extending <code>sculta</code> beyond 3D into slide decks, technical briefs, posters, constraint-driven 2D diagrams (5 domain packs + R2010 DXF), and planned media workflows. AI agents use one compact 4-command loop that catches broken layouts in milliseconds and rolls back bad edits automatically; outputs are verified by independent external checkers (Gate 1 Poppler/PPTX + Gate 2 <code>usvg</code>/<code>resvg</code> &amp; <code>ezdxf</code> systems PASS; live Stage 2 agent panel pending quota).
+            Pure-Rust tools extending <code>sculta</code> beyond 3D into slide decks, technical briefs, posters, and constraint-driven 2D diagrams (SVG + DXF). AI agents use one 4-command loop that catches broken layouts in milliseconds and rolls back bad edits automatically.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#try-sculta">Try Sculta-Doc / 2D</a>
+            <a class="btn btn-primary" href="#try-sculta">Install &amp; Quickstart</a>
             <a id="cta-benchmarks" class="btn btn-ghost" href="#benchmarks">See Real-World Results</a>
-            <a class="btn btn-ghost" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Read White Paper</a>
+            <a class="btn btn-ghost" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Read White Paper<span class="sr-only"> (opens in new tab)</span><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
           </div>
           <div class="hero-kpis" id="hero-kpis">
             <div>
-              <div class="hkpi-val" data-kpi="live-pass">100% (9/9)</div>
-              <div class="hkpi-lbl" data-kpi-lbl="live-pass">Verified pass (v1.5.4 flagship canary)</div>
+              <div class="hkpi-val" data-kpi="live-pass">100% (24/24)</div>
+              <div class="hkpi-lbl" data-kpi-lbl="live-pass">Verified pass (v1.7.1 flagship)</div>
             </div>
             <div>
-              <div class="hkpi-val" data-kpi="tok-ratio">2.5×</div>
+              <div class="hkpi-val" data-kpi="tok-ratio">2.7×</div>
               <div class="hkpi-lbl">Fewer tokens/doc vs Chrome</div>
             </div>
             <div>
-              <div class="hkpi-val" data-kpi="doc-speedup">165×</div>
+              <div class="hkpi-val" data-kpi="doc-speedup">121×</div>
               <div class="hkpi-lbl">Faster warm render vs Chrome</div>
             </div>
             <div>
               <div class="hkpi-val" data-kpi="gate2-sys">25/25</div>
-              <div class="hkpi-lbl" data-kpi-lbl="gate2-sys">Sculta-2D Gate 2 (6.1 ms p50)</div>
+              <div class="hkpi-lbl" data-kpi-lbl="gate2-sys">Sculta-2D Gate 2 (8.1 ms p50)</div>
             </div>
           </div>
         </div>
@@ -90,7 +90,7 @@
         <aside class="schematic-frame" id="how-it-works" aria-label="Interactive 4-command workflow diagram">
           <div class="schematic-head">
             <span>FIG 1 · 4-Command Workflow</span>
-            <span id="schematic-metric">5.42 ms median render</span>
+            <span id="schematic-metric">7.59 ms median render</span>
           </div>
 
           <svg class="tx-svg tx-svg-desktop" viewBox="0 0 600 252" role="img" aria-labelledby="tx-svg-title tx-svg-desc">
@@ -156,13 +156,13 @@
               <text x="543" y="129" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">file + sidecar</text>
             </g>
 
-            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external check">
+            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect external verification">
               <rect x="14" y="208" width="572" height="32" fill="#0b2442" stroke="rgba(214,236,255,0.44)" stroke-width="1"/>
               <line x1="205" y1="208" x2="205" y2="240" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
               <line x1="395" y1="208" x2="395" y2="240" stroke="rgba(214,236,255,0.32)" stroke-width="1"/>
               <text x="109.5" y="227.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">EXIT: 0 · 1 · 2 · 3</text>
               <text x="300" y="227.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">.sculta-meta.json v1.0</text>
-              <text x="490.5" y="227.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">INDEPENDENT CHECK</text>
+              <text x="490.5" y="227.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">EXTERNAL VERIFY</text>
             </g>
           </svg>
 
@@ -229,9 +229,9 @@
               <text x="95" y="248.5" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.8" text-anchor="middle">rollback · exit 1/3</text>
             </g>
 
-            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect independent external check">
+            <g class="svg-node" data-step="oracle" tabindex="0" role="button" aria-label="Inspect external verification">
               <rect x="184" y="232" width="162" height="26" fill="#0b2442" stroke="rgba(214,236,255,0.5)" stroke-width="1.1"/>
-              <text x="265" y="248.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.8" text-anchor="middle">INDEPENDENT CHECK</text>
+              <text x="265" y="248.5" fill="#eef6ff" font-family="JetBrains Mono, monospace" font-size="9.8" text-anchor="middle">EXTERNAL VERIFY</text>
             </g>
 
             <text x="180" y="284" fill="#bfd7ee" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">EXIT: 0 · 1 · 2 · 3  |  .sculta-meta.json v1.0</text>
@@ -243,7 +243,7 @@
             <button class="flow-btn" type="button" data-step="tx" aria-pressed="false">tx</button>
             <button class="flow-btn" type="button" data-step="export" aria-pressed="false">export</button>
             <button class="flow-btn" type="button" data-step="rollback" aria-pressed="false">Rollback</button>
-            <button class="flow-btn" type="button" data-step="oracle" aria-pressed="false">Check</button>
+            <button class="flow-btn" type="button" data-step="oracle" aria-pressed="false">Verify</button>
           </div>
 
           <div class="flow-readout" aria-live="polite">
@@ -262,14 +262,14 @@
         <div class="plate">
           <div class="plate-head">
             <h2 class="plate-title">Plate A · Agent Outcomes</h2>
-            <span class="plate-sub" id="opening-agent-sub">canary · n = 27</span>
+            <span class="plate-sub" id="opening-agent-sub">v1.7.1 flagship · n = 72</span>
           </div>
 
           <div id="opening-agent-bars">
             <div class="bar-row">
               <div class="bar-meta">
                 <span>Sculta-Doc (verified pass)</span>
-                <span class="bar-val">100.0% · 9/9</span>
+                <span class="bar-val">100.0% · 24/24</span>
               </div>
               <div class="bar-track" aria-hidden="true">
                 <div class="bar-fill pass" style="width: 100%;"></div>
@@ -277,8 +277,8 @@
             </div>
             <div class="bar-row">
               <div class="bar-meta">
-                <span>Headless Chrome HTML (pass)</span>
-                <span class="bar-val">66.7% · 6/9</span>
+                <span>Headless Chrome (pass)</span>
+                <span class="bar-val">66.7% · 16/24</span>
               </div>
               <div class="bar-track" aria-hidden="true">
                 <div class="bar-fill muted" style="width: 66.7%;"></div>
@@ -287,16 +287,16 @@
             <div class="bar-row">
               <div class="bar-meta">
                 <span>python-pptx (pass)</span>
-                <span class="bar-val">22.2% · 2/9</span>
+                <span class="bar-val">25.0% · 6/24</span>
               </div>
               <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill iterate" style="width: 22.2%;"></div>
+                <div class="bar-fill iterate" style="width: 25%;"></div>
               </div>
             </div>
           </div>
 
           <p class="axis-note" id="opening-agent-note">
-            Across Claude, Codex, and Antigravity: 9,594 tokens per valid doc (vs 24,316 Chrome) and 4.24/5 visual score (vs 4.44 Chrome). Render speed: 5.42 ms vs 894.22 ms (165×). 18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines. Source: <code>gate1_panel_v1_5_4_canary_summary.json</code>.
+            Across Claude, Codex, and Antigravity: 10,942 tokens per valid doc (vs 29,479 Headless Chrome) and 4.29/5 visual with failure penalty (vs 3.06 Headless Chrome; raw 4.29 vs 4.39). Render speed: 7.59 ms vs 918.76 ms (121×). 48 Headless Chrome and python-pptx runs reused from locked v1.6.2 flagship baselines. Source: <code>gate1_panel_v1_7_1_s8_flagship_summary.json</code>.
           </p>
         </div>
 
@@ -322,13 +322,13 @@
               </tr>
               <tr>
                 <td><a href="#waves">Stage 1</a></td>
-                <td><span class="stamp stamp-iterate">Built · Baseline</span></td>
+                <td><span class="stamp stamp-done">Built · Closed via 1.7.1</span></td>
                 <td>72-run baseline (95.8% pass)</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 1.5</a></td>
-                <td><span class="stamp stamp-iterate">Built · Provisional</span></td>
-                <td>Polish, Tufte micro-visuals &amp; recipes</td>
+                <td><span class="stamp stamp-done">Built · GO</span></td>
+                <td>Gate 1 GO, Tufte visuals &amp; craft</td>
               </tr>
               <tr>
                 <td><a href="#waves">Stage 2</a></td>
@@ -344,7 +344,7 @@
           </table>
 
           <p class="axis-note" id="opening-live-note">
-            Solid stamps mark working code you can run today (blue = active build in progress). Dashed stamps mark planned designs that have not been built or tested yet.
+            Solid stamps mark working code you can run today (blue = active build in progress). Dashed stamps mark notional designs that have not been built or tested yet.
           </p>
         </div>
 
@@ -379,7 +379,7 @@
             </p>
             <div class="tb-foot">
               <span>AGPL-3.0-ONLY</span>
-              <span id="tb-updated">SHEET 01 · 2026-12-22</span>
+              <span id="tb-updated">SHEET 01 · 2026-12-23</span>
             </div>
           </div>
         </aside>
@@ -391,17 +391,18 @@
       <div class="shell">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="specimens-heading">Real Outputs From Sculta-Doc &amp; Sculta-2D</h2>
+            <h2 id="specimens-heading">Sample Outputs From Sculta-Doc &amp; Sculta-2D</h2>
             <span class="sheet-tag">SHEET 01B · VERIFIED PROOFS</span>
           </div>
           <p class="section-note">
-            Every preview below came directly out of <code>sculta-doc</code> or <code>sculta-2d</code> with zero manual touch-ups. Click any plate to inspect it full size.
+            Compiled straight from checked-in showcase files with zero post-export touch-ups. Click any plate to inspect full size and build proof. Unedited AI agent runs are benchmarked in <a href="#benchmarks">Sheet 02</a> below.
           </p>
         </div>
 
         <div class="specimen-grid" id="specimen-grid"></div>
 
         <div class="quickstart-band" id="try-sculta" aria-labelledby="try-heading">
+          <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
           <div class="quickstart-head">
             <div class="quickstart-head-top">
               <h3 id="try-heading">Try Sculta-Doc &amp; Sculta-2D Today</h3>
@@ -424,7 +425,7 @@ printf '%s\n' '#import "@sculta/doc:0.1.0": *' \
   '#doc-setup[#cover-slide(title: "Hello")]' &gt; deck.typ
 ./target/release/sculta-doc eval deck.typ \
   --out deck.pdf --out proof.png --pages grid</code></pre>
-              <p class="quickstart-note">Exit <code>0</code> saves the file (warnings allowed). Exit <code>3</code> rejects broken output. Pass <code>--root &lt;dir&gt;</code> when embedding local charts/assets, run <code>sculta-doc spec --topic recipes</code> for starter examples, or use the <a href="https://github.com/sculta-variants/sculta-doc/blob/main/skills/sculta-doc-migrate/SKILL.md" target="_blank" rel="noopener noreferrer"><code>sculta-doc-migrate</code> skill</a> to re-author existing <code>.pptx</code>/<code>.docx</code>/<code>.md</code> files.</p>
+              <p class="quickstart-note">Exit <code>0</code> saves the file (warnings allowed). Exit <code>3</code> rejects broken output and keeps your last good draft. Pass <code>--root &lt;dir&gt;</code> when embedding local charts/assets, run <code>sculta-doc inspect --topic recipes</code> for starter examples, or use the <a href="https://github.com/sculta-variants/sculta-doc/blob/main/skills/sculta-doc-migrate/SKILL.md" target="_blank" rel="noopener noreferrer"><code>sculta-doc-migrate</code> skill</a> to re-author existing <code>.pptx</code>/<code>.docx</code>/<code>.md</code> files.</p>
             </div>
             <div class="quickstart-pane">
               <div class="quickstart-pane-head">
@@ -453,7 +454,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
 ./target/release/sculta-2d inspect --topic pack:arch
 ./target/release/sculta-2d eval ./diagram.pipe --root . --strict \
   --out ./diagram.svg --out ./diagram.png</code></pre>
-              <p class="quickstart-note">Five built-in packs: <code>figure</code>, <code>arch</code>, <code>plan</code>, <code>cad2d</code> (add <code>--out ./part.dxf</code> for R2010 <code>AC1024</code>), and <code>wire</code>. Exit <code>0</code> writes the deliverable plus <code>.sculta-meta.json</code>; exit <code>3</code> rolls back strict lint failures.</p>
+              <p class="quickstart-note">Five built-in packs: <code>figure</code>, <code>arch</code>, <code>plan</code>, <code>cad2d</code> (add <code>--out ./part.dxf</code> for R2010 <code>AC1024</code>), and <code>wire</code>. Exit <code>0</code> writes the deliverable plus <code>.sculta-meta.json</code>; exit <code>3</code> rejects broken output and keeps your last good draft.</p>
             </div>
             <div class="quickstart-pane">
               <div class="quickstart-pane-head">
@@ -484,7 +485,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
             <span class="sheet-tag">SHEET 02 · REV 2.4</span>
           </div>
           <p class="section-note">
-            Every bar starts at zero with clear units and run counts. External PDF, PowerPoint, SVG, and DXF checkers score every deliverable; tools never grade themselves. Reports: <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a> · <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/17-gate2-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 2 Report</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/GATE2_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Gate 2 Runbook</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/BATCHED_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Gate 1 Runbook</a> · <a href="./data/status.json">Snapshot JSON</a>.
+            Every bar starts at zero with clear units and run counts. External PDF, PowerPoint, SVG, and DXF checkers (called oracles in our reports) verify every deliverable; tools never grade themselves. Reports: <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/05-gate1-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 1 Report</a> · <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/17-gate2-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 2 Report</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/GATE2_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Gate 2 Runbook</a> · <a href="https://github.com/sculta-variants/sculta-bench/blob/main/BATCHED_CERTIFICATION.md" target="_blank" rel="noopener noreferrer">Gate 1 Runbook</a> · <a href="./data/status.json">Snapshot JSON</a>.
           </p>
         </div>
 
@@ -499,7 +500,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
         <div id="panel-live" class="tab-panel" role="tabpanel" aria-labelledby="tab-panel">
           <div class="runset-bar">
             <div class="filter-group" role="group" aria-label="Select live benchmark run set">
-              <button class="filter-btn" type="button" data-runset="latest" aria-pressed="true" id="runset-latest-btn">v1.5.4 flagship canary (27 runs)</button>
+              <button class="filter-btn" type="button" data-runset="latest" aria-pressed="true" id="runset-latest-btn">v1.7.1 flagship (72 runs)</button>
               <button class="filter-btn" type="button" data-runset="fast" aria-pressed="false" id="runset-fast-btn">v1.5.4 fast canary (27 runs)</button>
               <button class="filter-btn" type="button" data-runset="v1" aria-pressed="false" id="runset-v1-btn">v1.0 Baseline (72 runs)</button>
             </div>
@@ -541,7 +542,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
                   <th>Task Category</th>
                   <th class="num">Tasks</th>
                   <th class="num">Sculta-Doc Median</th>
-                  <th class="num">Chrome PDF+PNG</th>
+                  <th class="num">Headless Chrome PDF+PNG</th>
                   <th class="num">Speedup</th>
                   <th class="num">Verified Pass (Sc / Ch / Px)</th>
                 </tr>
@@ -570,7 +571,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
                   <th class="num">Mean Source Tok</th>
                   <th class="num">SVG / Sidecar</th>
                   <th class="num">DXF (ezdxf)</th>
-                  <th class="num">Baselines (Raw / D2 / DOT / ezdxf)</th>
+                  <th class="num">Baselines (Raw SVG / D2 / Graphviz dot / ezdxf)</th>
                 </tr>
               </thead>
               <tbody id="gate2-pack-tbody"></tbody>
@@ -691,12 +692,12 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
 
         <div class="binder-toolbar">
           <div class="filter-group" role="group" aria-label="Filter variants by status">
-            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 11</button>
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (11)</button>
             <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">Built (3)</button>
-            <button class="filter-btn" type="button" data-filter="stage-2" aria-pressed="false">Stage 2 · Active (1)</button>
-            <button class="filter-btn" type="button" data-filter="stage-3" aria-pressed="false">Notional · Concept (8)</button>
+            <button class="filter-btn" type="button" data-filter="stage-2" aria-pressed="false">Active Stage 2 (1)</button>
+            <button class="filter-btn" type="button" data-filter="stage-3" aria-pressed="false">Notional (8)</button>
           </div>
-          <button class="btn btn-vellum-ghost" type="button" id="toggle-binder-mode">Expand All Specs</button>
+          <button class="btn btn-vellum-ghost" type="button" id="toggle-binder-mode">Show All Specs</button>
         </div>
 
         <div id="binder-single" class="binder-layout">
@@ -717,7 +718,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
             <span class="sheet-tag">SHEET 04B · LANGUAGE REGISTRY</span>
           </div>
           <p class="section-note">
-            Pretraining exposure does not equal synthesis reliability. This registry tracks every intent language, syntax and computability class, shared narrow-waist IR, and external oracle—audited for declared metadata and containment keywords by <code>scripts/query_language_map.py audit-power</code>.
+            Models know HTML and Python well, yet still ship broken layouts. This registry tracks each authoring language's expressiveness, intermediate checks, and external verifier (audited by <code>scripts/query_language_map.py audit-power</code>).
           </p>
         </div>
 
@@ -725,7 +726,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
           <div class="filter-group" role="group" aria-label="Filter lowering paths by status">
             <button class="filter-btn" type="button" data-map-filter="all" aria-pressed="true">All Paths</button>
             <button class="filter-btn" type="button" data-map-filter="built" aria-pressed="false">Built</button>
-            <button class="filter-btn" type="button" data-map-filter="planned" aria-pressed="false">Planned</button>
+            <button class="filter-btn" type="button" data-map-filter="planned" aria-pressed="false">Notional</button>
             <button class="filter-btn" type="button" data-map-filter="baseline" aria-pressed="false">Baselines</button>
           </div>
           <span class="plate-sub" id="lowering-summary-sub">Loading registry…</span>
@@ -740,11 +741,19 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
             </div>
             <div>
               <dt>Solved IR</dt>
-              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes — checked by automatic rules before saving final files.</dd>
+              <dd>The concrete, laid-out internal snapshot produced after the tool computes sizes, positions, and routes, checked by automatic rules before saving final files.</dd>
             </div>
             <div>
               <dt>Narrow-Waist IR</dt>
               <dd>A small shared internal format that lets several authoring tools reuse the same layout checks, label placement, and file exporters without custom pair-by-pair glue.</dd>
+            </div>
+            <div>
+              <dt>Model Familiarity</dt>
+              <dd>How common the authoring language is in AI training data (High, Medium, or Low). High familiarity alone does not prevent layout bugs without deterministic checks.</dd>
+            </div>
+            <div>
+              <dt>Fan-In / Fan-Out</dt>
+              <dd>Shows how many authoring tools feed into a shared internal format (fan-in) and how many output formats it exports (fan-out).</dd>
             </div>
           </dl>
         </details>
@@ -769,7 +778,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
 
         <p class="sr-only" id="lowering-status" role="status" aria-live="polite"></p>
         <div class="lowering-detail" id="lowering-detail">
-          <p class="lowering-detail-empty">Select any lowering path row above (click, Enter, or Space) to inspect its solver value-add, containment notes, sidecar, and replaced baselines.</p>
+          <p class="lowering-detail-empty">Select any lowering path row above (click, Enter, or Space) to inspect what the solver adds, containment controls, sidecar, and replaced baselines.</p>
         </div>
 
         <div class="plates-2col lowering-plates">
@@ -798,8 +807,8 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
             </p>
           </div>
           <div class="lowering-callout-actions">
-            <a class="btn btn-vellum" id="wp-plan-link" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Read Research White Paper</a>
-            <a class="btn btn-vellum-ghost" id="lm-json-link" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">View language-map.json</a>
+            <a class="btn btn-vellum" id="wp-plan-link" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Read Research White Paper<span class="sr-only"> (opens in new tab)</span><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+            <a class="btn btn-vellum-ghost" id="lm-json-link" href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">View language-map.json<span class="sr-only"> (opens in new tab)</span><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
           </div>
         </div>
       </div>
@@ -863,7 +872,7 @@ cd sculta-2d &amp;&amp; cargo build --locked --release -p sculta-2d --features c
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/17-gate2-benchmark-report.md" target="_blank" rel="noopener noreferrer">Gate 2 Report</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/10-research-whitepaper.md" target="_blank" rel="noopener noreferrer">Research White Paper</a>
         <a href="https://github.com/sculta-variants/sculta-variants/blob/main/docs/language-map.json" target="_blank" rel="noopener noreferrer">Language Map</a>
-        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-22</span>
+        <span class="mono" id="footer-sync-ts">SYNC: 2026-12-23</span>
       </div>
     </div>
   </footer>
