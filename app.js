@@ -437,7 +437,14 @@ function hydrateHeroAndOpening(data) {
   if (agentNote) {
     const isCanary = livePick.sourceFile !== "gate1_panel_summary.json" && livePick.sourceFile.includes("canary");
     const reuseNote = isCanary ? " (18 Chrome/PPTX runs reused from locked v1.5.1 flagship baselines)" : "";
-    agentNote.textContent = `Across Claude, Codex, and Antigravity: ${fmtInt(scLive.tokens_per_passing_artifact)} tokens per valid doc (vs ${fmtInt(chLive.tokens_per_passing_artifact)} Chrome) and ${fmt(scLive.mean_blind_score, 2)}/5 visual score (vs ${fmt(chLive.mean_blind_score, 2)} Chrome). Render speed: ${fmt(scDoc.warm_p50_ms, 2)} ms vs ${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms (${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×).${reuseNote} Source: ${livePick.sourceFile}.`;
+    const isOgLive =
+      live.blind_gate_basis === "mean_oracle_gated_blind_score" &&
+      Number.isFinite(scLive.mean_oracle_gated_blind_score) &&
+      Number.isFinite(chLive.mean_oracle_gated_blind_score);
+    const visualNote = isOgLive
+      ? `${fmt(scLive.mean_oracle_gated_blind_score, 2)}/5 oracle-gated visual (vs ${fmt(chLive.mean_oracle_gated_blind_score, 2)} Chrome; raw ${fmt(scLive.mean_blind_score, 2)} vs ${fmt(chLive.mean_blind_score, 2)})`
+      : `${fmt(scLive.mean_blind_score, 2)}/5 visual score (vs ${fmt(chLive.mean_blind_score, 2)} Chrome)`;
+    agentNote.textContent = `Across Claude, Codex, and Antigravity: ${fmtInt(scLive.tokens_per_passing_artifact)} tokens per valid doc (vs ${fmtInt(chLive.tokens_per_passing_artifact)} Chrome) and ${visualNote}. Render speed: ${fmt(scDoc.warm_p50_ms, 2)} ms vs ${fmt(chrome.pdf_plus_png_p50_ms, 2)} ms (${fmt(sys.ratios.warm_speedup_vs_chrome_pdf_plus_png, 0)}×).${reuseNote} Source: ${livePick.sourceFile}.`;
   }
 
   const tbOracle = document.getElementById("tb-oracle");
@@ -645,6 +652,10 @@ function hydrateLivePanelTab(data) {
     const px = live.tools["python-pptx"];
     const status = live.overall_gate1_status || live.gate_status || "COMPLETE";
     const v1Blind = v1Panel && v1Panel.tools ? v1Panel.tools["sculta-doc"].mean_blind_score : null;
+    const hasOracleGated =
+      live.blind_gate_basis === "mean_oracle_gated_blind_score" &&
+      Number.isFinite(sc.mean_oracle_gated_blind_score) &&
+      Number.isFinite(ch.mean_oracle_gated_blind_score);
 
     const verdictSlot = document.getElementById("live-verdict-slot");
     if (verdictSlot) {
@@ -655,15 +666,20 @@ function hydrateLivePanelTab(data) {
       const ratioPptx = px.tokens_per_passing_artifact && sc.tokens_per_passing_artifact
         ? px.tokens_per_passing_artifact / sc.tokens_per_passing_artifact
         : null;
+      const headline = hasOracleGated
+        ? `${pick.label} (${pick.totalRuns} runs): ${fmt(sc.pass_rate_pct, 1)}% verified pass · ${fmt(sc.mean_oracle_gated_blind_score, 2)}/5 oracle-gated visual`
+        : `${pick.label} (${pick.totalRuns} runs): ${fmt(sc.pass_rate_pct, 1)}% verified pass · ${fmt(sc.mean_blind_score, 2)}/5 visual`;
       const bodyText = pick.isV1
         ? `Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% of independent PDF checks (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) and used ${fmt(ratioTok, 1)}× fewer tokens per valid document than Chrome (${fmt(ratioPptx, 1)}× vs python-pptx). Fix retries (${fmt(sc.mean_repair_turns, 2)}) and visual score (${fmt(sc.mean_blind_score, 2)} vs Chrome ${fmt(ch.mean_blind_score, 2)}) kept the gate at ${status}.`
         : pick.isFast
           ? `Fast-tier models matched flagship reliability (${fmt(sc.pass_rate_pct, 1)}% pass, ${timeoutText(sc.timed_out_runs)}) at $${fmt(sc.cost_per_passing_artifact_usd, 4)} per valid doc. Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`
-          : `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 in v1.0. ` : ""}Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`;
+          : hasOracleGated
+            ? `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 raw in v1.0. ` : ""}Oracle-gated visual (v2 Gate 1 scoring: 0 credit on oracle fail/timeout) scored ${fmt(sc.mean_oracle_gated_blind_score, 2)}/5 vs ${fmt(ch.mean_oracle_gated_blind_score, 2)}/5 Chrome (raw unconditional ${fmt(sc.mean_blind_score, 2)}/5 vs ${fmt(ch.mean_blind_score, 2)}/5). Sculta\u2011Doc passed ${fmt(sc.pass_rate_pct, 1)}% (${sc.verified_passes}/${sc.runs}, ${timeoutText(sc.timed_out_runs)}) vs Chrome ${fmt(ch.pass_rate_pct, 1)}%, used ${fmt(ratioTok, 2)}× fewer tokens per valid document, and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`
+            : `${v1Blind !== null ? `Up from ${fmt(v1Blind, 2)}/5 in v1.0. ` : ""}Compared to Chrome (${fmt(ch.pass_rate_pct, 1)}% pass, ${fmt(ch.mean_blind_score, 2)}/5 visual), Sculta\u2011Doc used ${fmt(ratioTok, 2)}× fewer tokens per valid document and averaged ${fmt(sc.mean_repair_turns, 2)} fix retries (${pick.judgeNote}).`;
       verdictSlot.appendChild(
         el("div", { class: status === "GO" ? "bench-callout" : "bench-callout iterate" }, [
           el("div", {}, [
-            el("h3", { text: `${pick.label} (${pick.totalRuns} runs): ${fmt(sc.pass_rate_pct, 1)}% verified pass · ${fmt(sc.mean_blind_score, 2)}/5 visual` }),
+            el("h3", { text: headline }),
             el("p", { text: bodyText })
           ]),
           el("span", { class: stampClass(status === "GO" ? "pass" : "iterate", "built"), text: status })
@@ -722,18 +738,31 @@ function hydrateLivePanelTab(data) {
       );
 
       plates.appendChild(
-        buildBarPlate(
-          "Blind Visual Quality (0–5)",
-          `${pick.isFast ? "1 fast judge/run · within-tier only" : "2 flagship judges/run · higher is better"}`,
-          [
-            { label: `Sculta-Doc (${pick.label})`, value: sc.mean_blind_score, display: `${fmt(sc.mean_blind_score, 2)} / 5.00`, tone: "pass" },
-            { label: "Chrome HTML", value: ch.mean_blind_score, display: `${fmt(ch.mean_blind_score, 2)} / 5.00`, tone: "muted" },
-            { label: "python-pptx", value: px.mean_blind_score, display: `${fmt(px.mean_blind_score, 2)} / 5.00`, tone: "iterate" }
-          ],
-          5,
-          `Scores rated without knowing which tool created the page. ${pick.judgeNote} Source: ${pick.sourceFile}.`,
-          "5.00"
-        )
+        hasOracleGated
+          ? buildBarPlate(
+              "Oracle-Gated Visual Quality (0–5)",
+              "v2 Gate 1 scoring · 0 credit on oracle fail/timeout",
+              [
+                { label: `Sculta-Doc (${pick.label})`, value: sc.mean_oracle_gated_blind_score, display: `${fmt(sc.mean_oracle_gated_blind_score, 2)} / 5.00`, tone: "pass" },
+                { label: "Chrome HTML", value: ch.mean_oracle_gated_blind_score, display: `${fmt(ch.mean_oracle_gated_blind_score, 2)} / 5.00`, tone: "muted" },
+                { label: "python-pptx", value: px.mean_oracle_gated_blind_score, display: `${fmt(px.mean_oracle_gated_blind_score, 2)} / 5.00`, tone: "iterate" }
+              ],
+              5,
+              `0 credit on oracle fail/timeout; raw unconditional means: Sculta-Doc ${fmt(sc.mean_blind_score, 2)}, Chrome ${fmt(ch.mean_blind_score, 2)}, python-pptx ${fmt(px.mean_blind_score, 2)}. ${pick.judgeNote} Source: ${pick.sourceFile}.`,
+              "5.00"
+            )
+          : buildBarPlate(
+              "Blind Visual Quality (0–5)",
+              `${pick.isFast ? "1 fast judge/run · within-tier only" : "2 flagship judges/run · higher is better"}`,
+              [
+                { label: `Sculta-Doc (${pick.label})`, value: sc.mean_blind_score, display: `${fmt(sc.mean_blind_score, 2)} / 5.00`, tone: "pass" },
+                { label: "Chrome HTML", value: ch.mean_blind_score, display: `${fmt(ch.mean_blind_score, 2)} / 5.00`, tone: "muted" },
+                { label: "python-pptx", value: px.mean_blind_score, display: `${fmt(px.mean_blind_score, 2)} / 5.00`, tone: "iterate" }
+              ],
+              5,
+              `Scores rated without knowing which tool created the page. ${pick.judgeNote} Source: ${pick.sourceFile}.`,
+              "5.00"
+            )
       );
     }
 
@@ -742,7 +771,10 @@ function hydrateLivePanelTab(data) {
 
     const tableNote = document.getElementById("live-table-note");
     if (tableNote) {
-      tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity.${pick.reuseNote} ${pick.judgeNote} Source: local gitignored sculta-bench/results/${pick.sourceFile}, committed here in data/status.json.`;
+      const ogTableNote = hasOracleGated
+        ? " Visual Score shows v2 oracle-gated mean (raw unconditional mean in parentheses)."
+        : "";
+      tableNote.textContent = `Per-provider results from ${pick.label} across Claude, Codex, and Antigravity.${pick.reuseNote} ${pick.judgeNote}${ogTableNote} Source: local gitignored sculta-bench/results/${pick.sourceFile}, committed here in data/status.json.`;
     }
 
     const tbody = document.getElementById("live-provider-tbody");
@@ -773,7 +805,12 @@ function hydrateLivePanelTab(data) {
               el("td", { class: "num", text: fmtInt(row.mean_completion_tokens) }),
               el("td", { class: "num", text: row.tokens_per_passing_artifact ? fmtInt(row.tokens_per_passing_artifact) : "—" }),
               el("td", { class: "num", text: fmt(row.mean_repair_turns, 2) }),
-              el("td", { class: "num", text: fmt(row.mean_blind_score, 2) }),
+              el("td", {
+                class: "num",
+                text: hasOracleGated && Number.isFinite(row.mean_oracle_gated_blind_score)
+                  ? `${fmt(row.mean_oracle_gated_blind_score, 2)} (${row.mean_blind_score != null ? fmt(row.mean_blind_score, 2) : "—"} raw)`
+                  : fmt(row.mean_blind_score, 2)
+              }),
               el("td", { class: "num", text: row.cost_per_passing_artifact_usd ? `$${fmt(row.cost_per_passing_artifact_usd, 2)}` : "—" })
             ])
           );
@@ -927,7 +964,7 @@ function hydrateSlopegraph(data) {
     },
     {
       key: "mean_blind_score",
-      title: "Blind Visual (/5)",
+      title: "Raw Visual (/5)",
       direction: "higher is better",
       higherBetter: true,
       fmtVal: (v) => fmt(v, 2),

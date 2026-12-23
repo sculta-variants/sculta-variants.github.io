@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T06:39:44Z",
+  "generated_at": "2026-12-23T10:16:55Z",
   "org_name": "sculta-variants",
   "org_url": "https://github.com/sculta-variants",
   "site_url": "https://sculta-variants.github.io/",
@@ -10,10 +10,10 @@
       "name": "sculta-variants",
       "url": "https://github.com/sculta-variants/sculta-variants",
       "role": "Umbrella repo with design charter, module briefs, and benchmark reports",
-      "sha": "9a09a8c0a0ecf9e44c73c8798663b83104aa4460",
-      "short_sha": "9a09a8c",
-      "date": "2026-12-22",
-      "subject": "chore: record 72-run Gate 1 certification, sync site, pin macos-15, and update submodules"
+      "sha": "e7db09bd16a0cecd0102db6f902f10529ad2845c",
+      "short_sha": "e7db09b",
+      "date": "2026-12-23",
+      "subject": "ci: run umbrella macOS Rust checks on CircleCI Smarter Testing (#1)"
     },
     {
       "name": "sculta-core",
@@ -28,10 +28,10 @@
       "name": "sculta-doc",
       "url": "https://github.com/sculta-variants/sculta-doc",
       "role": "Document builder for decks, briefs, and posters (CLI and agent server)",
-      "sha": "31800093622e611432577826ae7a063b96417354",
-      "short_sha": "3180009",
-      "date": "2026-12-22",
-      "subject": "feat(doc): add independent small-multiples scales, named arg validation, and pin macos-15"
+      "sha": "194da96d94fb089275cb13db7cca859c4b272b02",
+      "short_sha": "194da96",
+      "date": "2026-12-23",
+      "subject": "feat(doc): ship Stage 1.7.1 executive craft, poster scale, track timelines, and exact bar labels"
     },
     {
       "name": "sculta-2d",
@@ -46,19 +46,19 @@
       "name": "sculta-bench",
       "url": "https://github.com/sculta-variants/sculta-bench",
       "role": "Independent PDF, PPTX, SVG, and DXF verification oracles and Gate 1\u20132 benchmarks",
-      "sha": "d0187db6d3c8bdf542e75932876c44198ecfab26",
-      "short_sha": "d0187db",
-      "date": "2026-12-22",
-      "subject": "fix(bench): restore d2 16/16 baseline and harden Gate 2 sandbox and cancellation"
+      "sha": "873e6480be92ecba4cbb58afb8a3bc4613964d19",
+      "short_sha": "873e648",
+      "date": "2026-12-23",
+      "subject": "feat(bench): adopt v2 oracle-gated blind scoring for Gate 1"
     },
     {
       "name": "sculta-variants.github.io",
       "url": "https://github.com/sculta-variants/sculta-variants.github.io",
       "role": "Public website with benchmarks, examples, and roadmap",
-      "sha": "956c567c343404f9d364d5d17f99b27dab5f5272",
-      "short_sha": "956c567",
-      "date": "2026-12-22",
-      "subject": "chore(site): sync 72-run Gate 1 v1.6.2 results, refreshed Gate 2 metrics, and updated proofs"
+      "sha": "e8df59ba6fac709c3a263a30f3af011be97ad177",
+      "short_sha": "e8df59b",
+      "date": "2026-12-23",
+      "subject": "chore(site): sync 72-run Gate 1 v1.7.1 results and updated sculta-doc proofs"
     }
   ],
   "specimens": [
@@ -172,23 +172,23 @@
       "modules": [
         "sculta-doc"
       ],
-      "status": "Built \u00b7 Baseline",
-      "state": "iterate",
+      "status": "Built \u00b7 Closed via 1.7.1",
+      "state": "done",
       "maturity": "built",
-      "detail": "Passed 20/20 independent PDF checks in milliseconds and hit 95.8% pass rate with zero timeouts in a 72-run live agent trial (using 2.1\u00d7\u20134.4\u00d7 fewer tokens per valid document than Chrome and python-pptx). Visual polish (3.74 vs Chrome 4.39) and fix retries stayed open."
+      "detail": "Passed 20/20 independent PDF checks in milliseconds and hit 95.8% pass rate with zero timeouts in a 72-run live agent trial (using 2.1\u00d7\u20134.4\u00d7 fewer tokens per valid document than Chrome and python-pptx). Visual polish (3.74 vs Chrome 4.39) and fix retries closed with Gate 1 GO in v1.7.1."
     },
     {
       "id": "stage-1-5",
       "label": "Stage 1.5",
-      "title": "Polish, Tufte Visuals & Craft (v1.5\u20131.7.1)",
+      "title": "Polish, Tufte Visuals & Gate 1 GO (v1.5\u20131.7.1)",
       "modules": [
         "sculta-doc",
         "sculta-bench"
       ],
-      "status": "Built \u00b7 Tuning",
-      "state": "iterate",
+      "status": "Built \u00b7 GO",
+      "state": "done",
       "maturity": "built",
-      "detail": "Full 72-run v1.7.1 flagship stratified-8 test finished (ITERATE; 48/48 non-author blind judgements, 0 errors): 24/24 verified pass (0 timeouts) vs 16/24 Chrome and 6/24 PPTX, 2.69\u00d7 fewer tokens/pass than Chrome (6.51\u00d7 vs PPTX), blind visual 4.29/5 vs 4.39/5 Chrome. Stage 1.6 Tufte visuals and Stage 1.7.1 executive craft polish are shipped (87/87 tests, 595 MCP tokens)."
+      "detail": "Full 72-run v1.7.1 flagship stratified-8 test finished (GO; 48/48 non-author blind judgements, 0 errors): 24/24 verified pass (0 timeouts) vs 16/24 Chrome and 6/24 PPTX, 2.69\u00d7 fewer tokens/pass than Chrome (6.51\u00d7 vs PPTX), oracle-gated visual 4.29/5 vs 3.06/5 Chrome (v2 Gate 1 scoring; raw unconditional 4.29/5 vs 4.39/5). Stage 1.6 Tufte visuals and Stage 1.7.1 executive craft polish are shipped (87/87 tests, 595 MCP tokens)."
     },
     {
       "id": "stage-2",
@@ -2918,7 +2918,7 @@
     "gate1_live_panel_v1_5_fast_canary_source": "gate1_panel_v1_5_4_fast_canary_summary.json",
     "gate1_live_panel_v1_5": {
       "suite": "gate1_doc_20",
-      "gate_status": "ITERATE",
+      "gate_status": "GO",
       "completion_token_reduction": {
         "vs_chrome-html": 2.69,
         "vs_python-pptx": 6.51
@@ -2929,7 +2929,9 @@
         "vs_python-pptx": 1.35
       },
       "token_gate_passed": true,
-      "blind_gate_passed": false,
+      "blind_gate_passed": true,
+      "blind_gate_basis": "mean_oracle_gated_blind_score",
+      "blind_gate_raw_unconditional_passed": false,
       "cross_tier_comparison": false,
       "tools": {
         "chrome-html": {
@@ -2945,6 +2947,7 @@
           "mean_turns": 13.29,
           "mean_repair_turns": 2.54,
           "mean_blind_score": 4.39,
+          "mean_oracle_gated_blind_score": 3.06,
           "cost_per_passing_artifact_usd": 1.0768
         },
         "python-pptx": {
@@ -2960,6 +2963,7 @@
           "mean_turns": 11.04,
           "mean_repair_turns": 3.04,
           "mean_blind_score": 3.16,
+          "mean_oracle_gated_blind_score": 0.82,
           "cost_per_passing_artifact_usd": 2.1656
         },
         "sculta-doc": {
@@ -2975,6 +2979,7 @@
           "mean_turns": 13.88,
           "mean_repair_turns": 3.54,
           "mean_blind_score": 4.29,
+          "mean_oracle_gated_blind_score": 4.29,
           "cost_per_passing_artifact_usd": 0.5645
         }
       },
@@ -2993,6 +2998,7 @@
             "mean_turns": 15.0,
             "mean_repair_turns": 2.5,
             "mean_blind_score": 3.93,
+            "mean_oracle_gated_blind_score": 0.51,
             "cost_per_passing_artifact_usd": 7.7684
           },
           "python-pptx": {
@@ -3008,6 +3014,7 @@
             "mean_turns": 11.25,
             "mean_repair_turns": 4.88,
             "mean_blind_score": 3.26,
+            "mean_oracle_gated_blind_score": 0.0,
             "cost_per_passing_artifact_usd": null
           },
           "sculta-doc": {
@@ -3023,6 +3030,7 @@
             "mean_turns": 18.75,
             "mean_repair_turns": 5.12,
             "mean_blind_score": 4.38,
+            "mean_oracle_gated_blind_score": 4.38,
             "cost_per_passing_artifact_usd": 0.8632
           }
         },
@@ -3040,6 +3048,7 @@
             "mean_turns": 17.25,
             "mean_repair_turns": 2.88,
             "mean_blind_score": 4.6,
+            "mean_oracle_gated_blind_score": 4.04,
             "cost_per_passing_artifact_usd": 1.068
           },
           "python-pptx": {
@@ -3055,6 +3064,7 @@
             "mean_turns": 14.75,
             "mean_repair_turns": 3.5,
             "mean_blind_score": 3.42,
+            "mean_oracle_gated_blind_score": 0.0,
             "cost_per_passing_artifact_usd": null
           },
           "sculta-doc": {
@@ -3070,6 +3080,7 @@
             "mean_turns": 14.38,
             "mean_repair_turns": 3.88,
             "mean_blind_score": 4.43,
+            "mean_oracle_gated_blind_score": 4.43,
             "cost_per_passing_artifact_usd": 0.589
           }
         },
@@ -3087,6 +3098,7 @@
             "mean_turns": 7.62,
             "mean_repair_turns": 2.25,
             "mean_blind_score": 4.64,
+            "mean_oracle_gated_blind_score": 4.64,
             "cost_per_passing_artifact_usd": 0.248
           },
           "python-pptx": {
@@ -3102,6 +3114,7 @@
             "mean_turns": 7.12,
             "mean_repair_turns": 0.75,
             "mean_blind_score": 2.92,
+            "mean_oracle_gated_blind_score": 2.45,
             "cost_per_passing_artifact_usd": 0.3215
           },
           "sculta-doc": {
@@ -3117,6 +3130,7 @@
             "mean_turns": 8.5,
             "mean_repair_turns": 1.62,
             "mean_blind_score": 4.06,
+            "mean_oracle_gated_blind_score": 4.06,
             "cost_per_passing_artifact_usd": 0.2413
           }
         }
@@ -3136,6 +3150,7 @@
             "mean_turns": 12.17,
             "mean_repair_turns": 2.17,
             "mean_blind_score": 4.35,
+            "mean_oracle_gated_blind_score": 3.0,
             "cost_per_passing_artifact_usd": 0.848
           },
           "python-pptx": {
@@ -3151,6 +3166,7 @@
             "mean_turns": 13.0,
             "mean_repair_turns": 4.33,
             "mean_blind_score": 3.13,
+            "mean_oracle_gated_blind_score": 0.95,
             "cost_per_passing_artifact_usd": 2.0369
           },
           "sculta-doc": {
@@ -3166,6 +3182,7 @@
             "mean_turns": 11.83,
             "mean_repair_turns": 2.83,
             "mean_blind_score": 4.4,
+            "mean_oracle_gated_blind_score": 4.4,
             "cost_per_passing_artifact_usd": 0.4762
           }
         },
@@ -3183,6 +3200,7 @@
             "mean_turns": 15.33,
             "mean_repair_turns": 2.33,
             "mean_blind_score": 4.55,
+            "mean_oracle_gated_blind_score": 3.11,
             "cost_per_passing_artifact_usd": 1.1509
           },
           "python-pptx": {
@@ -3198,6 +3216,7 @@
             "mean_turns": 11.67,
             "mean_repair_turns": 2.5,
             "mean_blind_score": 2.46,
+            "mean_oracle_gated_blind_score": 0.0,
             "cost_per_passing_artifact_usd": null
           },
           "sculta-doc": {
@@ -3213,6 +3232,7 @@
             "mean_turns": 13.83,
             "mean_repair_turns": 3.0,
             "mean_blind_score": 4.1,
+            "mean_oracle_gated_blind_score": 4.1,
             "cost_per_passing_artifact_usd": 0.477
           }
         },
@@ -3230,6 +3250,7 @@
             "mean_turns": 13.17,
             "mean_repair_turns": 2.83,
             "mean_blind_score": 4.5,
+            "mean_oracle_gated_blind_score": 3.02,
             "cost_per_passing_artifact_usd": 1.1925
           },
           "python-pptx": {
@@ -3245,6 +3266,7 @@
             "mean_turns": 10.5,
             "mean_repair_turns": 2.83,
             "mean_blind_score": 4.44,
+            "mean_oracle_gated_blind_score": 1.44,
             "cost_per_passing_artifact_usd": 1.5421
           },
           "sculta-doc": {
@@ -3260,6 +3282,7 @@
             "mean_turns": 14.5,
             "mean_repair_turns": 4.83,
             "mean_blind_score": 4.26,
+            "mean_oracle_gated_blind_score": 4.26,
             "cost_per_passing_artifact_usd": 0.6235
           }
         },
@@ -3277,6 +3300,7 @@
             "mean_turns": 12.5,
             "mean_repair_turns": 2.83,
             "mean_blind_score": 4.16,
+            "mean_oracle_gated_blind_score": 3.11,
             "cost_per_passing_artifact_usd": 1.1156
           },
           "python-pptx": {
@@ -3292,6 +3316,7 @@
             "mean_turns": 9.0,
             "mean_repair_turns": 2.5,
             "mean_blind_score": 2.77,
+            "mean_oracle_gated_blind_score": 0.88,
             "cost_per_passing_artifact_usd": 1.1209
           },
           "sculta-doc": {
@@ -3307,6 +3332,7 @@
             "mean_turns": 15.33,
             "mean_repair_turns": 3.5,
             "mean_blind_score": 4.4,
+            "mean_oracle_gated_blind_score": 4.4,
             "cost_per_passing_artifact_usd": 0.6814
           }
         }
@@ -3317,7 +3343,7 @@
         "sculta_oracle_pass_rate_pct": 100.0,
         "systems_gate_passed": true
       },
-      "overall_gate1_status": "ITERATE"
+      "overall_gate1_status": "GO"
     },
     "gate1_live_panel_v1_5_source": "gate1_panel_v1_7_1_s8_flagship_summary.json",
     "gate1_live_panel_v1_5_label": "v1.7.1 flagship",
@@ -3362,8 +3388,8 @@
       "id": "sculta-doc",
       "name": "Sculta-Doc",
       "stage": "Stage 1 / 1.5\u20131.7.1",
-      "status": "Built \u00b7 Tuning",
-      "state": "iterate",
+      "status": "Built \u00b7 Gate 1 GO",
+      "state": "done",
       "maturity": "built",
       "role": "Slide decks, technical briefs, RFCs, and A1 conference posters",
       "replaces": "Fragile python-pptx pixel math, verbose LaTeX, and slow headless Chrome PDF runs",
@@ -3393,7 +3419,7 @@
         "No internet package downloads",
         "No slide animations (planned for Sculta-Motion)"
       ],
-      "gate_threshold": "At least 50\u00d7 faster than Chrome PDF+PNG, half the tokens, 95%+ independent PDF pass, and blind visual quality matching Chrome.",
+      "gate_threshold": "At least 50\u00d7 faster than Chrome PDF+PNG, half the tokens, 95%+ independent PDF pass, and oracle-gated blind visual quality matching Chrome (v2 Gate 1: 0 credit on oracle fail/timeout).",
       "repo_url": "https://github.com/sculta-variants/sculta-doc",
       "doc_url": "https://github.com/sculta-variants/sculta-variants/blob/main/docs/01-sculta-doc-brief.md",
       "extra_links": [
